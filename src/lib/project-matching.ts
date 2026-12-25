@@ -3,6 +3,7 @@ import { labelsFor } from "@/lib/constants-i18n";
 import type { Commitment, Level, ProjectLanguage, ProjectMarketScope, RoleType, WorkModePreference } from "@/db/schema";
 
 export type MatchableBuilderForProject = {
+  preferences?:import("./terms").Prefs|null;
   role: RoleType | null;
   level: Level | null;
   weeklyHours: Commitment | null;
@@ -22,6 +23,7 @@ export type MatchableProject = {
   country: string | null;
   marketScope: ProjectMarketScope;
   openRoles: Array<{
+    id?:string; terms?:import("./terms").Terms|null;
     roleType: RoleType;
     preferredLevel: Level | null;
     skills: string[];
@@ -31,57 +33,27 @@ export type MatchableProject = {
 export function computeProjectMatch(builder: MatchableBuilderForProject, project: MatchableProject, locale: AppLocale = "pl") {
   const labels = labelsFor(locale);
   const en = locale === "en";
-  let score = 0;
-  const reasons: string[] = [];
 
-  const roleMatches = builder.role ? project.openRoles.filter((role) => role.roleType === builder.role) : [];
-  if (roleMatches.length) {
-    score += 30;
-    reasons.push(en ? `They are looking for ${labels.roles[builder.role!]}` : `Szukają osoby w roli: ${labels.roles[builder.role!]}`);
-  }
-
-  const roleSkillSet = new Set(project.openRoles.flatMap((role) => role.skills));
-  const sharedSkills = builder.skills.filter((skill) => project.technologies.includes(skill) || roleSkillSet.has(skill));
-  if (sharedSkills.length) {
-    score += Math.min(25, sharedSkills.length * 7);
-    reasons.push(en ? `${sharedSkills.slice(0, 3).join(", ")} matches the project stack` : `Pasujące umiejętności: ${sharedSkills.slice(0, 3).join(", ")}`);
-  }
-
-  const sharedInterests = builder.interests.filter((interest) => project.interests.includes(interest));
-  if (sharedInterests.length) {
-    score += Math.min(12, sharedInterests.length * 6);
-    reasons.push(en ? `Shared area: ${sharedInterests[0]}` : `Wspólny obszar: ${sharedInterests[0]}`);
-  }
-
-  if (builder.weeklyHours && project.commitment && builder.weeklyHours === project.commitment) {
-    score += 12;
-    reasons.push(en ? `Same weekly commitment: ${labels.commitments[project.commitment]}` : `Pasująca dostępność: ${labels.commitments[project.commitment]}`);
-  }
-
-  if (builder.level && project.openRoles.some((role) => !role.preferredLevel || role.preferredLevel === builder.level)) {
-    score += 8;
-    reasons.push(en ? "Your experience level fits an open role" : "Twój poziom doświadczenia pasuje do otwartej roli");
-  }
-
-  const builderLanguages = new Set(builder.languages ?? []);
-  const languageFits = project.projectLanguage === "MULTI"
-    || (project.projectLanguage === "EN" && builderLanguages.has("English"))
-    || (project.projectLanguage === "PL" && builderLanguages.has("Polish"));
-  if (languageFits) {
-    score += 10;
-    reasons.push(en ? "You can work in the project language" : "Znasz język używany w projekcie");
-  } else if (builderLanguages.size > 0) {
-    score = Math.max(0, score - 15);
-  }
-
-  const remoteFriendly = project.collaborationMode === "REMOTE" || project.marketScope === "WORLDWIDE";
-  if (builder.workModePreference === "REMOTE" && remoteFriendly) {
-    score += 5;
-    reasons.push(en ? "Remote-friendly collaboration" : "Projekt wspiera pracę zdalną");
-  } else if (builder.country && project.country && builder.country === project.country) {
-    score += 4;
-    reasons.push(en ? `Same country: ${builder.country}` : `Ten sam kraj: ${builder.country}`);
-  }
-
-  return { score: Math.min(100, Math.max(0, score)), reasons };
+  return project.openRoles.map(r=>{
+    let score=0
+    const reasons:string[]=[]
+    if(builder.role===r.roleType){score+=25; reasons.push(labels.roles[r.roleType])}
+    const skills=[...new Set(r.skills.length?r.skills:project.technologies)]
+    const missing=skills.filter(x=>!builder.skills.some(y=>y.toLowerCase()===x.toLowerCase()))
+    if(skills.length){
+      score+=Math.round(25*(1-missing.length/skills.length))
+      reasons.push((skills.length-missing.length)+"/"+skills.length+(en?" skills":" umiejętności"))
+    }
+    const pref=builder.preferences
+    if(pref&&r.terms&&pref.modes.includes(r.terms.mode)&&(r.terms.mode!=="hour"||!pref.rate||Math.max(r.terms.min,r.terms.max)>=pref.rate)){
+      score+=15; reasons.push(en?"Terms match":"Zgodne warunki")
+    }
+    if(builder.weeklyHours&&builder.weeklyHours===(r.terms?.hours||project.commitment)){score+=15;reasons.push(labels.commitments[builder.weeklyHours])}
+    if(builder.interests.some(i=>project.interests.includes(i)))score+=10
+    if(builder.level&&(!r.preferredLevel||builder.level===r.preferredLevel))score+=5
+    if(project.projectLanguage==="MULTI"||builder.languages?.includes(project.projectLanguage==="EN"?"English":"Polish"))score+=3
+    if((project.collaborationMode==="REMOTE"&&builder.workModePreference!=="ON_SITE")||(builder.country&&builder.country===project.country))score+=2
+    if(missing.length)reasons.push((en?"Missing ":"Brakuje ")+missing.slice(0,3).join(", "))
+    return {score,reasons,roleId:r.id}
+  }).sort((a,b)=>b.score-a.score)[0]??{score:0,reasons:[],roleId:undefined}
 }

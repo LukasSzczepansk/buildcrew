@@ -151,6 +151,7 @@ export const workModePreferenceEnum = ["REMOTE", "HYBRID", "ON_SITE", "FLEXIBLE"
 export type WorkModePreference = (typeof workModePreferenceEnum)[number];
 
 export const profiles = pgTable("profiles", {
+  preferences: jsonb("crew_preferences").$type<import("@/lib/terms").Prefs>(),
   userId: uuid("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
   username: text("username").notNull(),
   role: text("role").$type<RoleType>(),
@@ -306,6 +307,7 @@ export const crews = pgTable("crews", {
 });
 
 export const projects = pgTable("projects", {
+  renewedAt: timestamp("renewed_at",{withTimezone:true}).defaultNow().notNull(),
   id: uuidPk(),
   ownerId: uuid("owner_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   crewId: uuid("crew_id").references(() => crews.id, { onDelete: "set null" }),
@@ -474,6 +476,7 @@ export const projectRoles = pgTable("project_roles", {
   description: text("description"),
   preferredLevel: text("preferred_level").$type<Level>(),
   skills: text("skills").array().$type<string[]>().notNull().default(sql`'{}'::text[]`),
+  terms: jsonb("terms").$type<import("@/lib/terms").Terms>(),
   slots: integer("slots").notNull().default(1),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [check("project_roles_slots_check", sql`${t.slots} between 1 and 10`)]);
@@ -1446,3 +1449,15 @@ export const analyticsEvents = pgTable("analytics_events", {
   metadata: jsonb("metadata"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+export const crewActions=pgTable("crew_actions",{
+ id:uuidPk(),owner:uuid("owner").notNull().references(()=>users.id,{onDelete:"cascade"}),kind:text("kind").notNull(),target:uuid("target").notNull(),value:text("value").notNull(),note:text("note").notNull().default(""),at:timestamp("at",{withTimezone:true}).notNull().defaultNow()
+},t=>[uniqueIndex("crew_action_key").on(t.owner,t.kind,t.target)])
+export const duels=pgTable("crew_duels",{
+ id:uuidPk(),voter:uuid("voter").notNull().references(()=>users.id,{onDelete:"cascade"}),a:uuid("a").notNull().references(()=>showcaseEntries.id,{onDelete:"cascade"}),b:uuid("b").notNull().references(()=>showcaseEntries.id,{onDelete:"cascade"}),won:boolean("won").notNull(),at:timestamp("at",{withTimezone:true}).notNull().defaultNow()
+},t=>[uniqueIndex("crew_duel_key").on(t.voter,t.a,t.b)])
+
+export const projectCovers=pgTable("crew_covers",{
+ projectId:uuid("project_id").primaryKey().references(()=>projects.id,{onDelete:"cascade"}),
+ image:text("image").notNull()
+})

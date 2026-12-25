@@ -12,9 +12,9 @@ export function buildPremieryAnnouncementEmail(locale: "pl" | "en") {
 
   const copy = en
     ? {
-        subject: "New in BuildCrew — Launches 🚀",
+        subject: "New in BuildCrew - Launches 🚀",
         badge: "NEW IN BUILDCREW",
-        title: "New in BuildCrew — Launches 🚀",
+        title: "New in BuildCrew - Launches 🚀",
         intro: "Got a project, app, website, game, SaaS, or something you're still working on?",
         body: "You can now share it in Launches, collect feedback, find testers, first users, or people to keep building with.",
         note: "Your project does not have to be finished or created on BuildCrew.",
@@ -26,9 +26,9 @@ export function buildPremieryAnnouncementEmail(locale: "pl" | "en") {
         settings: "Email settings",
       }
     : {
-        subject: "Nowość w BuildCrew — Premiery 🚀",
+        subject: "Nowość w BuildCrew - Premiery 🚀",
         badge: "NOWOŚĆ W BUILDCREW",
-        title: "Nowość w BuildCrew — Premiery 🚀",
+        title: "Nowość w BuildCrew - Premiery 🚀",
         intro: "Masz projekt, aplikację, stronę, grę, SaaS albo coś, nad czym dopiero pracujesz?",
         body: "Od teraz możesz pokazać to w Premierach, zebrać feedback, znaleźć testerów, pierwszych użytkowników albo osoby do dalszej współpracy.",
         note: "Projekt nie musi być skończony ani stworzony na BuildCrew.",

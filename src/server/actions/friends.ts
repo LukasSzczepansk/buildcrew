@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { conversations, friendRequests, friendships, profiles, users } from "@/db/schema";
+import { crewActions,conversations, friendRequests, friendships, profiles, users } from "@/db/schema";
 import { getVerifiedCurrentUser } from "@/lib/auth";
 import { enforceUserRateLimit, isNewAccount } from "@/lib/security";
 import { uuidSchema } from "@/lib/validations";
@@ -120,6 +120,7 @@ export async function removeFriend(targetUserId: string) {
   if (!user) return { error: "You must be logged in." };
   const [low, high] = friendPair(user.id, targetUserId);
   await db.transaction(async (tx) => {
+    await tx.delete(crewActions).where(and(eq(crewActions.kind,"interest"),eq(crewActions.value,"like"),sql`((${crewActions.owner}=${low} and ${crewActions.target}=${high}) or (${crewActions.owner}=${high} and ${crewActions.target}=${low}))`));
     await tx.delete(friendships).where(and(eq(friendships.userLowId, low), eq(friendships.userHighId, high)));
     await tx.delete(conversations).where(and(eq(conversations.userLowId, low), eq(conversations.userHighId, high)));
     await tx.update(friendRequests).set({ status: "CANCELLED", updatedAt: new Date() }).where(and(eq(friendRequests.pairKey, friendPairKey(user.id, targetUserId)), eq(friendRequests.status, "PENDING")));

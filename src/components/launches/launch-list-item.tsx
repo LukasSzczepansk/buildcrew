@@ -6,6 +6,7 @@ import { launchCategoryLabel, launchNeedLabel } from "@/lib/launches";
 import { LaunchVoteButton } from "@/components/launches/launch-vote-button";
 
 type Item = {
+  recruiting?:boolean;projectId?:string|null;
   id: string;
   slug: string;
   title: string;
@@ -87,6 +88,7 @@ export function LaunchListItem({ item, locale, canVote, rank }: { item: Item; lo
           </Link>
 
           <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[12px]">
+            {item.recruiting&&item.projectId&&<Link className="crew-fit" href={"/projects/"+item.projectId+"#roles"}>{en?"Open roles":"Trwa rekrutacja"} ↗</Link>}
             {primaryNeed ? (
               <span className="rounded-full border border-[var(--bc-accent-strong)]/50 bg-[var(--bc-accent-soft)] px-2.5 py-0.5 font-medium text-[var(--bc-accent-ink)]">
                 {launchNeedLabel(primaryNeed, locale)}

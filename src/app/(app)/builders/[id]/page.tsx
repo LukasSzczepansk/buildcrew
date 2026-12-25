@@ -1,3 +1,5 @@
+import {Trust} from "@/components/crew/trust"
+import {Ad} from "@/components/crew/cards"
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
@@ -75,6 +77,7 @@ export default async function BuilderProfilePage({ params }: { params: Promise<{
                 {badges.length ? <p className="mt-2 text-[12px] text-[var(--bc-faint)]">{badges.slice(0, 3).map((badge) => badge.label).join(" · ")}</p> : null}
               </div>
             </div>
+            <Ad p={profile.preferences} en={en}/><Trust id={id} en={en}/>
             {profile.bio ? <p className="mt-5 max-w-[760px] text-[14px] leading-6 text-[var(--bc-muted)]">{profile.bio}</p> : null}
             {profile.isFounder ? <div className="mt-4 max-w-[760px] rounded-[var(--bc-radius)] border border-[#b6dc55] bg-[#C8F169]/25 px-3.5 py-3 text-[13px] leading-5 text-[var(--bc-ink)]"><strong className="font-semibold">{en ? "I’m building BuildCrew." : "Buduję BuildCrew."}</strong> {en ? "Have feedback, found a problem, or have an idea for the platform? Message me." : "Masz feedback, znalazłeś problem albo masz pomysł na platformę? Napisz do mnie."}</div> : null}
           </section>

@@ -1,30 +1,47 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, Bug, Code2, Lightbulb, Megaphone, Palette, Rocket, Trophy } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  UsersRound,
+  Layers,
+  MessagesSquare,
+  Plus,
+  Rocket,
+  ChevronDown,
+} from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
 import { AnalyticsEvent } from "@/components/analytics/analytics-event";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
-import { ChatMock, PersonMock, ProjectMock, RoleFormMock, TasksMock } from "@/components/landing/product-mockups";
+import { CrewMap, Mark } from "@/components/landing/crew-map";
+import { Openings } from "@/components/landing/openings";
+import { paid, termsText, notice } from "@/lib/terms";
+import s from "@/components/landing/home.module.css";
 import { Avatar } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { TechnologyStack } from "@/components/ui/technology-badge";
+
 import { getCurrentUser } from "@/lib/auth";
 import { labelsFor } from "@/lib/constants-i18n";
 import { opportunityStatusLabel } from "@/lib/opportunities";
 import { getRequestLocale } from "@/lib/site-server";
-import { localeCode, openGraphLocale, siteUrlForLocale } from "@/lib/site-config";
+import {
+  localeCode,
+  openGraphLocale,
+  siteUrlForLocale,
+} from "@/lib/site-config";
 import { listPublicProjectsForLanding } from "@/server/data/projects";
 import { listPublicBuildersForLanding } from "@/server/data/profiles";
 
 const SEO = {
   pl: {
-    title: "BuildCrew - znajdź programistę, designera lub zespół do projektu",
-    description: "Znajdź programistów, designerów, marketerów i innych ludzi do wspólnego tworzenia projektów. Dodaj projekt lub dołącz do istniejącego zespołu.",
+    title: "Buildcreww - znajdź programistę, designera lub zespół do projektu",
+    description:
+      "Znajdź programistów, designerów, marketerów i innych ludzi do wspólnego tworzenia projektów. Dodaj projekt lub dołącz do istniejącego zespołu.",
   },
   en: {
-    title: "BuildCrew - professional network for people who build",
-    description: "Find teammates, co-founders and collaborators, showcase what you build, grow your professional network and get discovered for new opportunities.",
+    title: "Buildcreww - professional network for people who build",
+    description:
+      "Find teammates, co-founders and collaborators, showcase what you build, grow your professional network and get discovered for new opportunities.",
   },
 } as const;
 
@@ -35,8 +52,19 @@ export async function generateMetadata(): Promise<Metadata> {
     title: seo.title,
     description: seo.description,
     alternates: { canonical: siteUrlForLocale(locale) },
-    openGraph: { type: "website", locale: openGraphLocale(locale), siteName: "BuildCrew", title: seo.title, description: seo.description, url: siteUrlForLocale(locale) },
-    twitter: { card: "summary_large_image", title: seo.title, description: seo.description },
+    openGraph: {
+      type: "website",
+      locale: openGraphLocale(locale),
+      siteName: "Buildcreww",
+      title: seo.title,
+      description: seo.description,
+      url: siteUrlForLocale(locale),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.description,
+    },
     robots: { index: true, follow: true },
   };
 }
@@ -48,13 +76,16 @@ export default async function LandingPage() {
   const locale = await getRequestLocale();
   const en = locale === "en";
   const c = <T,>(pl: T, english: T): T => (en ? english : pl);
-  const [featuredProjects, featuredBuilders] = await Promise.all([listPublicProjectsForLanding(4), listPublicBuildersForLanding(4)]);
+  const [featuredProjects, featuredBuilders] = await Promise.all([
+    listPublicProjectsForLanding(32),
+    listPublicBuildersForLanding(4),
+  ]);
   const labels = labelsFor(locale);
 
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "BuildCrew",
+    name: "Buildcreww",
     url: siteUrlForLocale(locale),
     description: SEO[locale].description,
     inLanguage: localeCode(locale),
@@ -62,282 +93,278 @@ export default async function LandingPage() {
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "BuildCrew",
+    name: "Buildcreww",
     url: siteUrlForLocale(locale),
     description: SEO[locale].description,
     logo: `${siteUrlForLocale(locale)}/icon.svg`,
   };
 
-  const audiences = [
-    { icon: Code2, label: c("Programiści", "Developers") },
-    { icon: Palette, label: c("Designerzy", "Designers") },
-    { icon: Megaphone, label: c("Marketerzy", "Marketers") },
-    { icon: Lightbulb, label: c("Founderzy", "Founders") },
-    { icon: Bug, label: c("Testerzy", "Testers") },
-  ];
-
+  const items = featuredProjects
+    .filter((p) => !p.expired && p.openRoles.length)
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      tagline: p.tagline,
+      stage: labels.stages[p.stage],
+      team: Math.max(p.members.length, 1),
+      roles: p.openRoles.map((r) => {
+        const m = r.terms?.mode ?? "flex";
+        return {
+          id: r.id,
+          title: labels.roles[r.roleType],
+          terms: termsText(r.terms, en),
+          kind: paid(m)
+            ? "paid"
+            : m === "equity" || m === "share"
+              ? "share"
+              : m,
+        };
+      }),
+    }));
   const steps = [
     {
-      n: "01",
-      title: c("Dodaj projekt", "Post a project"),
-      text: c("Powiedz, kogo szukasz.", "Say who you need."),
-      visual: (
-        <RoleFormMock
-          title={c("Moja aplikacja", "My app")}
-          note={c("2 zgłoszenia", "2 applications")}
-          roles={[
-            { label: c("Frontend", "Frontend"), active: true },
-            { label: c("Designer", "Designer"), active: true },
-            { label: c("Marketing", "Marketing") },
-          ]}
-        />
+      icon: Layers,
+      title: c("Pokaż, co tworzysz", "Show your project"),
+      text: c(
+        "Opisz pomysł, pokaż pierwszą wersję i dodaj role. Dla każdej ustal czas i warunki współpracy.",
+        "Share your idea or demo. Set the time commitment and terms for each open role.",
       ),
     },
     {
-      n: "02",
-      title: c("Znajdź ludzi", "Find people"),
-      text: c("Dopasowanie po umiejętnościach.", "Matched by skills."),
-      visual: (
-        <div className="space-y-2.5">
-          <PersonMock name="Ola Nowak" role={c("Designer UI/UX", "UI/UX Designer")} skills={["Figma", "Design system"]} match={94} />
-          <PersonMock name="Marek Lis" role="Frontend" skills={["React", "TypeScript"]} match={88} className="translate-x-3 opacity-90" />
-        </div>
+      icon: UsersRound,
+      title: c("Znajdź swoją ekipę", "Meet your team"),
+      text: c(
+        "Porównaj umiejętności i dostępność. Zaproś konkretną osobę albo zgłoś się do zespołu.",
+        "Compare skills and availability. Invite a teammate or apply for a role.",
       ),
     },
     {
-      n: "03",
-      title: c("Budujcie razem", "Build together"),
-      text: c("Zadania i czat w jednym miejscu.", "Tasks and chat in one place."),
-      visual: (
-        <div className="space-y-2.5">
-          <TasksMock
-            tasks={[
-              { title: c("Makiety ekranu głównego", "Home screen mockups"), done: true, who: "Ola Nowak" },
-              { title: c("Logowanie i profil", "Login and profile"), who: "Marek Lis" },
-            ]}
-          />
-          <ChatMock lines={[{ text: c("Mam gotowe makiety!", "Mockups are ready!") }, { mine: true, text: c("Super, wchodzę w kod.", "Great, starting on code.") }]} />
-        </div>
+      icon: MessagesSquare,
+      title: c("Zacznijcie od rozmowy", "Start a conversation"),
+      text: c(
+        "Ustalcie pierwszy cel na czacie, rozdzielcie zadania i pokażcie efekt w Premierach.",
+        "Agree on your first milestone in chat, split the tasks and share your launch.",
       ),
     },
   ];
-
-  const sampleProject = {
-    name: "FocusFlow",
-    tagline: c("Aplikacja do skupienia, którą budujemy po godzinach.", "A focus app we are building after hours."),
-  };
-
+  const faq = [
+    [
+      c(
+        "Czy mogę dołączyć bez własnego pomysłu?",
+        "Can I join without an idea?",
+      ),
+      c(
+        "Tak. Wybierz otwartą rolę i wyślij zgłoszenie. Możesz też opublikować w profilu ogłoszenie o tym, czego szukasz.",
+        "Yes. Apply for an open role or publish a short listing on your profile describing what you want to work on.",
+      ),
+    ],
+    [
+      c("Czy znajdę tutaj płatne projekty?", "Are there paid projects?"),
+      c(
+        "Zespoły mogą podać stawkę godzinową, miesięczną lub kwotę za zadanie. Udziały i podział przychodów oznaczamy osobno. ",
+        "Teams can list an hourly rate, monthly pay or a fixed fee. Equity and revenue shares have separate labels. ",
+      ) + notice(en),
+    ],
+    [
+      c("Jak działa dopasowanie?", "How does matching work?"),
+      c(
+        "Porównujemy Twój profil z każdą otwartą rolą osobno. Liczą się m.in. umiejętności, dostępność i preferowane wynagrodzenie.",
+        "We compare your profile with each opening separately, including your skills, availability and compensation preferences.",
+      ),
+    ],
+  ];
   return (
-    <div className="min-h-screen bg-[var(--bc-canvas)] text-[var(--bc-ink)]">
+    <div className={s.root}>
       <JsonLd data={[websiteJsonLd, organizationJsonLd]} />
-      <AnalyticsEvent name="landing_view" params={{ locale, market: "poland_first" }} />
-
-      <header className="sticky top-0 z-30 border-b border-[var(--bc-line)] bg-[var(--bc-canvas)]/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8 lg:px-10">
-          <Link href="/" className="flex items-center gap-2 text-[17px] font-semibold tracking-[-0.02em]">
-            <span className="h-4 w-[5px] rounded-full bg-[var(--bc-accent)] shadow-[0_0_0_1px_rgba(0,0,0,0.08)]" />BuildCrew
+      <AnalyticsEvent
+        name="landing_view"
+        params={{ locale, market: "poland_first" }}
+      />
+      <header className={s.header}>
+        <div className={s.wrap}>
+          <Link href="/" className={s.brand}>
+            <span>
+              <Mark />
+            </span>
+            Buildcreww
           </Link>
-          <nav className="hidden items-center gap-6 text-sm text-[var(--bc-muted)] md:flex">
-            <a href="#how-it-works" className="hover:text-[var(--bc-ink)]">{c("Jak to działa", "How it works")}</a>
-            <a href="#live" className="hover:text-[var(--bc-ink)]">{c("Na żywo", "Live now")}</a>
-            <Link href="/explore/projects" className="hover:text-[var(--bc-ink)]">{c("Projekty", "Projects")}</Link>
+          <nav>
+            <a href="#live">{c("Projekty", "Projects")}</a>
+            <a href="#how-it-works">{c("Jak to działa", "How it works")}</a>
+            <Link href="/launches">{c("Premiery", "Launches")}</Link>
+            <a href="#faq">FAQ</a>
           </nav>
-          <div className="flex items-center gap-1.5">
+          <div className={s.actions}>
             <LanguageSwitcher compact />
-            <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex"><Link href="/login">{c("Zaloguj się", "Log in")}</Link></Button>
-            <Button asChild size="sm"><Link href="/signup">{c("Dołącz", "Join")}</Link></Button>
+            <Link href="/login">{c("Zaloguj się", "Log in")}</Link>
+            <Link href="/signup" className={s.dark}>
+              {c("Dołącz", "Join")} <ArrowUpRight size={16} />
+            </Link>
           </div>
         </div>
       </header>
-
       <main>
-        {/* HERO */}
-        <section className="relative isolate overflow-hidden">
-          <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-24 -z-10 h-[460px] w-[460px] rounded-full bg-[var(--bc-accent)]/25 blur-[120px]" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-40 -z-10 h-[360px] w-[360px] rounded-full bg-[#f3c969]/20 blur-[120px]" />
-          <div className="mx-auto grid max-w-[1240px] items-center gap-14 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:px-10 lg:py-24">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--bc-line)] bg-[var(--bc-surface)] px-3 py-1 text-[12px] font-medium text-[var(--bc-muted)] shadow-[var(--bc-shadow-xs)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--bc-accent-strong)]" />
-                {c("Dla ludzi, którzy budują", "For people who build")}
-              </span>
-              <h1 className="mt-6 text-[52px] leading-[0.98] tracking-[-0.025em] sm:text-[68px] lg:text-[82px]">
-                {c("Znajdź ludzi do swojego projektu.", "Find the people to build with.")}
+        <section className={s.hero}>
+          <div className={s.wrap}>
+            <div className={s.copy}>
+              <div className={s.eyebrow}>
+                <i />
+                {c("Społeczność twórców", "Creator community")}
+              </div>
+              <h1>
+                {c("Znajdź ludzi do", "Find people for")}
+                <br />
+                {c("swojego ", "your next ")}
+                <span>
+                  {c("projektu.", "project.")}
+                  <svg
+                    viewBox="0 0 300 25"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 19Q112 -6 296 12Q161 8 20 24Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </span>
               </h1>
-              <p className="mt-6 max-w-md text-[18px] leading-7 text-[var(--bc-muted)]">
-                {c("Programiści, designerzy, marketerzy. Jedno miejsce.", "Developers, designers, marketers. One place.")}
+              <p>
+                {c(
+                  "Zbierz zespół do swojego pomysłu lub dołącz do projektu, w którym przydadzą się Twoje umiejętności. Po godzinach albo za wynagrodzeniem.",
+                  "Build a team for your idea or join a project that needs your skills. Choose a side project or a paid role.",
+                )}
               </p>
-              <div className="mt-8 flex flex-wrap gap-2.5">
-                <Button asChild size="lg"><Link href="/signup">{c("Zacznij za darmo", "Start for free")} <ArrowRight className="h-4 w-4" /></Link></Button>
-                <Button asChild size="lg" variant="outline"><Link href="/explore/projects">{c("Zobacz projekty", "Explore projects")}</Link></Button>
+              <div className={s.buttons}>
+                <a className={s.lime} href="#live">
+                  {c("Znajdź projekt", "Find a project")}
+                  <ArrowRight size={18} />
+                </a>
+                <Link className={s.light} href="/signup?next=/projects/new">
+                  <Plus size={18} />
+                  {c("Dodaj projekt", "Post a project")}
+                </Link>
               </div>
             </div>
-
-            {/* Product collage */}
-            <div className="relative mx-auto h-[420px] w-full max-w-[520px] sm:h-[460px]" aria-hidden="true">
-              <ProjectMock
-                className="absolute left-0 top-6 w-[84%] -rotate-[1.5deg] sm:w-[78%]"
-                name={featuredProjects[0]?.name ?? sampleProject.name}
-                tagline={featuredProjects[0]?.tagline ?? sampleProject.tagline}
-                roles={(featuredProjects[0]?.openRoles.slice(0, 2).map((role) => labels.roles[role.roleType])) ?? [c("Designer", "Designer"), "Frontend"]}
-                stack={featuredProjects[0]?.technologies.slice(0, 3) ?? ["React", "Node.js", "Postgres"]}
-                filled={3}
-                total={5}
-              />
-              <PersonMock
-                className="absolute bottom-6 right-0 w-[68%] rotate-[2deg]"
-                name="Ola Nowak"
-                role={c("Designer UI/UX", "UI/UX Designer")}
-                skills={["Figma", c("Badania UX", "UX research")]}
-                match={94}
-              />
-              <ChatMock
-                className="absolute right-2 top-0 w-[58%] rotate-[1deg] sm:right-0"
-                lines={[{ text: c("Cześć! Dołączę do zespołu.", "Hi! I would love to join.") }]}
-              />
-            </div>
+            <CrewMap />
           </div>
         </section>
-
-        {/* AUDIENCE STRIP */}
-        <section className="border-y border-[var(--bc-line)] bg-[var(--bc-surface)]/60">
-          <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-center gap-x-8 gap-y-3 px-5 py-5 sm:px-8 lg:px-10">
-            {audiences.map(({ icon: Icon, label }) => (
-              <span key={label} className="inline-flex items-center gap-2 text-[14px] font-medium text-[var(--bc-muted)]">
-                <Icon className="h-4 w-4 text-[var(--bc-accent-ink)]" aria-hidden="true" />{label}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        {/* HOW IT WORKS */}
-        <section id="how-it-works" className="mx-auto max-w-[1240px] scroll-mt-20 px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
-          <h2 className="bc-display max-w-xl text-[40px] leading-[1.04] tracking-[-0.02em] sm:text-[52px]">{c("Od pomysłu do zespołu w trzech krokach.", "From idea to team in three steps.")}</h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {steps.map((step) => (
-              <div key={step.n} className="flex flex-col rounded-[var(--bc-radius-lg)] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] p-5">
-                <div className="mb-5 flex min-h-[210px] flex-1 flex-col justify-center overflow-hidden rounded-[var(--bc-radius)] bg-[var(--bc-surface-2)] p-4">{step.visual}</div>
-                <p className="text-[12px] font-semibold tabular-nums tracking-[0.08em] text-[var(--bc-accent-ink)]">{step.n}</p>
-                <h3 className="mt-1 text-[20px] font-semibold tracking-[-0.015em]">{step.title}</h3>
-                <p className="mt-1 text-[15px] text-[var(--bc-muted)]">{step.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* LIVE DATA */}
-        {featuredProjects.length || featuredBuilders.length ? (
-          <section id="live" className="scroll-mt-20 border-y border-[var(--bc-line)] bg-[var(--bc-surface)]">
-            <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:px-10">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <h2 className="bc-display text-[40px] leading-[1.04] tracking-[-0.02em] sm:text-[48px]">{c("Dzieje się teraz.", "Happening now.")}</h2>
-                <Link href="/explore/projects" className="inline-flex items-center gap-1.5 text-sm font-medium hover:underline">{c("Wszystkie projekty", "All projects")} <ArrowRight className="h-3.5 w-3.5" /></Link>
-              </div>
-
-              {featuredProjects.length ? (
-                <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {featuredProjects.slice(0, 4).map((project) => {
-                    const roles = project.openRoles.slice(0, 3).map((role) => labels.roles[role.roleType]);
-                    return (
-                      <Link key={project.id} href={`/p/${project.id}`} className="bc-lift group flex min-w-0 flex-col gap-4 rounded-[var(--bc-radius-lg)] border border-[var(--bc-line)] bg-[var(--bc-surface)] p-5 shadow-[var(--bc-shadow-xs)]">
-                        <div className="flex items-start gap-3">
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--bc-radius)] bg-[#1c1b17] text-[15px] font-semibold text-[#c8f169]">{project.name.slice(0, 1).toUpperCase()}</span>
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate text-[16px] font-semibold tracking-[-0.01em]">{project.name}</p>
-                            <p className="text-[12px] text-[var(--bc-faint)]">{labels.stages[project.stage]}</p>
-                          </div>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-[var(--bc-faint)] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                        </div>
-                        {project.technologies.length ? <TechnologyStack items={project.technologies} max={4} compact /> : null}
-                        <div className="mt-auto flex flex-wrap items-center gap-1.5 border-t border-[var(--bc-line)] pt-3 text-[12px]">
-                          <span className="text-[var(--bc-faint)]">{c("Szukają:", "Looking for:")}</span>
-                          {roles.length
-                            ? roles.map((role) => <span key={role} className="rounded-full border border-dashed border-[var(--bc-line-strong)] px-2.5 py-[2px] font-medium">{role}</span>)
-                            : <span className="font-medium">{c("zespół kompletny", "team complete")}</span>}
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              ) : null}
-
-              {featuredBuilders.length ? (
-                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  {featuredBuilders.map((builder) => (
-                    <Link key={builder.userId} href={`/u/${builder.username}`} className="bc-lift flex items-center gap-3 rounded-[var(--bc-radius-lg)] border border-[var(--bc-line)] bg-[var(--bc-surface)] p-4 shadow-[var(--bc-shadow-xs)]">
-                      <Avatar username={builder.username} size="md" />
-                      <div className="min-w-0">
-                        <p className="truncate text-[14px] font-semibold">{builder.username}</p>
-                        <p className="truncate text-[12px] text-[var(--bc-muted)]">{builder.role ? labels.roles[builder.role] : "Builder"}</p>
-                        <p className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-[var(--bc-accent-ink)]">
-                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--bc-accent-strong)]" />
-                          {opportunityStatusLabel(builder.lookingFor, locale) || c("Otwarty na kontakt", "Open to connecting")}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          </section>
-        ) : null}
-
-        {/* SHOWCASE + PROGRAMS */}
-        <section className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-            <Link href="/launches" className="bc-lift group relative overflow-hidden rounded-[var(--bc-radius-lg)] border border-[var(--bc-line)] bg-[var(--bc-surface)] p-6 shadow-[var(--bc-shadow-xs)] sm:p-8">
-              <p className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--bc-accent-ink)]"><Rocket className="h-3.5 w-3.5" aria-hidden="true" />{c("Premiery", "Launches")}</p>
-              <h3 className="bc-display mt-3 max-w-xs text-[34px] leading-[1.05] tracking-[-0.015em]">{c("Pokaż, co zbudowałeś.", "Show what you built.")}</h3>
-              <div className="mt-6 -mb-14 flex gap-4 sm:-mb-20" aria-hidden="true">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/showcase-demo/codelens.svg" alt="" loading="lazy" className="w-[70%] shrink-0 rounded-[var(--bc-radius)] border border-[var(--bc-line)] shadow-[var(--bc-shadow-md)] transition-transform duration-300 group-hover:-translate-y-1" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/showcase-demo/devshelf.svg" alt="" loading="lazy" className="mt-8 w-[60%] shrink-0 rounded-[var(--bc-radius)] border border-[var(--bc-line)] shadow-[var(--bc-shadow-md)] transition-transform duration-300 group-hover:translate-y-0" />
-              </div>
+        <section className={s.wrap} id="live">
+          <div className={s.title}>
+            <h2>{c("Zespoły szukają ludzi", "Teams looking for help")}</h2>
+            <Link href="/explore/projects">
+              {c("Wszystkie projekty", "All projects")}
+              <ArrowRight size={16} />
             </Link>
-
-            <div className="grid gap-5">
-              <Link href="/sprint" className="bc-lift group flex flex-col justify-between rounded-[var(--bc-radius-lg)] border border-[var(--bc-accent-strong)]/40 bg-[var(--bc-accent-soft)] p-6 shadow-[var(--bc-shadow-xs)]">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--bc-accent-ink)]">BuildCrew Sprint</p>
-                <div className="mt-8">
-                  <p className="bc-display text-[56px] leading-none tracking-[-0.02em]">30</p>
-                  <p className="mt-1 text-[16px] font-medium">{c("dni. Jedna ekipa. Działający projekt.", "days. One crew. One shipped project.")}</p>
-                </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium">{c("Zobacz Sprint", "See the Sprint")} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" /></span>
-              </Link>
-              <Link href="/explore/hackathons" className="bc-lift group flex items-center justify-between gap-4 rounded-[var(--bc-radius-lg)] border border-[var(--bc-line)] bg-[var(--bc-surface)] p-6 shadow-[var(--bc-shadow-xs)]">
-                <div>
-                  <p className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--bc-accent-ink)]"><Trophy className="h-3.5 w-3.5" aria-hidden="true" />{c("Hackathony", "Hackathons")}</p>
-                  <p className="mt-2 text-[17px] font-semibold tracking-[-0.01em]">{c("Zbierz ekipę na weekend.", "Build a team for the weekend.")}</p>
-                </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-[var(--bc-faint)] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
+          </div>
+          <Openings en={en} items={items} />
+          {featuredBuilders.length > 0 && (
+            <>
+              <h2 className={s.peopleTitle}>
+                {c("Poznaj twórców", "Meet the makers")}
+              </h2>
+              <div className={s.people}>
+                {featuredBuilders.map((b) => (
+                  <Link
+                    key={b.userId}
+                    href={"/u/" + encodeURIComponent(b.username)}
+                  >
+                    <Avatar username={b.username} size="md" />
+                    <div>
+                      <strong>{b.username}</strong>
+                      <p>
+                        {b.role
+                          ? labels.roles[b.role]
+                          : opportunityStatusLabel(b.lookingFor, locale) ||
+                            c("Twórca", "Creator")}
+                      </p>
+                    </div>
+                    <ArrowUpRight size={15} />
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+        <section id="how-it-works" className={s.guide}>
+          <div className={s.wrap}>
+            <h2>{c("Jak to działa?", "How does it work?")}</h2>
+            <div className={s.steps}>
+              {steps.map(({ icon: Icon, title, text }, i) => (
+                <article key={title}>
+                  <div>
+                    <Icon size={24} />
+                  </div>
+                  <small>0{i + 1}</small>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+            <Link className={s.launch} href="/launches">
+              <Rocket size={21} />
+              {c("Zobacz, co stworzyły zespoły", "Explore community launches")}
+              <ArrowRight size={18} />
+            </Link>
+          </div>
+        </section>
+        <section id="faq" className={s.wrap}>
+          <div className={s.faq}>
+            <h2>{c("Częste pytania", "Common questions")}</h2>
+            <div>
+              {faq.map(([q, a]) => (
+                <details key={q}>
+                  <summary>
+                    {q}
+                    <ChevronDown size={18} />
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
-
-        {/* FINAL CTA */}
-        <section className="relative isolate overflow-hidden border-y border-[#2d2d26] bg-[#1c1b17] text-[#f2f0e8]">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 -z-10 h-[360px] w-[360px] rounded-full bg-[#c8f169]/20 blur-[110px]" />
-          <div className="mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-8 px-5 py-16 sm:px-8 md:flex-row md:items-center lg:px-10 lg:py-20">
-            <h2 className="bc-display max-w-xl text-[44px] leading-[1.02] tracking-[-0.02em] sm:text-[56px]">{c("Zacznij budować z ludźmi.", "Start building with people.")}</h2>
-            <Button asChild variant="secondary" size="lg" className="shrink-0"><Link href="/signup">{c("Dołącz do BuildCrew", "Join BuildCrew")} <ArrowRight className="h-4 w-4" /></Link></Button>
+        <div className={s.cta}>
+          <div className={s.wrap}>
+            <h2>
+              {c(
+                "Kogo brakuje w Twojej ekipie?",
+                "Who’s missing from your team?",
+              )}
+            </h2>
+            <Link href="/signup" className={s.dark}>
+              {c("Załóż darmowe konto", "Create a free account")}{" "}
+              <ArrowRight size={18} />
+            </Link>
           </div>
-        </section>
+        </div>
       </main>
-
       <footer className="border-t border-[var(--bc-line)]">
         <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-4 px-5 py-7 text-[12px] text-[var(--bc-faint)] sm:flex-row sm:items-center sm:px-8 lg:px-10">
-          <p>© {new Date().getFullYear()} BuildCrew</p>
+          <p>© {new Date().getFullYear()} Buildcreww</p>
           <div className="flex flex-wrap items-center gap-5">
             <LanguageSwitcher compact />
-            <Link href="/explore/projects" className="hover:underline">{c("Projekty", "Projects")}</Link>
-            <Link href="/znajdz-ludzi-do-projektu" className="hover:underline">{c("Znajdź ludzi do projektu", "Find people for a project")}</Link>
-            <Link href="/znajdz-programiste" className="hover:underline">{c("Znajdź programistę", "Find a developer")}</Link>
-            <Link href="/o-nas" className="hover:underline">{c("O BuildCrew", "About")}</Link>
-            <Link href="/terms" className="hover:underline">{c("Regulamin", "Terms")}</Link>
-            <Link href="/privacy" className="hover:underline">{c("Prywatność", "Privacy")}</Link>
-            <Link href="/login" className="hover:underline">{c("Zaloguj się", "Log in")}</Link>
+            <Link href="/explore/projects" className="hover:underline">
+              {c("Projekty", "Projects")}
+            </Link>
+            <Link href="/znajdz-ludzi-do-projektu" className="hover:underline">
+              {c("Znajdź ludzi do projektu", "Find people for a project")}
+            </Link>
+            <Link href="/znajdz-programiste" className="hover:underline">
+              {c("Znajdź programistę", "Find a developer")}
+            </Link>
+            <Link href="/o-nas" className="hover:underline">
+              {c("O Buildcreww", "About")}
+            </Link>
+            <Link href="/terms" className="hover:underline">
+              {c("Regulamin", "Terms")}
+            </Link>
+            <Link href="/privacy" className="hover:underline">
+              {c("Prywatność", "Privacy")}
+            </Link>
+            <Link href="/login" className="hover:underline">
+              {c("Zaloguj się", "Log in")}
+            </Link>
           </div>
         </div>
       </footer>

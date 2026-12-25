@@ -31,6 +31,7 @@ function periodStart(tab: LaunchTab) {
     start.setHours(0, 0, 0, 0);
     return start;
   }
+  if(tab==="month")return new Date(now.getFullYear(),now.getMonth(),1);
   if (tab === "week") {
     const start = new Date(now);
     const day = start.getDay() || 7;
@@ -57,6 +58,7 @@ function launchSelect() {
     status: showcaseEntries.status,
     technologies: showcaseEntries.technologies,
     needs: showcaseEntries.needs,
+    recruiting:sql<boolean>`coalesce(${projects.lifecycleStatus}='ACTIVE' and ${projects.renewedAt}>now()-interval '30 days' and exists(select 1 from project_roles pr where pr.project_id=${projects.id} and pr.slots>(select count(*) from project_members pm where pm.role_id=pr.id)),false)`,
     lookingForCollaborators: showcaseEntries.lookingForCollaborators,
     reviewStatus: showcaseEntries.reviewStatus,
     reviewedAt: showcaseEntries.reviewedAt,

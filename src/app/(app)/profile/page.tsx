@@ -1,3 +1,4 @@
+import {Preferences} from "@/components/crew/editor"
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -94,7 +95,7 @@ export default async function ProfilePage() {
         subtitle={en ? "Manage how other builders see you and what matching uses." : "Zarządzaj tym, co widzą inni builderzy i z czego korzysta matching."}
       />
 
-      <div className="mb-5 flex justify-end lg:hidden">
+      <Preferences p={profile.preferences} en={en}/><div className="mb-5 flex justify-end lg:hidden">
         <form action={logoutAction}>
           <Button type="submit" variant="outline" size="sm" className="gap-2"><LogOut className="h-4 w-4" /> {en ? "Log out" : "Wyloguj się"}</Button>
         </form>

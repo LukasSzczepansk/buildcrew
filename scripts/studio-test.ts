@@ -1,0 +1,10 @@
+import {strict as assert} from "node:assert";
+import {computeProjectMatch,type MatchableBuilderForProject,type MatchableProject} from "../src/lib/project-matching";
+const builder:MatchableBuilderForProject={role:"FRONTEND",level:"BUILDING",weeklyHours:"5-10",skills:["React"],interests:["Music"],goals:["PORTFOLIO"],languages:["Polish"]};
+const project:MatchableProject={commitment:builder.weeklyHours,interests:["Music"],character:["PORTFOLIO"],technologies:["React"],projectLanguage:"PL",marketScope:"LOCAL",collaborationMode:"REMOTE",country:null,updatedAt:new Date(),openRoles:[{roleType:"FRONTEND",skills:["React"],preferredLevel:builder.level}]};
+assert.equal(computeProjectMatch(builder,project).score,100);
+assert.equal(computeProjectMatch(builder,{...project,openRoles:[]}).score,0);
+assert.equal(computeProjectMatch(builder,{...project,updatedAt:new Date(0)}).score,95);
+assert.equal(computeProjectMatch({...builder,skills:[]},project).score,80);
+assert.equal(computeProjectMatch(builder,project,"en").reasons.length,8);
+console.log("Studio match OK");

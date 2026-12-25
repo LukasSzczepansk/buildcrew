@@ -34,6 +34,7 @@ export default async function LaunchesPage({ searchParams }: { searchParams: Pro
   const hasLaunchesElsewhere = Boolean(fallback && fallback.items.length);
   const emptyTabCopy = {
     today: { pl: "Dziś jeszcze nic nowego", en: "Nothing new today yet" },
+    month:{pl:"W tym miesiącu jeszcze nic nowego",en:"No launches this month"},
     week: { pl: "W tym tygodniu jeszcze nic nowego", en: "Nothing new this week yet" },
     new: { pl: "Brak premier", en: "No launches yet" },
     popular: { pl: "Brak premier z głosami", en: "No launches with votes yet" },
@@ -42,6 +43,7 @@ export default async function LaunchesPage({ searchParams }: { searchParams: Pro
   const tabs = [
     { key: "today", pl: "Dzisiaj", en: "Today" },
     { key: "week", pl: "Ten tydzień", en: "This week" },
+    {key:"month",pl:"Ten miesiąc",en:"This month"},
     { key: "new", pl: "Najnowsze", en: "Newest" },
     { key: "popular", pl: "Najpopularniejsze", en: "Most popular" },
   ] as const;
@@ -80,6 +82,7 @@ export default async function LaunchesPage({ searchParams }: { searchParams: Pro
           </Button>
         </div>
 
+        {user&&<Link className="crew-alt mb-2" href="/battles">Battles ↗</Link>}
         <nav
           className="mt-7 flex gap-1 overflow-x-auto border-b border-[var(--bc-line)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           aria-label={en ? "Launch filters" : "Filtry premier"}
