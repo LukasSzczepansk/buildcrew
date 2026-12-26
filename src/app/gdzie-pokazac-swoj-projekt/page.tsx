@@ -48,7 +48,7 @@ export default async function ShowYourProjectPage() {
         { label: "Premiery", href: "/launches" },
         { label: "Znajdź testerów aplikacji", href: "/znajdz-testerow-aplikacji" },
         { label: "Znajdź ludzi do projektu", href: "/znajdz-ludzi-do-projektu" },
-        { label: "Publiczne projekty", href: "/projekty" },
+        { label: "Publiczne projekty", href: "/explore/projects" },
         { label: "Platforma do wspólnych projektów", href: "/platforma-do-wspolnych-projektow" },
       ],
     }}

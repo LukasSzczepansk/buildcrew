@@ -49,7 +49,7 @@ export default async function FindAppTestersPage() {
         { label: "Gdzie pokazać swój projekt", href: "/gdzie-pokazac-swoj-projekt" },
         { label: "Premiery", href: "/launches" },
         { label: "Znajdź ludzi do projektu", href: "/znajdz-ludzi-do-projektu" },
-        { label: "Publiczne projekty", href: "/projekty" },
+        { label: "Publiczne projekty", href: "/explore/projects" },
       ],
     }}
     launches={testerLaunches}

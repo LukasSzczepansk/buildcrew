@@ -362,6 +362,10 @@ export default async function LandingPage() {
             <Link href="/znajdz-programiste" className="hover:underline">
               {c("Znajdź programistę", "Find a developer")}
             </Link>
+            {!en && <>
+              <Link href="/generator-ogloszenia" className="hover:underline">Generator ogłoszenia</Link>
+              <Link href="/poradniki" className="hover:underline">Poradniki</Link>
+            </>}
             <Link href="/o-nas" className="hover:underline">
               {c("O Buildcreww", "About")}
             </Link>

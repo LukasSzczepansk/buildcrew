@@ -27,7 +27,7 @@ export default async function FindPeopleForProjectPage() {
       intro: "Szukasz osoby do aplikacji, startupu, gry, SaaS-u albo side-projectu? Na BuildCrew możesz poznać programistów, designerów, marketerów, founderów i innych ludzi zainteresowanych wspólnym budowaniem.",
       answer: "BuildCrew to platforma do znajdowania osób zainteresowanych wspólnym tworzeniem projektów. Możesz przeglądać publiczne profile, zobaczyć umiejętności i realne projekty albo opublikować własny projekt i opisać, kogo potrzebujesz.",
       primary: { label: "Znajdź ludzi", href: "/signup" },
-      secondary: { label: "Zobacz projekty", href: "/projekty" },
+      secondary: { label: "Zobacz projekty", href: "/explore/projects" },
       liveHeading: "Zobacz ludzi i projekty, które są już na platformie",
       liveDescription: "Poniżej są prawdziwe publiczne dane BuildCrew - bez przykładowych profili i sztucznego social proof.",
       emptyLive: "Gdy pojawią się publiczne profile lub projekty otwarte na współpracę, zostaną pokazane tutaj automatycznie.",
