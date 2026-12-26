@@ -48,6 +48,17 @@ const SEO = {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale();
   const seo = SEO[locale];
+  const share = locale === "pl" ? {
+    title: "Buildcreww – znajdź zespół do projektu",
+    description: "Masz pomysł na aplikację, grę lub startup? Poznaj osoby, które chcą tworzyć razem z Tobą.",
+    images: [{
+      url: new URL("/share/buildcreww-team-v1.png", siteUrlForLocale(locale)).href,
+      width: 1200,
+      height: 630,
+      type: "image/png",
+      alt: "Buildcreww – znajdź ludzi do projektu. Frontend, design i marketing.",
+    }],
+  } : { title: seo.title, description: seo.description };
   return {
     title: seo.title,
     description: seo.description,
@@ -56,14 +67,12 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       locale: openGraphLocale(locale),
       siteName: "Buildcreww",
-      title: seo.title,
-      description: seo.description,
+      ...share,
       url: siteUrlForLocale(locale),
     },
     twitter: {
       card: "summary_large_image",
-      title: seo.title,
-      description: seo.description,
+      ...share,
     },
     robots: { index: true, follow: true },
   };
