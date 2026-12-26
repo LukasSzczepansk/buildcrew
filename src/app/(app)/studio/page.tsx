@@ -1,3 +1,4 @@
+import { isOpenToBuilding } from "@/lib/opportunities";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { pool } from "@/db";
@@ -170,14 +171,14 @@ export default async function Studio({
       "UI_UX",
       /sprzeda|market|sklep|shop/i.test(idea) ? "MARKETING" : "PRODUCT",
     ];
+    const peoplePromise = tab === "discover" || idea ? listBuilderProfiles(id) : Promise.resolve([]);
     async function candidates(role?: RoleType) {
-      const people = await listBuilderProfiles(id, {
-        limit: 24,
-        filters: { role, group: role ? "build" : undefined },
-      });
-      return people
+      return (await peoplePromise)
+        .filter((b) => b.onboardingCompleted && (!role || (b.role === role &&
+          isOpenToBuilding(b.lookingFor))))
         .map((b) => ({ b, ...computeMatch(me!, b, locale) }))
-        .sort((a, b) => b.score - a.score);
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 24);
     }
     function card({
       b,

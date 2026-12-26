@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
-import { db } from "@/db";
+import { db, pool } from "@/db";
 import {
   projectMembers,
   projectRoles,
@@ -150,4 +150,44 @@ function revalidatePost(postId: string) {
   revalidatePath("/feed");
   revalidatePath("/dashboard");
   revalidatePath(`/s/${postId}`);
+}
+
+export async function castVote(post: string, choice: number) {
+  const user = await getVerifiedCurrentUser();
+  if (
+    !user ||
+    !isUuid(post) ||
+    !Number.isInteger(choice) ||
+    choice < 0 ||
+    choice > 4
+  )
+    return false;
+  if (await enforceUserRateLimit("action:poll", user.id, 100, 3600))
+    return false;
+  const result = await pool.query(
+    `insert into social_votes(post_id,user_id,choice)
+ select p.id,$2,$3 from social_posts p join users u on u.id=p.author_id
+ where p.id=$1 and p.kind='POLL' and p.is_active and not u.is_suspended and (p.expires_at is null or p.expires_at>now())
+ and $3::int<cardinality(p.poll_options)
+ and not exists(select 1 from blocks b where (b.blocker_id=$2 and b.blocked_id=p.author_id) or (b.blocked_id=$2 and b.blocker_id=p.author_id))
+ on conflict(post_id,user_id) do update set choice=excluded.choice`,
+    [post, user.id, choice],
+  );
+  if (!result.rowCount) return false;
+  const { rows } = await pool.query<{
+    choice: number;
+    n: number;
+    mine: boolean;
+  }>(
+    "select choice,count(*)::int as n,bool_or(user_id=$2) as mine from social_votes where post_id=$1 group by choice",
+    [post, user.id],
+  );
+
+  return {
+    mine: rows.find((r) => r.mine)?.choice ?? choice,
+    counts: Array.from(
+      { length: 5 },
+      (_, i) => rows.find((r) => r.choice === i)?.n ?? 0,
+    ),
+  };
 }

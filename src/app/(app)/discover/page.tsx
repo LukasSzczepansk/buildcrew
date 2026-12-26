@@ -36,17 +36,18 @@ export default async function DashboardPage() {
   if (!profile) redirect("/onboarding");
 
   const [allProjects, allBuilders, weekly] = await Promise.all([
-    listProjects({ limit: 32, openOnly: true }, user.id),
-    listBuilderProfiles(user.id, { limit: 24 }),
+    listProjects({}, user.id),
+    listBuilderProfiles(user.id),
     listLaunches({ tab: "week", viewerId: user.id }),
   ]);
   const rankedProjects = allProjects
     .filter((project) => project.ownerId !== user.id)
+    .slice(0, 32)
     .map((project) => ({
       project,
       match: computeProjectMatch(
         {
-          goals: profile.goals,
+          preferences: profile.preferences,
           role: profile.role,
           level: profile.level,
           weeklyHours: profile.weeklyHours,
@@ -57,8 +58,6 @@ export default async function DashboardPage() {
           workModePreference: profile.workModePreference,
         },
         {
-          character: project.character,
-          updatedAt: project.updatedAt,
           commitment: project.commitment,
           interests: project.interests,
           technologies: project.technologies,
@@ -67,6 +66,7 @@ export default async function DashboardPage() {
           country: project.country,
           marketScope: project.marketScope,
           openRoles: project.openRoles.map((role) => ({
+            terms: role.terms,
             roleType: role.roleType,
             preferredLevel: role.preferredLevel,
             skills: role.skills,
@@ -79,6 +79,7 @@ export default async function DashboardPage() {
   const fallbackProjects = rankedProjects.slice(0, 4);
   const matchingBuilders = allBuilders
     .filter((builder) => builder.onboardingCompleted)
+    .slice(0, 24)
     .map((builder) => ({
       builder,
       match: computeMatch(
@@ -219,11 +220,11 @@ export default async function DashboardPage() {
             </h2>
             {weekly.items.slice(0, 3).map((r) => (
               <Link key={r.id} className="m14-row" href={"/launches/" + r.slug}>
-                {r.logoId ? (
+                {r.coverImage?.id ? (
                   <img
                     className="size-10 rounded-lg object-cover"
                     alt=""
-                    src={"/api/launches/images/" + r.logoId}
+                    src={"/api/launches/images/" + r.coverImage.id}
                   />
                 ) : (
                   <i>{r.title.slice(0, 2)}</i>

@@ -2,7 +2,7 @@
 
 import { and, eq, or } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
-import { db } from "@/db";
+import { db, pool } from "@/db";
 import {
   profiles,
   projectMembers,
@@ -282,4 +282,50 @@ export async function deleteLaunchComment(commentId: string) {
   await db.update(showcaseComments).set({ parentId: null }).where(eq(showcaseComments.parentId, commentId));
   await revalidateLaunch(rows[0].slug || rows[0].entryId);
   return { success: true } as const;
+}
+
+export async function signal(
+  id: string,
+  kind: "save" | "follow" | "view" | "click",
+  enabled = true,
+) {
+  const user = await getVerifiedCurrentUser();
+  if (
+    !user ||
+    !isUuid(id) ||
+    !["save", "follow", "view", "click"].includes(kind) ||
+    typeof enabled !== "boolean"
+  )
+    return false;
+  if (await enforceUserRateLimit("launch:signals", user.id, 120, 60))
+    return false;
+  const [item] = await db
+    .select({ owner: showcaseEntries.creatorId })
+    .from(showcaseEntries)
+    .where(
+      and(
+        eq(showcaseEntries.id, id),
+        eq(showcaseEntries.reviewStatus, "APPROVED"),
+      ),
+    );
+  if (
+    !item ||
+    ((kind === "view" || kind === "click") &&
+      (!enabled || item.owner === user.id))
+  )
+    return false;
+  if (enabled) {
+    await pool.query(
+      "insert into launch_signals(entry_id,user_id,kind) values ($1,$2,$3) on conflict do nothing",
+      [id, user.id, kind],
+    );
+  } else {
+    await pool.query(
+      "delete from launch_signals where entry_id=$1 and user_id=$2 and kind=$3",
+      [id, user.id, kind],
+    );
+  }
+  if (kind === "save" || kind === "follow")
+    revalidatePath("/launches", "layout");
+  return true;
 }
