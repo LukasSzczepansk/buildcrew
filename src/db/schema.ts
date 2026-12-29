@@ -1509,3 +1509,9 @@ export const swapMessages = pgTable("swap_messages", {
   body:text("body").notNull(),
   created: timestamp("created",{withTimezone:true}).notNull().defaultNow(),
 }, t=>[index("swap_chat").on(t.swapId,t.created)]);
+
+export const testCovers = pgTable("test_covers", {
+  roundId: uuid("round_id").primaryKey().references(() => testRounds.id, { onDelete: "cascade" }),
+  image: text("image").notNull(),
+  revision: uuid("revision").notNull(),
+});

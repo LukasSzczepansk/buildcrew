@@ -98,3 +98,42 @@
 .tx-form [role="alert"] {
   color: #dc4545;
 }
+.tx .tx-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200/630;
+  object-fit: contain;
+  background: var(--bc-surface-subtle);
+  border: 1px solid var(--bc-line);
+  border-radius: 11px;
+}
+.tx .tx-form .tx-auto {
+  flex-direction: row;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 400;
+}
+.tx .tx-form .tx-auto input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: #74a414;
+}
+.tx-edit {
+  padding: 14px;
+  border: 1px solid var(--bc-line);
+  border-radius: 12px;
+}
+.tx-edit summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.tx-own {
+  background: var(--bc-accent);
+  color: #1c1b17;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  font-size: 12px;
+}

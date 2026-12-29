@@ -8,7 +8,7 @@ if (!process.env.DATABASE_URL) throw new Error("Brak DATABASE_URL w .env.local l
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await client.connect();
 try {
-  for (const name of ["20261229_testuj","20261230_wymiany"]) {
+  for (const name of ["20261229_testuj","20261230_wymiany","20261231_test_covers"]) {
     const sql = await readFile(new URL("../database/migrations/"+name+".sql", import.meta.url), "utf8");
     await client.query(sql);
   }

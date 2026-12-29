@@ -1,4 +1,6 @@
 "use client";
+import Image from "next/image";
+import { useEffect } from "react";
 import { useState, useTransition, type ReactNode } from "react";
 import { submitTest } from "./actions";
 
@@ -18,6 +20,9 @@ export function TestForm({
   const [pending, start] = useTransition();
   const [error, setError] = useState("");
   const messages: Record<string, string> = {
+    noCover: en
+      ? "No usable image found. Upload a file."
+      : "Nie udało się pobrać okładki. Wybierz plik z urządzenia.",
     invalid: en
       ? "Check the URL, fields and question limits."
       : "Sprawdź adres, pola i limit pytań.",
@@ -50,7 +55,11 @@ export function TestForm({
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
-        if (Number((data.get("image") as File | null)?.size) > 3000000) {
+        if (
+          Number(
+            ((data.get("image") ?? data.get("cover")) as File | null)?.size,
+          ) > 3000000
+        ) {
           setError("image");
           return;
         }
@@ -156,6 +165,7 @@ export function NewRound({
           }
         />
       </label>
+      <CoverField en={en} fresh />
       <div className="grid gap-3 sm:grid-cols-3">
         <label>
           {en ? "Type" : "Rodzaj"}
@@ -239,5 +249,71 @@ export function NewRound({
         />
       </label>
     </TestForm>
+  );
+}
+
+export function CoverField({
+  en,
+  fresh = false,
+}: {
+  en: boolean;
+  fresh?: boolean;
+}) {
+  const [preview, set] = useState("");
+  const [bad, invalid] = useState(false);
+  useEffect(
+    () => () => {
+      if (preview) URL.revokeObjectURL(preview);
+    },
+    [preview],
+  );
+  return (
+    <div className="grid gap-2">
+      <label>
+        {en
+          ? "Cover image · JPG, PNG or WebP up to 3 MB"
+          : "Okładka · JPG, PNG lub WebP do 3 MB"}
+        <input
+          name="cover"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          required={!fresh}
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            const err =
+              !!f &&
+              (f.size > 3000000 ||
+                !["image/png", "image/jpeg", "image/webp"].includes(f.type));
+            invalid(err);
+            set(f && !err ? URL.createObjectURL(f) : "");
+          }}
+        />
+      </label>
+      {bad && (
+        <span role="alert">
+          {en
+            ? "Check the size and format."
+            : "Sprawdź rozmiar i format pliku."}
+        </span>
+      )}
+      {preview && (
+        <Image
+          unoptimized
+          width={600}
+          height={315}
+          className="tx-cover"
+          src={preview}
+          alt={en ? "Preview" : "Podgląd"}
+        />
+      )}
+      {fresh && !preview && (
+        <label className="tx-auto">
+          <input type="checkbox" name="automatic" defaultChecked />
+          {en
+            ? "If no file is selected, try the site's share image."
+            : "Jeśli nie wybiorę pliku, pobierz grafikę do udostępniania ze strony."}
+        </label>
+      )}
+    </div>
   );
 }

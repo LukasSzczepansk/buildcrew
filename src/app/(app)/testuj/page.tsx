@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { CoverField } from "./forms";
 import Link from "next/link";
 import { redirect, notFound } from "next/navigation";
 import {
@@ -33,6 +35,7 @@ type Round = {
   remaining: number;
   closed: boolean;
   reviewed: boolean;
+  revision: string | null;
 };
 type Review = {
   tester: string | null;
@@ -82,14 +85,14 @@ export default async function Testing({
       ? "t.owner=$1"
       : tab === "history"
         ? "v.id is not null"
-        : "t.owner<>$1 AND v.id is null AND remaining>(SELECT count(*) FROM test_swaps s WHERE t.id IN(s.offered,s.requested) AND s.state='active' AND s.deadline>now()) AND NOT closed AND NOT EXISTS(SELECT 1 FROM test_swaps s JOIN test_rounds other ON other.id=CASE WHEN t.id=s.offered THEN s.requested ELSE s.offered END WHERE t.id IN(s.offered,s.requested) AND other.owner=$1 AND s.state='active' AND s.deadline>now())";
+        : "v.id is null AND remaining>(SELECT count(*) FROM test_swaps s WHERE t.id IN(s.offered,s.requested) AND s.state='active' AND s.deadline>now()) AND NOT closed AND NOT EXISTS(SELECT 1 FROM test_swaps s JOIN test_rounds other ON other.id=CASE WHEN t.id=s.offered THEN s.requested ELSE s.offered END WHERE t.id IN(s.offered,s.requested) AND other.owner=$1 AND s.state='active' AND s.deadline>now())";
   const rows =
     tab === "swaps" || (tab === "new" && !id)
       ? []
       : (
           await pool.query<Round>(
-            `SELECT t.*,p.username,v.id is not null reviewed
- FROM test_rounds t JOIN users u ON u.id=t.owner JOIN profiles p ON p.user_id=t.owner
+            `SELECT t.*,c.revision,p.username,v.id is not null reviewed
+ FROM test_rounds t LEFT JOIN test_covers c ON c.round_id=t.id JOIN users u ON u.id=t.owner JOIN profiles p ON p.user_id=t.owner
  LEFT JOIN test_reviews v ON v.round_id=t.id AND v.tester=$1
  WHERE NOT u.is_suspended AND NOT EXISTS(SELECT 1 FROM blocks WHERE (blocker_id=$1 AND blocked_id=t.owner) OR (blocked_id=$1 AND blocker_id=t.owner))
  AND ($2::uuid IS NULL OR t.id=$2) AND ${filter}
@@ -119,6 +122,17 @@ export default async function Testing({
           )
         ).rows
       : [];
+  const picture = (a: Round) =>
+    a.revision ? (
+      <Image
+        unoptimized
+        className="tx-cover"
+        width={1200}
+        height={630}
+        src={"/api/test-cover?id=" + a.id + "&v=" + a.revision}
+        alt={t("Okładka projektu ", "Cover for ") + a.title}
+      />
+    ) : null;
   const progress = (a: Round) =>
     a.goal - a.remaining + "/" + a.goal + " " + t("opinii", "reviews");
   return (
@@ -167,6 +181,7 @@ export default async function Testing({
               {r.username} · {kinds[r.kind][0]} · {r.version} · {progress(r)}{" "}
               {r.closed && t("· Zamknięty", "· Closed")}
             </small>
+            {picture(r)}
             <h2>{r.title}</h2>
             <p className="whitespace-pre-wrap">{r.brief}</p>
             <a
@@ -180,6 +195,39 @@ export default async function Testing({
             </a>
             {r.owner === me && (
               <>
+                <details key={r.revision ?? "none"} className="tx-edit">
+                  <summary>
+                    {r.revision
+                      ? t("Zmień okładkę", "Edit cover")
+                      : t("Dodaj okładkę", "Add cover")}
+                  </summary>
+                  <div className="grid gap-4 mt-4">
+                    <TestForm
+                      en={en}
+                      op="cover"
+                      id={r.id}
+                      label={t("Zapisz zdjęcie", "Save image")}
+                    >
+                      <CoverField en={en} />
+                    </TestForm>
+                    <div className="flex flex-wrap gap-3">
+                      <TestForm
+                        en={en}
+                        op="fetchCover"
+                        id={r.id}
+                        label={t("Pobierz ze strony", "Fetch from site")}
+                      />
+                      {r.revision && (
+                        <TestForm
+                          en={en}
+                          op="clearCover"
+                          id={r.id}
+                          label={t("Usuń okładkę", "Remove cover")}
+                        />
+                      )}
+                    </div>
+                  </div>
+                </details>
                 {r.questions.map((x, i) => (
                   <p key={i}>
                     {i + 1}. {x}
@@ -293,20 +341,34 @@ export default async function Testing({
               return (
                 <Link
                   key={a.id}
-                  href={"/testuj?tab=" + tab + "&id=" + a.id}
+                  href={
+                    "/testuj?tab=" +
+                    (a.owner === me ? "mine" : tab) +
+                    "&id=" +
+                    a.id
+                  }
                   className="tx-panel tx-card"
                 >
+                  {picture(a)}
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex gap-2 items-center">
                       <Icon size={18} />
                       {kind} · {a.version}
                     </span>
                     <b>
-                      {tab === "discover"
-                        ? t("Wymiana 1:1", "1:1 exchange")
-                        : a.closed
-                          ? t("Zamknięty", "Closed")
-                          : progress(a)}
+                      {tab === "discover" ? (
+                        a.owner === me ? (
+                          <span className="tx-own">
+                            {t("Twój test", "Your test")}
+                          </span>
+                        ) : (
+                          t("Wymiana 1:1", "1:1 exchange")
+                        )
+                      ) : a.closed ? (
+                        t("Zamknięty", "Closed")
+                      ) : (
+                        progress(a)
+                      )}
                     </b>
                   </div>
                   <h2>{a.title}</h2>
@@ -316,8 +378,8 @@ export default async function Testing({
                       {a.username} · {new URL(a.url).hostname}
                     </small>
                     <strong>
-                      {tab === "discover"
-                        ? t("Zobacz →", "View →")
+                      {a.owner === me
+                        ? t("Zarządzaj →", "Manage →")
                         : t("Zobacz →", "View →")}
                     </strong>
                   </div>
