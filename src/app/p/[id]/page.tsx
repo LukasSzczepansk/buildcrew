@@ -1,3 +1,4 @@
+import {termsText,notice} from "@/lib/terms"
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -52,11 +53,12 @@ export async function generateMetadata({
   const labels = labelsFor(locale);
   if (!project) return { title: `${locale === "en" ? "Project" : "Projekt"} - BuildCrew`, robots: { index: false, follow: false } };
 
-  const requestedRole = project.lifecycleStatus === "ACTIVE" && query.share === "role"
+  const recruiting=project.lifecycleStatus==="ACTIVE"&&!project.expired
+  const requestedRole = recruiting && query.share === "role"
     ? project.openRoles.find((role) => role.id === query.role)
     : undefined;
   const roleLabel = requestedRole ? labels.roles[requestedRole.roleType] : null;
-  const openRoleLabels = project.lifecycleStatus === "ACTIVE" ? project.openRoles.slice(0, 2).map((role) => labels.roles[role.roleType]) : [];
+  const openRoleLabels = recruiting ? project.openRoles.slice(0, 2).map((role) => labels.roles[role.roleType]) : [];
   const baseUrl = siteUrlForLocale(locale);
   const publicUrl = `${baseUrl}/p/${project.id}`;
   const cardCredit = project.lifecycleStatus === "COMPLETED" && query.card ? (await listProjectCredits(project.id)).find((credit) => credit.id === query.card) : undefined;
@@ -130,7 +132,8 @@ export default async function PublicProjectPage({
     project.lifecycleStatus === "COMPLETED" ? listProjectCredits(project.id) : Promise.resolve([]),
   ]);
 
-  const requestedRole = project.lifecycleStatus === "ACTIVE" && query.share === "role"
+  const recruiting=project.lifecycleStatus==="ACTIVE"&&!project.expired
+  const requestedRole = recruiting && query.share === "role"
     ? project.openRoles.find((role) => role.id === query.role)
     : undefined;
   const requestedRoleLabel = requestedRole ? labels.roles[requestedRole.roleType] : null;
@@ -216,7 +219,7 @@ export default async function PublicProjectPage({
                   ) : (
                     <Button asChild><Link href={signupHref}>{project.lifecycleStatus === "COMPLETED" ? (en ? "Meet the people who built it" : "Poznaj ludzi, którzy to zbudowali") : requestedRoleLabel ? `${en ? "Join as" : "Dołącz jako"} ${requestedRoleLabel}` : (en ? "I want to join this team" : "Chcę dołączyć do tej ekipy")} <ArrowRight className="ml-1 h-4 w-4" /></Link></Button>
                   )}
-                  <ShareProjectButton projectId={project.id} projectName={project.name} projectTagline={project.tagline} openRoles={project.openRoles.map((role) => ({ id: role.id, roleType: role.roleType }))} />
+                  <ShareProjectButton projectId={project.id} projectName={project.name} projectTagline={project.tagline} openRoles={(recruiting?project.openRoles:[]).map((role) => ({ id: role.id, roleType: role.roleType }))} />
                 </div>
               </div>
               <div className="p-7 sm:p-9">
@@ -264,14 +267,14 @@ export default async function PublicProjectPage({
                     <div key={role.id} className={`flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between ${requestedRole?.id === role.id ? "border-[#b6dc55] bg-[#C8F169]/10" : "border-[var(--bc-line)]"}`}>
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <p className="font-medium">{labels.roles[role.roleType]}</p>
-                          <Badge variant={role.open > 0 ? "success" : "secondary"}>{role.open > 0 ? `${role.open} ${en ? "open" : "wolne"}` : (en ? "Filled" : "Obsadzone")}</Badge>
+                          <div><p className="font-medium">{labels.roles[role.roleType]}</p><strong>{termsText(role.terms,en)}</strong><p className="text-xs">{notice(en)}</p></div>
+                          <Badge variant={recruiting&&role.open > 0 ? "success" : "secondary"}>{!recruiting?(en?"Closed":"Zamknięte"):role.open > 0 ? `${role.open} ${en ? "open" : "wolne"}` : (en ? "Filled" : "Obsadzone")}</Badge>
                         </div>
                         {role.description ? <p className="mt-1 text-sm text-neutral-500">{role.description}</p> : null}
                         {role.skills.length ? <TechnologyStack items={role.skills} max={6} compact className="mt-2" /> : null}
                         {role.preferredLevel ? <p className="mt-1 text-[13px] text-neutral-400">{en ? "Preferred level" : "Preferowany poziom"}: {labels.levels[role.preferredLevel]}</p> : null}
                       </div>
-                      {role.open > 0 && !user ? <Button asChild size="sm"><Link href={signupHref}>{en ? "I want to join" : "Chcę dołączyć"}</Link></Button> : null}
+                      {recruiting && role.open > 0 && !user ? <Button asChild size="sm"><Link href={signupHref}>{en ? "I want to join" : "Chcę dołączyć"}</Link></Button> : null}
                     </div>
                   ))}
                 </div>

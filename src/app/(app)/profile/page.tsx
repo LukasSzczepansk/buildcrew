@@ -1,3 +1,5 @@
+import { TestReputation } from "@/components/profile/test-reputation";
+import {Preferences} from "@/components/crew/editor"
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -94,7 +96,7 @@ export default async function ProfilePage() {
         subtitle={en ? "Manage how other builders see you and what matching uses." : "Zarządzaj tym, co widzą inni builderzy i z czego korzysta matching."}
       />
 
-      <div className="mb-5 flex justify-end lg:hidden">
+      <Preferences p={profile.preferences} en={en}/><div className="mb-5 flex justify-end lg:hidden">
         <form action={logoutAction}>
           <Button type="submit" variant="outline" size="sm" className="gap-2"><LogOut className="h-4 w-4" /> {en ? "Log out" : "Wyloguj się"}</Button>
         </form>
@@ -223,6 +225,7 @@ export default async function ProfilePage() {
               <div className="flex items-center justify-between gap-3"><h2 className="text-[15px] font-semibold">{en ? "Basic information" : "Podstawowe informacje"}</h2><Button asChild variant="ghost" size="sm"><a href="#edit-profile">{en ? "Edit" : "Edytuj"}</a></Button></div>
               <dl className="mt-3 space-y-2.5 text-[12px]">
                 <InfoRow label={en ? "Username" : "Nick"} value={profile.username} />
+                <TestReputation id={profile.userId} en={en}/>
                 <InfoRow label={en ? "Primary role" : "Główna rola"} value={labels.roles[profile.role]} />
                 <InfoRow label={en ? "Level" : "Poziom"} value={labels.levels[profile.level]} />
                 <InfoRow label={en ? "Location" : "Lokalizacja"} value={location || (en ? "Not set" : "Nie ustawiono")} />

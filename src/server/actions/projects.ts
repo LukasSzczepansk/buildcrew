@@ -1,5 +1,6 @@
 "use server";
 
+import {validateImage} from "@/server/crew-image"
 import { revalidatePath } from "next/cache";
 import { and, eq, sql } from "drizzle-orm";
 import { z } from "zod";
@@ -12,7 +13,7 @@ import {
   projectInvites,
   projectIdeaInterests,
   projectMembers,
-  projectRoles,
+  projectRoles,projectCovers,
   projectTechnologies,
   projectUpdates,
   projectWorkspaceActivity,
@@ -47,6 +48,8 @@ export async function createProject(input: z.infer<typeof projectCreateSchema>) 
   const parsed = projectCreateSchema.safeParse(input);
   if (!parsed.success) return { error: appMessage(parsed.error.issues[0]?.message, locale, "Check the fields and try again.") };
   const data = parsed.data;
+  const cover=data.cover?validateImage({dataUrl:data.cover}):null
+  if(cover&&!cover.ok)return {error:locale==="en"?"Invalid image":cover.error}
 
   const result = await db.transaction(async (tx) => {
     let sourceIdeaInterestUserIds: string[] = [];
@@ -105,6 +108,7 @@ export async function createProject(input: z.infer<typeof projectCreateSchema>) 
       docsUrl: data.docsUrl || null,
     }).returning();
 
+    if(cover?.ok)await tx.insert(projectCovers).values({projectId:project.id,image:cover.image.base64});
     if (data.technologies.length) {
       await tx.insert(projectTechnologies).values(data.technologies.map((name) => ({ projectId: project.id, name })));
     }
@@ -114,7 +118,7 @@ export async function createProject(input: z.infer<typeof projectCreateSchema>) 
       description: r.description || null,
       preferredLevel: r.preferredLevel,
       skills: r.skills,
-      slots: r.slots,
+      slots: r.slots,terms:r.terms,
     })));
     await tx.insert(projectMembers).values({ projectId: project.id, userId: user.id, isOwner: true, roleType: null });
 
@@ -182,6 +186,7 @@ export async function applyToProject(projectId: string, input: z.infer<typeof ap
   const projectRows = await db.select().from(projects).where(and(eq(projects.id, projectId), eq(projects.entryType, "PROJECT"))).limit(1);
   const project = projectRows[0];
   if (!project) return { error: appMessage("Project not found.", locale) };
+  if(project.lifecycleStatus!=="ACTIVE"||Date.now()-project.renewedAt.getTime()>=30*86400000)return {error:locale==="en"?"Recruitment closed":"Rekrutacja zakończona"};
   if (project.ownerId === user.id) return { error: appMessage("You cannot apply to your own project.", locale) };
   if (await isBlockedEitherWay(user.id, project.ownerId)) return { error: appMessage("You cannot apply to this project.", locale) };
 
@@ -540,7 +545,7 @@ export async function refreshProjectRecruitmentAction(formData: FormData) {
     .where(eq(projectRoles.projectId, projectId));
   if ((roleRows[0]?.count ?? 0) === 0) return;
 
-  await db.update(projects).set({ updatedAt: new Date() }).where(eq(projects.id, projectId));
+  await db.update(projects).set({ renewedAt:new Date(), updatedAt: new Date() }).where(eq(projects.id, projectId));
   await logEvent("project_recruitment_refreshed", user.id, { projectId });
 
   revalidatePath(`/projects/${projectId}`);

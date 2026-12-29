@@ -48,6 +48,7 @@ export function CommandPalette() {
     { id: "projects", label: copy("Projekty", "Projects"), href: "/projects", icon: FolderKanban, keywords: "projekty projects" },
     { id: "mine", label: copy("Moje projekty", "My projects"), href: "/my-projects", icon: FolderKanban, keywords: "moje my projects" },
     { id: "launches", label: copy("Premiery", "Launches"), href: "/launches", icon: Rocket, keywords: "launch premiery showcase" },
+    { id: "testing", label: copy("Wymiany", "Exchanges"), href: "/testuj", icon: Rocket, keywords: "test opinie feedback" },
     { id: "feed", label: copy("Społeczność", "Community"), href: "/feed", icon: Newspaper, keywords: "feed community spolecznosc" },
     { id: "messages", label: copy("Wiadomości", "Messages"), href: "/messages", icon: MessageCircle, keywords: "chat messages wiadomosci" },
     { id: "notifications", label: copy("Powiadomienia", "Notifications"), href: "/notifications", icon: Bell, keywords: "notifications powiadomienia" },

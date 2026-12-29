@@ -1,3 +1,5 @@
+import {Ad,Save,savedIds} from "@/components/crew/cards"
+import {modes,names} from "@/lib/terms"
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -33,7 +35,10 @@ export default async function BuildersPage({ searchParams }: { searchParams: Pro
   const [myProfile, allBuilders, following, ownedProjects] = await Promise.all([getProfileByUserId(user.id), listBuilderProfiles(user.id), listFollowing(user.id), listProjectsForOwner(user.id)]);
   if (!myProfile) redirect("/onboarding");
 
+  const saved=await savedIds(user.id,"person");
   let builders = allBuilders.filter((b) => b.onboardingCompleted);
+  if(params.pay)builders=builders.filter(b=>b.preferences?.modes.some(m=>m===params.pay))
+  if(params.ads)builders=builders.filter(b=>!!b.preferences?.ad)
   if (params.group === "build") builders = builders.filter((b) => BUILDING_INTENTS.some((intent) => b.lookingFor.includes(intent)));
   if (params.group === "work") builders = builders.filter((b) => WORK_INTENTS.some((intent) => b.lookingFor.includes(intent)));
   if (params.role) builders = builders.filter((b) => b.role === params.role);
@@ -92,7 +97,7 @@ export default async function BuildersPage({ searchParams }: { searchParams: Pro
         <DiscoveryTab href="/builders?group=build" active={currentView === "build"}>{en ? "Open to building" : "Otwarci na projekty"}</DiscoveryTab>
         <DiscoveryTab href="/builders?group=work" active={currentView === "work"}>{en ? "Open to work" : "Otwarci na pracę"}</DiscoveryTab>
         <DiscoveryTab href="/builders?intent=COFOUNDER" active={currentView === "cofounders"}>{en ? "Co-founders" : "Co-founderzy"}</DiscoveryTab>
-        <DiscoveryTab href="/network" active={false}>{en ? "My network" : "Moja sieć"}</DiscoveryTab>
+        <DiscoveryTab href="/builders?ads=1" active={!!params.ads}>{en?"Looking for a project":"Szukam projektu"}</DiscoveryTab><DiscoveryTab href="/network" active={false}>{en ? "My network" : "Moja sieć"}</DiscoveryTab>
       </div>
 
       <div className="mb-5 grid gap-3 border-b border-[var(--bc-line)] pb-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
@@ -110,7 +115,7 @@ export default async function BuildersPage({ searchParams }: { searchParams: Pro
       <FilterBar
         showSearch
         searchPlaceholder={en ? "Search people, roles, skills or interests" : "Szukaj ludzi, ról, umiejętności lub zainteresowań"}
-        filters={[
+        filters={[{key:"pay",label:en?"Compensation":"Wynagrodzenie",options:modes.map((value,i)=>({value,label:names(en)[i]}))},
           { key: "role", label: en ? "Role" : "Rola", options: Object.entries(labels.roles).map(([value, label]) => ({ value, label })) },
           { key: "skill", label: en ? "Skill" : "Umiejętność", options: Object.values(SKILL_GROUPS).flat().map((s) => ({ value: s, label: s })) },
           { key: "level", label: en ? "Experience" : "Doświadczenie", options: Object.entries(labels.levels).map(([value, label]) => ({ value, label })) },
@@ -131,7 +136,7 @@ export default async function BuildersPage({ searchParams }: { searchParams: Pro
           </div>
           <div className="space-y-2.5">
             {visible.map(({ builder: b, score, reasons }) => (
-              <BuilderCard locale={locale} key={b.userId} matchScore={score} matchReasons={reasons} action={<><QuickInviteButton targetUserId={b.userId} projects={ownedProjects.filter((project) => project.lifecycleStatus === "ACTIVE").map((project) => ({ id: project.id, name: project.name }))} /><FollowButton targetUserId={b.userId} initialFollowing={followingIds.has(b.userId)} compact /></>} builder={{ userId: b.userId, username: b.username, headline: b.headline, avatarEmoji: b.avatarEmoji, role: b.role as RoleType | null, level: b.level as Level | null, weeklyHours: b.weeklyHours as Commitment | null, skills: b.skills, interests: b.interests, lookingFor: b.lookingFor, languages: b.languages, country: b.country, city: b.city, workModePreference: b.workModePreference, lastActiveAt: b.lastActiveAt, createdAt: b.createdAt }} />
+              <div key={b.userId}><BuilderCard locale={locale} matchScore={score} matchReasons={reasons} action={<><Save id={b.userId} kind="person" saved={saved.has(b.userId)} en={en}/><QuickInviteButton targetUserId={b.userId} projects={ownedProjects.filter((project) => project.lifecycleStatus === "ACTIVE").map((project) => ({ id: project.id, name: project.name }))} /><FollowButton targetUserId={b.userId} initialFollowing={followingIds.has(b.userId)} compact /></>} builder={{ userId: b.userId, username: b.username, headline: b.headline, avatarEmoji: b.avatarEmoji, role: b.role as RoleType | null, level: b.level as Level | null, weeklyHours: b.weeklyHours as Commitment | null, skills: b.skills, interests: b.interests, lookingFor: b.lookingFor, languages: b.languages, country: b.country, city: b.city, workModePreference: b.workModePreference, lastActiveAt: b.lastActiveAt, createdAt: b.createdAt }} /><Ad en={en} p={b.preferences}/></div>
             ))}
           </div>
           {hasMore ? (

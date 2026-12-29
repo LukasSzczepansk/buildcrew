@@ -1,7 +1,7 @@
 import type { AppLocale } from "@/lib/site-config";
 import type { LaunchNeed, ShowcaseCategory, ShowcaseStatus } from "@/db/schema";
 
-export type LaunchTab = "today" | "week" | "new" | "popular";
+export type LaunchTab = "today" | "month" | "week" | "new" | "popular";
 
 export const LAUNCH_CATEGORIES: readonly ShowcaseCategory[] = ["SAAS", "AI", "WEB", "MOBILE", "GAMES", "DEVTOOLS", "EDUCATION", "OTHER"];
 export const LAUNCH_NEEDS: readonly LaunchNeed[] = ["FEEDBACK", "TESTERS", "TEAM", "USERS"];
@@ -27,7 +27,7 @@ export function launchNeedLabel(value: LaunchNeed, locale: AppLocale) { return n
 export function launchStatusLabel(value: ShowcaseStatus, locale: AppLocale) { return statusLabels[locale][value]; }
 
 export function normalizeLaunchTab(value: string | null | undefined): LaunchTab {
-  if (value === "week" || value === "new" || value === "popular") return value;
+  if (value === "month" || value === "week" || value === "new" || value === "popular") return value;
   return "today";
 }
 

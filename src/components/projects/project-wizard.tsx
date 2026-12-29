@@ -1,5 +1,6 @@
 "use client";
 
+import {prepareImage} from "@/components/crew/prepare"
 import * as React from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Plus, Trash2, X } from "lucide-react";
@@ -72,7 +73,9 @@ import type {
 import { createProject } from "@/server/actions/projects";
 
 const DRAFT_KEY_PREFIX = "buildcrew:project-draft:v2";
-const TOTAL_STEPS = 5;
+import {empty,termSchema,termsText,type Terms} from "@/lib/terms";
+import {TermsEditor} from "@/components/crew/editor";
+const TOTAL_STEPS = 3;
 
 
 type RoleDraft = {
@@ -80,10 +83,11 @@ type RoleDraft = {
   description: string;
   preferredLevel: Level | "";
   skills: string[];
-  slots: number;
+  slots: number; terms: Terms;
 };
 
 type FormState = {
+  cover?:string;
   name: string;
   tagline: string;
   description: string;
@@ -119,7 +123,7 @@ const EMPTY_ROLE: RoleDraft = {
   description: "",
   preferredLevel: "",
   skills: [],
-  slots: 1,
+  slots: 1,terms:empty,
 };
 
 const EMPTY_FORM: FormState = {
@@ -199,6 +203,7 @@ export function ProjectWizard({
   const [form, setForm] = React.useState<FormState>(initialForm);
 
   React.useEffect(() => {
+    const restore=window.setTimeout(()=>{
     try {
       const raw = window.localStorage.getItem(storageKey);
       if (raw) {
@@ -226,11 +231,12 @@ export function ProjectWizard({
     } finally {
       setHydrated(true);
     }
+    },0);return ()=>window.clearTimeout(restore)
   }, [storageKey]);
 
   React.useEffect(() => {
     if (!hydrated) return;
-    setDraftState((current) => (current === "restored" ? current : "saving"));
+
     const timer = window.setTimeout(() => {
       try {
         if (hasUsefulDraft(form)) {
@@ -256,12 +262,10 @@ export function ProjectWizard({
           Boolean(form.projectType) &&
           Boolean(form.stage) &&
           form.interests.length >= 1
-        );
+        ) && form.description.trim().length >= 20 && form.technologies.length >= 1 && form.goal.trim().length >= 3;
       case 2:
-        return form.description.trim().length >= 20 && form.technologies.length >= 1 && form.goal.trim().length >= 3;
+        return form.roles.length >= 1 && form.roles.every((role) => Boolean(role.roleType)&&termSchema.safeParse(role.terms).success);
       case 3:
-        return form.roles.length >= 1 && form.roles.every((role) => Boolean(role.roleType));
-      case 4:
         return Boolean(form.commitment && form.collaborationMode && form.collaborationPace && form.duration && form.projectLanguage && form.marketScope) && form.character.length >= 1 && form.needs.length >= 1;
       default:
         return true;
@@ -304,6 +308,7 @@ export function ProjectWizard({
   async function handleSubmit() {
     setPending(true);
     const result = await createProject({
+      cover:form.cover,
       name: form.name.trim(),
       tagline: form.tagline.trim(),
       description: form.description.trim(),
@@ -323,7 +328,7 @@ export function ProjectWizard({
         description: role.description.trim(),
         preferredLevel: role.preferredLevel || undefined,
         skills: role.skills,
-        slots: role.slots,
+        slots: role.slots,terms:role.terms,
       })),
       commitment: form.commitment as Commitment,
       collaborationMode: form.collaborationMode as CollaborationMode,
@@ -358,6 +363,7 @@ export function ProjectWizard({
 
   function next() {
     if (!canProceed) return;
+
     if (step === TOTAL_STEPS) {
       void handleSubmit();
       return;
@@ -375,8 +381,8 @@ export function ProjectWizard({
     <div className="mx-auto w-full max-w-[900px] pb-16">
       {dialog}
       <div className="border-y border-[var(--bc-line)]">
-        <div className="flex min-w-max overflow-x-auto">
-          {(locale === "en" ? ["Basics", "Project", "Team", "Collaboration", "Preview"] : ["Podstawy", "Projekt", "Zespół", "Współpraca", "Podgląd"]).map((label, index) => {
+        <div className="flex overflow-x-auto">
+          {(locale === "en" ? ["Project","Team","Publish"] : ["Projekt","Zespół","Publikacja"]).map((label, index) => {
             const currentStep = index + 1;
             const active = currentStep === step;
             const done = currentStep < step;
@@ -384,7 +390,7 @@ export function ProjectWizard({
               <div
                 key={label}
                 className={cn(
-                  "relative flex min-w-[138px] flex-1 items-center gap-2 border-r border-[var(--bc-line)] px-4 py-3 text-[13px] last:border-r-0",
+                  "relative flex min-w-0 flex-1 items-center gap-2 border-r border-[var(--bc-line)] px-4 py-3 text-[13px] last:border-r-0",
                   active ? "font-semibold text-[var(--bc-ink)]" : done ? "text-[var(--bc-ink)]" : "text-[var(--bc-faint)]",
                 )}
               >
@@ -416,10 +422,10 @@ export function ProjectWizard({
 
       <section className="mt-8">
         {step === 1 ? <BasicsStep form={form} setForm={setForm} /> : null}
-        {step === 2 ? <ProjectStep form={form} setForm={setForm} /> : null}
-        {step === 3 ? <CrewStep form={form} updateRole={updateRole} addRole={addRole} removeRole={removeRole} /> : null}
-        {step === 4 ? <CollaborationStep form={form} setForm={setForm} /> : null}
-        {step === 5 ? <PreviewStep form={form} qualityHints={qualityHints} /> : null}
+        {step === 1 ? <ProjectStep form={form} setForm={setForm} /> : null}
+        {step === 2 ? <CrewStep form={form} updateRole={updateRole} addRole={addRole} removeRole={removeRole} /> : null}
+        {step === 3 ? <CollaborationStep form={form} setForm={setForm} /> : null}
+        {step === 3 ? <PreviewStep form={form} qualityHints={qualityHints} /> : null}
       </section>
 
       <div className="mt-10 flex items-center justify-between border-t border-[var(--bc-line)] pt-5">
@@ -427,7 +433,7 @@ export function ProjectWizard({
           {copy("Wstecz", "Back")}
         </Button>
         <div className="flex items-center gap-3">
-          {!canProceed && step < TOTAL_STEPS ? <span className="hidden text-[12px] text-[var(--bc-faint)] sm:inline">{copy("Uzupełnij wymagane pola.", "Complete the required fields.")}</span> : null}
+          {!canProceed ? <span className="hidden text-[12px] text-[var(--bc-faint)] sm:inline">{copy("Uzupełnij wymagane pola.", "Complete the required fields.")}</span> : null}
           <Button type="button" onClick={next} disabled={!canProceed || pending}>
             {pending ? copy("Publikowanie…", "Publishing…") : step === TOTAL_STEPS ? copy("Opublikuj projekt", "Publish project") : copy("Dalej", "Next")}
           </Button>
@@ -506,7 +512,7 @@ function ProjectStep({ form, setForm }: { form: FormState; setForm: React.Dispat
   const labels = labelsFor(locale);
   return (
     <StepShell
-      eyebrow={copy("02 / Projekt", "02 / Project")}
+      eyebrow={copy("01 / Projekt", "02 / Project")}
       title={copy("Pokaż stan projektu, nie tylko pomysł.", "Show the state of the project, not just the idea.")}
       subtitle={copy("Im więcej konkretu, tym łatwiej komuś zdecydować, czy chce poświęcić czas na rozmowę.", "The more concrete the project is, the easier it is for someone to decide whether it’s worth a conversation.")}
     >
@@ -561,6 +567,14 @@ function ProjectStep({ form, setForm }: { form: FormState; setForm: React.Dispat
         />
       </Field>
 
+      <Field label={copy("Miniaturka projektu","Project cover")}>
+      <input type="file" accept="image/png,image/jpeg,image/webp" onChange={async event=>{
+       const file=event.target.files?.[0];if(!file)return
+       try{const img=await prepareImage(file);URL.revokeObjectURL(img.preview);setForm(f=>({...f,cover:img.dataUrl}))}catch{toast.error(copy("Nie udało się dodać obrazu. Wybierz mniejszy plik.","Could not add cover. Try a smaller image."))}
+      }}/>
+      {form.cover&&<button type="button" className="crew-alt" onClick={()=>setForm(f=>({...f,cover:undefined}))}>{copy("Usuń miniaturkę","Remove cover")}</button>}
+      </Field>
+      <details className="crew-panel"><summary>{copy("Zaawansowane · wkład i linki","Advanced · contribution and links")}</summary>
       <Field label={copy("Twój wkład", "Your contribution")} hint={`${form.ownerContribution.length}/400`} description={copy("Opcjonalne, ale pomaga zrozumieć, czego nie szukasz u innych.", "Optional, but it helps others understand what you’re already covering.")}>
         <Textarea
           value={form.ownerContribution}
@@ -582,7 +596,7 @@ function ProjectStep({ form, setForm }: { form: FormState; setForm: React.Dispat
           <LinkField label="Design / Figma" value={form.designUrl} onChange={(designUrl) => setForm((current) => ({ ...current, designUrl }))} placeholder="https://figma.com/…" />
           <LinkField label={copy("Dokumentacja", "Documentation")} value={form.docsUrl} onChange={(docsUrl) => setForm((current) => ({ ...current, docsUrl }))} placeholder="https://…" />
         </div>
-      </div>
+      </div></details>
     </StepShell>
   );
 }
@@ -603,7 +617,7 @@ function CrewStep({
   const labels = labelsFor(locale);
   return (
     <StepShell
-      eyebrow={copy("03 / Ekipa", "03 / Team")}
+      eyebrow={copy("02 / Ekipa", "02 / Team")}
       title={copy("Opisz osoby, których naprawdę potrzebujesz.", "Describe the people you actually need.")}
       subtitle={copy("Wymagania zapisane przy roli są bardziej użyteczne niż ogólny stack projektu.", "Role-specific requirements are more useful than a generic project stack.")}
     >
@@ -650,6 +664,7 @@ function CrewStep({
             </div>
 
             <div className="mt-4">
+              <TermsEditor en={locale==="en"} terms={role.terms} update={terms=>updateRole(index,{terms})}/>
               <Field label={copy("Zakres odpowiedzialności", "Responsibilities")} hint={`${role.description.length}/360`} compact>
                 <Textarea
                   value={role.description}
@@ -689,7 +704,7 @@ function CollaborationStep({ form, setForm }: { form: FormState; setForm: React.
   const intl = internationalLabels(locale);
   return (
     <StepShell
-      eyebrow={copy("04 / Współpraca", "04 / Collaboration")}
+      eyebrow={copy("03 / Współpraca", "03 / Collaboration")}
       title={copy("Ustal oczekiwania zanim zacznie się rozmowa.", "Set expectations before the conversation starts.")}
       subtitle={copy("Te dane pomagają odsiać niedopasowania czasowe i organizacyjne.", "These details help filter out mismatches in time commitment and working style.")}
     >
@@ -804,7 +819,7 @@ function PreviewStep({ form, qualityHints }: { form: FormState; qualityHints: st
   const intl = internationalLabels(locale);
   return (
     <StepShell
-      eyebrow={copy("05 / Podgląd", "05 / Preview")}
+      eyebrow={copy("03 / Podgląd", "03 / Preview")}
       title={copy("Sprawdź, czy projekt mówi wystarczająco dużo.", "Check whether the project says enough.")}
       subtitle={copy("Po publikacji od razu przejdziesz do projektu i będziesz mógł go udostępnić.", "After publishing, you’ll go straight to the project and can share it immediately.")}
     >
@@ -850,7 +865,7 @@ function PreviewStep({ form, qualityHints }: { form: FormState; qualityHints: st
                 <p className="text-[13px] leading-5 text-[var(--bc-muted)]">{role.description || copy("Zakres nie został jeszcze opisany.", "Responsibilities have not been described yet.")}</p>
                 {role.skills.length ? <p className="mt-2 text-[12px] text-[var(--bc-faint)]">{role.skills.join(" · ")}</p> : null}
               </div>
-              <p className="text-[13px] tabular-nums text-[var(--bc-muted)] sm:text-right">{role.slots} {copy(role.slots === 1 ? "opening" : "openings", role.slots === 1 ? "opening" : "openings")}</p>
+              <p className="text-[13px] tabular-nums text-[var(--bc-muted)] sm:text-right">{termsText(role.terms,locale==="en")} · {role.slots} {copy(role.slots === 1 ? "miejsce" : "miejsc", role.slots === 1 ? "opening" : "openings")}</p>
             </div>
           ))}
         </div>

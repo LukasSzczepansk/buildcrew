@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, FolderKanban, HelpCircle, LayoutDashboard, MessageCircle, MoreHorizontal, Newspaper, Rocket, User, Users } from "lucide-react";
+import { Plus,Compass,Bookmark,ClipboardCheck,Bell, FolderKanban, HelpCircle, LayoutDashboard, MessageCircle, MoreHorizontal, Newspaper, Rocket, User, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCopy } from "@/components/i18n/locale-provider";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -12,11 +12,17 @@ export function MobileNav({ unreadMessages = 0 }: { unreadMessages?: number }) {
   const copy = useCopy();
   const navItems = [
     { href: "/dashboard", label: copy("Start", "Home"), icon: LayoutDashboard },
-    { href: "/builders", label: copy("Ludzie", "People"), icon: Users },
     { href: "/projects", label: copy("Projekty", "Projects"), icon: FolderKanban },
+    { href:"/projects/new", label:copy("Dodaj","Add"),icon:Plus },
+    { href: "/builders", label: copy("Ludzie", "People"), icon: Users },
     { href: "/messages", label: copy("Wiadomości", "Messages"), icon: MessageCircle },
   ] as const;
   const moreItems = [
+    {href:"/matches",label:copy("Dopasowania","Matches"),icon:Compass},
+    {href:"/my-projects",label:copy("Moje projekty","My projects"),icon:FolderKanban},
+    {href:"/saved",label:copy("Zapisane","Saved"),icon:Bookmark},
+    {href:"/applications",label:copy("Moje zgłoszenia","Applications"),icon:FolderKanban},
+    {href:"/testuj",label:copy("Wymiany","Exchanges"),icon:ClipboardCheck},
     { href: "/feed", label: copy("Społeczność", "Community"), icon: Newspaper },
     { href: "/launches", label: copy("Premiery", "Launches"), icon: Rocket },
     { href: "/notifications", label: copy("Powiadomienia", "Notifications"), icon: Bell },
@@ -37,10 +43,10 @@ export function MobileNav({ unreadMessages = 0 }: { unreadMessages?: number }) {
   return (
     <nav
       aria-label={copy("Nawigacja główna", "Main navigation")}
-      className="fixed inset-x-0 bottom-0 z-40 flex border-t border-[var(--bc-line)] bg-[var(--bc-surface)]/95 px-1 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex border-t border-[var(--bc-line)] bg-[var(--bc-surface)]/95 px-1 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] lg:hidden"
     >
       {navItems.map((item) => {
-        const active = isActive(item.href);
+        const active = item.href==="/projects"&&pathname==="/projects/new"?false:isActive(item.href);
         const Icon = item.icon;
         return (
           <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={itemClass(active)}>
@@ -56,12 +62,12 @@ export function MobileNav({ unreadMessages = 0 }: { unreadMessages?: number }) {
         );
       })}
       <DropdownMenu>
-        <DropdownMenuTrigger className={cn(itemClass(moreActive), "outline-none")} aria-label={copy("Więcej", "More")}>
-          <span className={cn("h-[2px] w-4 rounded-full", moreActive ? "bg-[var(--bc-accent)]" : "bg-transparent")} />
+        <DropdownMenuTrigger className="fixed top-5 right-4 z-50 flex h-9 w-9 items-center justify-center rounded-full border bg-[var(--bc-surface)] shadow-sm" aria-label={copy("Więcej", "More")}>
+
           <MoreHorizontal className="h-5 w-5" strokeWidth={moreActive ? 2 : 1.7} />
-          <span>{copy("Więcej", "More")}</span>
+
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" side="top" className="min-w-[13rem]">
+        <DropdownMenuContent align="end" side="bottom" className="max-h-[75dvh] overflow-auto min-w-[13rem]">
           {moreItems.map((item) => {
             const Icon = item.icon;
             return (

@@ -1,3 +1,4 @@
+import {termSchema} from "./terms";
 import { z } from "zod";
 import {
   characterEnum,
@@ -155,10 +156,12 @@ export const projectRoleSchema = z.object({
   description: z.string().trim().max(360).optional().or(z.literal("")),
   preferredLevel: z.enum(levelEnum).optional(),
   skills: z.array(z.string().trim().min(1).max(40)).max(12).default([]),
+  terms:termSchema.optional(),
   slots: z.coerce.number().int().min(1).max(10).default(1),
 });
 
 export const projectCreateSchema = z.object({
+  cover:z.string().max(660000).optional(),
   name: z.string().trim().min(2, "Enter a project name.").max(60),
   tagline: z.string().trim().min(4, "Add a short tagline.").max(120),
   description: z.string().trim().min(20, "Describe the project in at least 20 characters.").max(2400),

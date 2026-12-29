@@ -151,6 +151,7 @@ export const workModePreferenceEnum = ["REMOTE", "HYBRID", "ON_SITE", "FLEXIBLE"
 export type WorkModePreference = (typeof workModePreferenceEnum)[number];
 
 export const profiles = pgTable("profiles", {
+  preferences: jsonb("crew_preferences").$type<import("@/lib/terms").Prefs>(),
   userId: uuid("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
   username: text("username").notNull(),
   role: text("role").$type<RoleType>(),
@@ -306,6 +307,7 @@ export const crews = pgTable("crews", {
 });
 
 export const projects = pgTable("projects", {
+  renewedAt: timestamp("renewed_at",{withTimezone:true}).defaultNow().notNull(),
   id: uuidPk(),
   ownerId: uuid("owner_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   crewId: uuid("crew_id").references(() => crews.id, { onDelete: "set null" }),
@@ -474,6 +476,7 @@ export const projectRoles = pgTable("project_roles", {
   description: text("description"),
   preferredLevel: text("preferred_level").$type<Level>(),
   skills: text("skills").array().$type<string[]>().notNull().default(sql`'{}'::text[]`),
+  terms: jsonb("terms").$type<import("@/lib/terms").Terms>(),
   slots: integer("slots").notNull().default(1),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [check("project_roles_slots_check", sql`${t.slots} between 1 and 10`)]);
@@ -1446,3 +1449,63 @@ export const analyticsEvents = pgTable("analytics_events", {
   metadata: jsonb("metadata"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+export const crewActions=pgTable("crew_actions",{
+ id:uuidPk(),owner:uuid("owner").notNull().references(()=>users.id,{onDelete:"cascade"}),kind:text("kind").notNull(),target:uuid("target").notNull(),value:text("value").notNull(),note:text("note").notNull().default(""),at:timestamp("at",{withTimezone:true}).notNull().defaultNow()
+},t=>[uniqueIndex("crew_action_key").on(t.owner,t.kind,t.target)])
+export const duels=pgTable("crew_duels",{
+ id:uuidPk(),voter:uuid("voter").notNull().references(()=>users.id,{onDelete:"cascade"}),a:uuid("a").notNull().references(()=>showcaseEntries.id,{onDelete:"cascade"}),b:uuid("b").notNull().references(()=>showcaseEntries.id,{onDelete:"cascade"}),won:boolean("won").notNull(),at:timestamp("at",{withTimezone:true}).notNull().defaultNow()
+},t=>[uniqueIndex("crew_duel_key").on(t.voter,t.a,t.b)])
+
+export const projectCovers=pgTable("crew_covers",{
+ projectId:uuid("project_id").primaryKey().references(()=>projects.id,{onDelete:"cascade"}),
+ image:text("image").notNull()
+})
+
+export const testRounds = pgTable("test_rounds", {
+  id: uuidPk(),
+  owner: uuid("owner").notNull().references(() => users.id, {onDelete:"cascade"}),
+  project: uuid("project").references(() => projects.id, {onDelete:"set null"}),
+  title: text("title").notNull(),
+  url: text("url").notNull(),
+  version: text("version").notNull(),
+  kind: text("kind").notNull(),
+  brief: text("brief").notNull(),
+  questions: text("questions").array().notNull(),
+  goal: integer("goal").notNull(),
+  remaining: integer("remaining").notNull(),
+  closed: boolean("closed").notNull().default(false),
+  created: timestamp("created",{withTimezone:true}).notNull().defaultNow(),
+}, t=>[uniqueIndex("test_version").on(t.owner,t.url,t.version),
+  check("test_slots",sql`${t.goal} between 1 and 50 and ${t.remaining} between 0 and ${t.goal}`)]);
+export const testReviews = pgTable("test_reviews", {
+  id: uuidPk(),
+  roundId: uuid("round_id").notNull().references(()=>testRounds.id,{onDelete:"cascade"}),
+  tester: uuid("tester").references(()=>users.id,{onDelete:"set null"}),
+  rating: integer("rating").notNull(),
+  feedback: text("feedback").notNull(),
+  bugs: text("bugs").notNull(),
+  answers: text("answers").array().notNull(),
+  screenshot: text("screenshot"),
+  helpful: boolean("helpful").notNull().default(false),
+  created: timestamp("created",{withTimezone:true}).notNull().defaultNow(),
+}, t=>[uniqueIndex("one_test").on(t.roundId,t.tester),index("tester_history").on(t.tester),
+check("test_rating",sql`${t.rating} between 1 and 5`)]);
+
+export const testSwaps = pgTable("test_swaps", {
+  id: uuidPk(),
+  offered: uuid("offered").notNull().references(()=>testRounds.id,{onDelete:"cascade"}),
+  requested: uuid("requested").notNull().references(()=>testRounds.id,{onDelete:"cascade"}),
+  state: text("state").notNull().default("pending"),
+  created: timestamp("created",{withTimezone:true}).notNull().defaultNow(),
+  deadline: timestamp("deadline",{withTimezone:true}),
+  submittedBy: uuid("submitted_by").references(()=>users.id,{onDelete:"set null"}),
+  draft: jsonb("draft"),
+},t=>[index("swaps_offered").on(t.offered),index("swaps_requested").on(t.requested)]);
+export const swapMessages = pgTable("swap_messages", {
+  id: uuidPk(),
+  swapId: uuid("swap_id").notNull().references(()=>testSwaps.id,{onDelete:"cascade"}),
+  sender: uuid("sender").notNull().references(()=>users.id,{onDelete:"cascade"}),
+  body:text("body").notNull(),
+  created: timestamp("created",{withTimezone:true}).notNull().defaultNow(),
+}, t=>[index("swap_chat").on(t.swapId,t.created)]);

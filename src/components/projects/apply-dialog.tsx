@@ -21,12 +21,12 @@ import type { Commitment, Level, RoleType } from "@/db/schema";
 import { applyToProject } from "@/server/actions/projects";
 
 export function ApplyDialog({
-  projectId,
+  projectId,terms,
   roleId,
   roleType,
   myProfile,
 }: {
-  projectId: string;
+  projectId: string;terms?:string;
   roleId: string;
   roleType: RoleType;
   myProfile: { role: RoleType | null; skills: string[]; level: Level | null; weeklyHours: Commitment | null };
@@ -59,7 +59,7 @@ export function ApplyDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{copy("Dołącz jako", "Join as")} {labels.roles[roleType]}</DialogTitle>
-          <DialogDescription>{copy("To nie rozmowa o pracę. Autor projektu zobaczy Twój profil i krótką wiadomość o tym, co chcesz wnieść do wspólnego projektu.", "This is not a job application. The project owner will see your profile and a short note about what you want to contribute.")}</DialogDescription>
+          <DialogDescription>{terms} {copy("Autor zobaczy Twój profil i wiadomość. Warunki i rozliczenia ustalacie poza platformą.","The owner will see your profile and message. Agree on terms and settle outside the platform.")}</DialogDescription>
         </DialogHeader>
 
         <div className="rounded-[var(--bc-radius-sm)] bg-[var(--bc-surface-subtle)] p-4 text-sm dark:bg-neutral-800/50">

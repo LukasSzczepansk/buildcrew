@@ -73,6 +73,7 @@ async function attachRelations(projectRows: (typeof projects.$inferSelect)[], vi
     }));
     return {
       ...project,
+      expired:Date.now()-project.renewedAt.getTime()>=30*86400000,
       technologies,
       roles: rolesWithAvailability,
       openRoles: rolesWithAvailability.filter((r) => r.open > 0),
@@ -114,7 +115,7 @@ export async function listProjects(filters: ProjectFilters = {}, viewerId?: stri
     .where(conditions.length > 0 ? and(...conditions) : undefined)
     .orderBy(desc(projects.updatedAt));
 
-  let withRelations = (await attachRelations(rows, viewerId)).filter((p) => !p.owner?.isSuspended);
+  let withRelations = (await attachRelations(rows, viewerId)).filter((p) => !p.owner?.isSuspended && p.openRoles.length && !p.expired);
 
   if (viewerId) {
     const blockRows = await db.select({ blockerId: blocks.blockerId, blockedId: blocks.blockedId }).from(blocks)

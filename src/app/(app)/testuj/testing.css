@@ -1,0 +1,100 @@
+.tx {
+  color: var(--bc-ink);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.tx nav {
+  flex-wrap: wrap;
+}
+.tx nav a {
+  color: var(--bc-muted);
+  border-bottom: 2px solid transparent;
+}
+.tx nav [aria-current],
+.tx nav a:hover {
+  color: var(--bc-ink);
+  border-color: var(--bc-accent-strong);
+  font-weight: 600;
+}
+.tx-panel,
+.tx-form,
+.tx-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.tx-panel {
+  padding: clamp(16px, 3vw, 24px);
+  background: var(--bc-surface);
+  border: 1px solid var(--bc-line);
+  border-radius: 16px;
+}
+.tx-panel h2 {
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.tx small,
+.tx-card p,
+.tx-form p:not([role]) {
+  color: var(--bc-muted);
+  font-size: 13px;
+}
+.tx-primary,
+.tx-secondary {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.tx-primary {
+  background: var(--bc-accent);
+  color: #1c1b17;
+}
+.tx-secondary {
+  border: 1px solid var(--bc-line);
+}
+.tx-card:hover,
+.tx-secondary:hover {
+  border-color: var(--bc-accent-strong);
+  background: var(--bc-surface-subtle);
+}
+.tx-primary:hover {
+  filter: brightness(0.95);
+}
+.tx button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.tx-form label {
+  font-weight: 550;
+  gap: 6px;
+}
+.tx-form :is(input:not([type="hidden"]), textarea, select) {
+  border: 1px solid var(--bc-line);
+  background: var(--bc-surface-subtle);
+  border-radius: 9px;
+  padding: 10px;
+  width: 100%;
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+}
+.tx-form input::file-selector-button {
+  cursor: pointer;
+  font-weight: 600;
+  margin-right: 10px;
+}
+.tx-form textarea {
+  resize: vertical;
+}
+.tx-form [role="alert"] {
+  color: #dc4545;
+}

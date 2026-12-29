@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plus, User } from "lucide-react";
+import { User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
@@ -16,16 +16,14 @@ export async function Topbar({ title, subtitle }: { title?: string; subtitle?: s
 
   return (
     <header className="mb-6 border-b border-[var(--bc-line)] pb-4">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-start sm:justify-between max-lg:pr-10">
         <div className="min-w-0">
           {title ? <h1 className="bc-page-title">{title}</h1> : null}
           {subtitle ? <p className="mt-1.5 max-w-[680px] text-sm leading-5 text-[var(--bc-muted)]">{subtitle}</p> : null}
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           <SearchTrigger />
-          <Button asChild size="sm" className="hidden sm:inline-flex"><Link href="/projects/new">{en ? "Create project" : "Dodaj projekt"}</Link></Button>
-          <Button asChild size="icon" variant="secondary" className="sm:hidden" aria-label={en ? "Create project" : "Dodaj projekt"}><Link href="/projects/new"><Plus className="h-4 w-4" /></Link></Button>
-          <LanguageSwitcher compact className="hidden sm:inline-flex" />
+          <LanguageSwitcher compact className="hidden" />
           <Button asChild size="icon" variant="ghost" className="lg:hidden" aria-label={en ? "Profile" : "Profil"}><Link href="/profile"><User className="h-4 w-4" /></Link></Button>
           <ThemeToggle />
           <NotificationBell notifications={notifications} />

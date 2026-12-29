@@ -103,7 +103,7 @@ function OwnedProjects({ projects, pendingByProject, locale, labels }: {
           const memberCount = Math.max(project.members.length, 1);
           const openRoleCount = project.openRoles.length;
           const openSlots = project.openRoles.reduce((sum, role) => sum + Math.max(0, role.open ?? 0), 0);
-          const freshness = getProjectFreshness(project.updatedAt, new Date(), locale);
+          const freshness = getProjectFreshness(project.renewedAt, new Date(), locale);
           const staleRecruitment = project.lifecycleStatus === "ACTIVE" && openSlots > 0 && freshness.stale;
           const openRoleNames = project.openRoles.slice(0, 2).map((role) => labels.roles[role.roleType]).join(", ");
 
@@ -117,6 +117,7 @@ function OwnedProjects({ projects, pendingByProject, locale, labels }: {
                     <span className="text-[11px] font-medium text-[var(--bc-faint)]">{labels.stages[project.stage]}</span>
                   </div>
                   <p className="mt-1 line-clamp-1 max-w-[700px] text-[13px] leading-5 text-[var(--bc-muted)]">{project.tagline}</p>
+                  {openSlots>0&&<Link className="crew-alt mt-2" href={"/matches?team="+project.id}>{en?"Complete team":"Uzupełnij zespół"} ↗</Link>}
                   <TechnologyStack items={project.technologies} max={3} compact className="mt-2.5 gap-1.5" />
                   <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-[var(--bc-faint)]">
                     <span className="inline-flex items-center gap-1.5"><UsersRound className="h-3.5 w-3.5" strokeWidth={1.7} />{memberCount} {en ? (memberCount === 1 ? "person" : "people") : (memberCount === 1 ? "osoba" : "osoby")}</span>

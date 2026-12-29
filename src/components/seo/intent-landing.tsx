@@ -61,7 +61,7 @@ export function IntentLanding({ config }: { config: IntentPageConfig }) {
       <header className="border-b border-[var(--bc-line)] bg-[var(--bc-surface)]">
         <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.02em]"><span className="h-4 w-[5px] bg-[var(--bc-accent)]" />BuildCrew</Link>
-          <div className="flex items-center gap-2"><LanguageSwitcher compact /><Button asChild variant="ghost" size="sm"><Link href="/projekty">Projekty</Link></Button><Button asChild size="sm"><Link href="/signup">Dołącz</Link></Button></div>
+          <div className="flex items-center gap-2"><LanguageSwitcher compact /><Button asChild variant="ghost" size="sm"><Link href="/explore/projects">Projekty</Link></Button><Button asChild size="sm"><Link href="/signup">Dołącz</Link></Button></div>
         </div>
       </header>
 

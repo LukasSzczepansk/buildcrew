@@ -1,3 +1,9 @@
+import {imagePath,gallery,Save,savedIds} from "@/components/crew/cards"
+import {ChangeTerms} from "@/components/crew/editor"
+import {termsText,notice} from "@/lib/terms"
+import {computeProjectMatch} from "@/lib/project-matching"
+import {Discussion,Recent} from "@/components/crew/extras"
+import Image from "next/image"
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -71,6 +77,10 @@ export default async function ProjectDetailPage({
     project.lifecycleStatus === "COMPLETED" ? listProjectCredits(project.id) : Promise.resolve([]),
   ]);
 
+  const expired=project.expired
+  const [images,saved]=await Promise.all([gallery([id]),savedIds(user.id)])
+  const fit=myProfile?computeProjectMatch(myProfile,project,locale):null
+  const best=project.openRoles.find(r=>r.id===fit?.roleId)
   const isOwner = project.ownerId === user.id;
   const myMembership = project.members.find((member) => member.userId === user.id);
   const isMember = Boolean(myMembership);
@@ -78,13 +88,14 @@ export default async function ProjectDetailPage({
   const trialTasks = project.lifecycleStatus === "ACTIVE" && !isOwner ? await listActiveTrialTasksForProject(project.id) : [];
   const myTrialAttempts = trialTasks.length ? await listMyTrialAttempts(user.id, trialTasks.map((task) => task.id)) : [];
   const openSlots = project.openRoles.reduce((sum, role) => sum + Math.max(0, role.open ?? 0), 0);
-  const freshness = getProjectFreshness(project.updatedAt, new Date(), locale);
+  const freshness = getProjectFreshness(project.renewedAt, new Date(), locale);
   const staleRecruitment = project.lifecycleStatus === "ACTIVE" && openSlots > 0 && freshness.stale;
 
   return (
     <div>
       <Topbar />
 
+      {images[0]&&<Image unoptimized width={1240} height={390} alt={project.name} className="mb-5 max-h-80 w-full rounded-xl object-cover" src={imagePath(images[0].id)}/>}
       <section className="border-b border-[var(--bc-line)] pb-6 pt-1">
         <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-start">
           <div className="flex min-w-0 items-start gap-4">
@@ -188,9 +199,12 @@ export default async function ProjectDetailPage({
         </section>
       ) : null}
 
+      <Recent owner={user.id} project={id}/>
+      <nav className="crew-tabs mt-5"><Save id={id} saved={saved.has(id)} en={en}/>{["about","roles","team","updates","gallery","discussion"].map((k,i)=><a key={k} className="crew-alt" href={"#"+k}>{(en?["Overview","Roles","Team","Updates","Gallery","Discussion"]:["Przegląd","Role","Zespół","Aktualności","Galeria","Dyskusja"])[i]}</a>)}</nav>
+      {expired&&project.lifecycleStatus==="ACTIVE"&&<p className="crew-panel">{en?"Recruitment expired":"Rekrutacja wygasła"}</p>}
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-12">
         <main className="min-w-0">
-          <ProjectSection title={en ? "About the project" : "O projekcie"} first>
+          <div id="about"/><ProjectSection title={en ? "About the project" : "O projekcie"} first>
             <div className="max-w-[820px] space-y-4 text-[14px] leading-[22px] text-[var(--bc-muted)]">
               <p className="whitespace-pre-line">{project.description}</p>
             </div>
@@ -219,7 +233,7 @@ export default async function ProjectDetailPage({
             ) : null}
           </ProjectSection>
 
-          <ProjectSection title={en ? "Updates" : "Aktualizacje"}>
+          <div id="updates"/><ProjectSection title={en ? "Updates" : "Aktualizacje"}>
             {isOwner && project.lifecycleStatus !== "COMPLETED" ? <ProjectUpdateComposer projectId={project.id} /> : null}
             {feedPosts.length ? <div className={`${isOwner && project.lifecycleStatus !== "COMPLETED" ? "mt-4" : ""} space-y-3`}>{feedPosts.map((post) => <SocialFeedCard key={post.id} item={post} locale={locale} viewerId={user.id} />)}</div> : null}
             {updates.length ? (
@@ -258,7 +272,7 @@ export default async function ProjectDetailPage({
             </ProjectSection>
           ) : null}
 
-          <ProjectSection title={en ? "Who we are looking for" : "Kogo szukamy"}>
+          <div id="roles"/><small>{notice(en)}</small><ProjectSection title={en ? "Who we are looking for" : "Kogo szukamy"}>
             {project.roles.length === 0 ? (
               <p className="text-sm text-[var(--bc-muted)]">{en ? "No open roles." : "Brak otwartych ról."}</p>
             ) : (
@@ -270,7 +284,7 @@ export default async function ProjectDetailPage({
 
                   return (
                     <div
-                      key={role.id}
+                      key={role.id} id={"role"+role.id}
                       className="grid gap-3 border-b border-[var(--bc-line)] py-5 last:border-b-0 sm:grid-cols-[150px_minmax(0,1fr)_auto] sm:gap-5"
                     >
                       <div>
@@ -281,6 +295,7 @@ export default async function ProjectDetailPage({
                       </div>
 
                       <div className="min-w-0">
+                        {isOwner?<ChangeTerms en={en} id={role.id} initial={role.terms}/>:<strong className="crew-fit">{termsText(role.terms,en)}</strong>}
                         {role.description ? (
                           <p className="max-w-[680px] text-sm leading-5 text-[var(--bc-muted)]">{role.description}</p>
                         ) : (
@@ -295,7 +310,7 @@ export default async function ProjectDetailPage({
 
                         {(() => {
                           const task = trialTasks.find((item) => item.roleId === role.id);
-                          if (!task || alreadyMember || role.open <= 0) return null;
+                          if (expired || !task || alreadyMember || role.open <= 0) return null;
                           const attempt = myTrialAttempts.find((item) => item.trialTaskId === task.id);
                           return (
                             <TrialTaskPanel
@@ -309,14 +324,14 @@ export default async function ProjectDetailPage({
                       <div className="flex items-start sm:justify-end">
                         {project.lifecycleStatus === "COMPLETED" ? (
                           <Badge variant="secondary">{en ? "Project completed" : "Projekt ukończony"}</Badge>
-                        ) : project.lifecycleStatus === "PAUSED" ? (
+                        ) : expired||project.lifecycleStatus === "PAUSED" ? (
                           <Badge variant="outline">{en ? "Recruitment paused" : "Rekrutacja wstrzymana"}</Badge>
                         ) : isOwner ? (
                           <Badge variant={role.open > 0 ? "success" : "secondary"}>{role.open > 0 ? (en ? "Open" : "Otwarte") : (en ? "Filled" : "Obsadzone")}</Badge>
                         ) : alreadyMember ? (
                           <Badge variant="success">{en ? "You are on the team" : "Jesteś w ekipie"}</Badge>
                         ) : role.open > 0 && myProfile ? (
-                          <ApplyDialog
+                          <ApplyDialog terms={termsText(role.terms,en)}
                             projectId={project.id}
                             roleId={role.id}
                             roleType={role.roleType as RoleType}
@@ -337,12 +352,15 @@ export default async function ProjectDetailPage({
               </div>
             )}
           </ProjectSection>
+          <div id="gallery" className="crew-panel my-5"><h3>{en?"Gallery":"Galeria"}</h3>{images.length?images.map(i=><Image key={i.id} unoptimized src={imagePath(i.id)} alt={i.title} width={1100} height={600} className="my-3 h-auto w-full rounded-xl"/>):<p>{en?"Images from linked launches will appear here.":"Tutaj pojawią się zdjęcia z powiązanych premier."}</p>}</div>
+          <Discussion owner={user.id} id={project.id} en={en} active={project.lifecycleStatus==="ACTIVE"}/>
         </main>
 
         <aside className="space-y-7 lg:sticky lg:top-6 lg:self-start">
+          {best&&!expired&&!isOwner&&!isMember&&project.lifecycleStatus==="ACTIVE"&&<div className="crew-panel grid gap-3"><h3>{labels.roles[best.roleType]} · {fit?.score}%</h3>{termsText(best.terms,en)}<small>{fit?.reasons.join(" · ")}</small><a className="crew-btn" href={"#role"+best.id}>{en?"Apply":"Zgłoś się"}</a></div>}
           <SideSection title={en ? "Details" : "Szczegóły"}>
             <dl className="space-y-0">
-              <Detail label={en ? "Status" : "Status"} value={project.lifecycleStatus === "COMPLETED" ? (en ? "Completed" : "Ukończony") : project.lifecycleStatus === "PAUSED" ? (en ? "Paused" : "Wstrzymany") : (en ? "Active" : "Aktywny")} />
+              <Detail label={en ? "Status" : "Status"} value={project.lifecycleStatus === "COMPLETED" ? (en ? "Completed" : "Ukończony") : expired||project.lifecycleStatus === "PAUSED" ? (en ? "Paused" : "Wstrzymany") : (en ? "Active" : "Aktywny")} />
               <Detail label={en ? "Stage" : "Etap"} value={labels.stages[project.stage]} />
               {project.projectType ? <Detail label={en ? "Type" : "Typ"} value={labels.projectTypes[project.projectType]} /> : null}
               {project.commitment ? <Detail label={en ? "Time" : "Czas"} value={labels.commitments[project.commitment]} /> : null}
@@ -402,7 +420,7 @@ export default async function ProjectDetailPage({
             </SideSection>
           ) : null}
 
-          <SideSection title={`${en ? "Team" : "Zespół"} · ${project.members.length}`}>
+          <div id="team"/><SideSection title={`${en ? "Team" : "Zespół"} · ${project.members.length}`}>
             <div className="space-y-1">
               {project.members.map((member) => (
                 <Link

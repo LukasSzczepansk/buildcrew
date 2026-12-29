@@ -29,7 +29,7 @@ export default async function CollaborationPlatformPage() {
       intro: "BuildCrew łączy osoby, które chcą coś stworzyć - od pierwszego pomysłu i MVP po rozwijany produkt. Możesz znaleźć ludzi do projektu, dołączyć do istniejącego zespołu, pokazać swoją pracę i poznawać innych twórców.",
       answer: "BuildCrew to polska platforma do znajdowania ludzi do wspólnego tworzenia projektów. Łączy programistów, designerów, marketerów, founderów i inne osoby, które chcą budować realne projekty zamiast ograniczać się do klasycznego CV lub ogłoszenia o pracę.",
       primary: { label: "Dołącz do BuildCrew", href: "/signup" },
-      secondary: { label: "Zobacz projekty", href: "/projekty" },
+      secondary: { label: "Zobacz projekty", href: "/explore/projects" },
       liveHeading: "BuildCrew działa na realnych profilach i projektach",
       liveDescription: "Zamiast statycznej strony marketingowej pokazujemy publiczną aktywność społeczności: ludzi, projekty oraz zatwierdzone Premiery.",
       emptyLive: "Publiczna aktywność społeczności pojawi się tutaj automatycznie wraz z kolejnymi profilami, projektami i Premierami.",

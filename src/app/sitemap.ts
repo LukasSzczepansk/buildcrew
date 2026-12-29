@@ -6,7 +6,7 @@ import { listLaunchesForSitemap } from "@/server/data/launches";
 
 const STATIC_PUBLIC_PAGES = [
   ["/", 1, "daily"],
-  ["/projekty", 0.9, "daily"],
+  ["/explore/projects", 0.9, "daily"],
   ["/launches", 0.85, "daily"],
   ["/znajdz-ludzi-do-projektu", 0.95, "daily"],
   ["/gdzie-pokazac-swoj-projekt", 0.9, "daily"],
@@ -19,6 +19,7 @@ const STATIC_PUBLIC_PAGES = [
   ["/dolacz-do-projektu", 0.85, "weekly"],
   ["/dla-programistow", 0.8, "weekly"],
   ["/dla-designerow", 0.8, "weekly"],
+  ["/generator-ogloszenia", 0.8, "monthly"],
   ["/poradniki", 0.75, "weekly"],
   ["/poradniki/jak-znalezc-programiste-do-projektu", 0.75, "monthly"],
   ["/poradniki/jak-znalezc-designera-do-startupu", 0.75, "monthly"],
@@ -39,9 +40,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     listPublicProfilesForSitemap(),
     listLaunchesForSitemap(),
   ]);
-  const now = new Date();
+
   return [
-    ...STATIC_PUBLIC_PAGES.map(([path, priority, changeFrequency]) => ({ url: `${SITE_URL}${path === "/" ? "" : path}`, lastModified: now, changeFrequency, priority })),
+    ...STATIC_PUBLIC_PAGES.map(([path, priority, changeFrequency]) => ({ url: `${SITE_URL}${path === "/" ? "" : path}`, changeFrequency, priority })),
     ...projects.map((project) => ({ url: `${SITE_URL}/p/${project.id}`, lastModified: project.updatedAt, changeFrequency: "weekly" as const, priority: 0.75 })),
     ...publicProfiles.map((profile) => ({ url: `${SITE_URL}/u/${encodeURIComponent(profile.username)}`, lastModified: profile.updatedAt, changeFrequency: "weekly" as const, priority: 0.7 })),
     ...launches.map((launch) => ({ url: `${SITE_URL}/launches/${encodeURIComponent(launch.slug || launch.id)}`, lastModified: launch.updatedAt, changeFrequency: "weekly" as const, priority: 0.7 })),

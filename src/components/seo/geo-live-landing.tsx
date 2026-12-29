@@ -104,7 +104,7 @@ export function GeoLiveLanding({
             BuildCrew
           </Link>
           <div className="flex items-center gap-1.5">
-            <Link href="/projekty" className="hidden text-[13px] text-[var(--bc-muted)] hover:text-[var(--bc-ink)] hover:underline sm:inline">Projekty</Link>
+            <Link href="/explore/projects" className="hidden text-[13px] text-[var(--bc-muted)] hover:text-[var(--bc-ink)] hover:underline sm:inline">Projekty</Link>
             <Link href="/launches" className="hidden text-[13px] text-[var(--bc-muted)] hover:text-[var(--bc-ink)] hover:underline sm:inline">Premiery</Link>
             <LanguageSwitcher compact />
             <Button asChild size="sm"><Link href="/signup">Dołącz</Link></Button>
@@ -226,7 +226,7 @@ function ProjectPreviewList({ projects }: { projects: ProjectPreview[] }) {
     <div>
       <div className="mb-2 flex items-center justify-between gap-4">
         <h3 className="text-[13px] font-semibold">Projekty szukające ludzi</h3>
-        <Link href="/projekty" className="text-[11px] text-[var(--bc-muted)] hover:underline">Wszystkie projekty</Link>
+        <Link href="/explore/projects" className="text-[11px] text-[var(--bc-muted)] hover:underline">Wszystkie projekty</Link>
       </div>
       <div className="border-t border-[var(--bc-line-strong)]">
         {projects.map((project) => {

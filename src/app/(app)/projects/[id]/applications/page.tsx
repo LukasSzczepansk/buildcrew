@@ -1,3 +1,7 @@
+import {Board} from "@/components/crew/board"
+import {db} from "@/db"
+import {crewActions} from "@/db/schema"
+import {and,eq} from "drizzle-orm"
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Topbar } from "@/components/layout/topbar";
@@ -72,6 +76,7 @@ export default async function ProjectApplicationsPage({ params }: { params: Prom
     const bPending = b.application.status === "PENDING" ? 1 : 0;
     return bPending - aPending || (aPending ? b.fit.score - a.fit.score : 0);
   });
+  const notes=await db.select().from(crewActions).where(and(eq(crewActions.owner,user.id),eq(crewActions.kind,"board")))
   const pendingCount = rows.filter((row) => row.application.status === "PENDING").length;
 
   return (
@@ -92,9 +97,9 @@ export default async function ProjectApplicationsPage({ params }: { params: Prom
         />
       ) : (
         <div className="flex flex-col gap-4">
+          <Board en={en} items={ranked.map(({application:a,candidate,fit})=>{const b=notes.find(x=>x.target===a.id);return {id:a.id,name:a.applicant.username,score:fit.score,skills:candidate.skills,stage:a.status==="PENDING"?b?.value||"new":a.status,note:b?.note||""}})}/>
           {ranked.map(({ application, candidate, fit }) => (
-            <ApplicationCard
-              key={application.id}
+            <div key={application.id} id={"candidate"+application.id}><ApplicationCard
               application={{
                 id: application.id,
                 status: application.status,
@@ -113,7 +118,7 @@ export default async function ProjectApplicationsPage({ params }: { params: Prom
                   skills: candidate.skills,
                 },
               }}
-            />
+            /></div>
           ))}
         </div>
       )}
