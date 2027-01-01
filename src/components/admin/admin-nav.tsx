@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, CalendarRange, Flag, FolderKanban, Image as ImageIcon, LayoutDashboard, MessageSquareText, Trophy, Users } from "lucide-react";
+import { Activity, CalendarRange, Flag, FolderKanban, Image as ImageIcon, LayoutDashboard, MessageSquareText, Trophy, Users, Medal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCopy } from "@/components/i18n/locale-provider";
 
 
-export function AdminNav() {
+export function AdminNav({ cupPending = 0 }: { cupPending?: number }) {
   const pathname = usePathname();
   const copy = useCopy();
   const items = [
     { href: "/admin", label: copy("Podsumowanie", "Overview"), icon: LayoutDashboard, exact: true },
+    { href: "/admin/cup", label: copy("Mistrzostwa", "Cup"), icon: Medal, exact: false, count: cupPending },
     { href: "/admin/users", label: copy("Użytkownicy", "Users"), icon: Users, exact: false },
     { href: "/admin/avatars", label: copy("Zdjęcia", "Photos"), icon: ImageIcon, exact: false },
     { href: "/admin/projects", label: copy("Projekty", "Projects"), icon: FolderKanban, exact: false },
@@ -40,6 +41,7 @@ export function AdminNav() {
             >
               <Icon className="h-4 w-4" />
               {item.label}
+              {"count" in item && item.count > 0 ? <span className="rounded-full bg-[var(--bc-apricot)] px-1.5 text-[12px] font-semibold text-[#5a2606]" aria-label={copy(`${item.count} do sprawdzenia`, `${item.count} to review`)}>{item.count}</span> : null}
             </Link>
           );
         })}

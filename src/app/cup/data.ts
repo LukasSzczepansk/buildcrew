@@ -1,4 +1,5 @@
 import { pool } from "@/db";
+import { getVerifiedCurrentUser, isAdmin } from "@/lib/auth";
 import type { LAUNCH_CATEGORIES } from "@/lib/launches";
 import type { EventRow, Game } from "./engine";
 import type { Draft, LaunchOption } from "./join-form";
@@ -124,4 +125,37 @@ export async function getJoinData(uid: string) {
     ),
   ]);
   return { event: event.rows[0], mine: mine.rows[0] ?? null, options: options.rows };
+}
+
+export type AdminEntry = Omit<Entry, "status" | "own" | "editable"> & {
+  status: "pending" | "in" | "out";
+  owner: string | null;
+  email: string | null;
+  blocked: boolean;
+};
+/** Every entry with contact details, newest first, the ones waiting for a decision on top. Admins only. */
+export async function listCupEntries() {
+  const u = await getVerifiedCurrentUser();
+  if (!u || u.isSuspended || !isAdmin(u.email, u.systemRole)) return { event: null, entries: [] };
+  const [event, entries] = await Promise.all([
+    pool.query<EventRow>("select * from cup27.event"),
+    pool.query<AdminEntry>(
+      `select t.id,t.title,t.pitch,t.about,t.hint,t.category,t.url,t.tools,t.video,t.status,t.owner,p.username,u.email,
+ (u.id is null or u.is_suspended or (t.launch is not null and (s.review_status is distinct from 'APPROVED' or s.live_url is null))) blocked,
+ coalesce((select array_agg('/api/cup/images/'||id order by sort) from cup27.images where entry=t.id),${launchImages},'{}') images
+ from cup27.entries t left join users u on u.id=t.owner left join profiles p on p.user_id=t.owner left join showcase_entries s on s.id=t.launch
+ order by t.status<>'pending',t.id desc`,
+    ),
+  ]);
+  return { event: event.rows[0] ?? null, entries: entries.rows };
+}
+
+/** Badge in the admin menu. Returns 0 when the cup tables are not installed. */
+export async function countPendingCupEntries() {
+  try {
+    const { rows } = await pool.query<{ n: number }>("select count(*)::int n from cup27.entries where status='pending'");
+    return rows[0].n;
+  } catch {
+    return 0;
+  }
 }

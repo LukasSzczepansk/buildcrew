@@ -2,6 +2,7 @@
 import { enforceUserRateLimit } from "@/lib/security";
 import { pool } from "@/db";
 import { getVerifiedCurrentUser, isAdmin } from "@/lib/auth";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { play, Rule } from "./engine";
 import { readImages } from "./images";
@@ -79,11 +80,13 @@ export async function submit(f: FormData) {
     db.release();
   }
   const page = String(f.get("back"));
+  // The admin menu shows how many entries are waiting, and it lives in the layout.
+  if (page.startsWith("/admin/")) revalidatePath("/admin", "layout");
+  const known =
+    /^\/(cup(\/mecz\/[1-9]\d?|\?tab=[a-z]+)?|admin\/cup(\?status=[a-z]+)?)$/.test(page);
   redirect(
-    (/^\/cup(\/mecz\/[1-9]\d?|\?tab=[a-z]+)?$/.test(page) ? page : "/cup") +
-      (page.startsWith("/cup?tab=") && /^\/cup\?tab=[a-z]+$/.test(page)
-        ? "&"
-        : "?") +
+    (known ? page : "/cup") +
+      (known && page.includes("?") ? "&" : "?") +
       "msg=" +
       result,
   );

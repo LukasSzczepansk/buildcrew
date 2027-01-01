@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { notFound, redirect } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
+import { countPendingCupEntries } from "@/app/cup/data";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { getCurrentUser, isAdmin } from "@/lib/auth";
 import { getRequestLocale } from "@/lib/site-server";
@@ -23,7 +24,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">{en ? "Users, projects, reports, content, and moderation actions in one place." : "Użytkownicy, projekty, zgłoszenia, treści i moderacja w jednym miejscu."}</p>
         </div>
       </div>
-      <AdminNav />
+      <AdminNav cupPending={await countPendingCupEntries()} />
       {children}
     </div>
   );
