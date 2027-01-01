@@ -47,7 +47,7 @@ export function AttentionList({ title, rows, allClear }: { title: string; rows: 
   return (
     <section className={card} aria-label={title}>
       <div className="flex items-center justify-between px-4 pb-1 pt-4">
-        <h2 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{title}</h2>
+        <h2 className="text-[20px] font-semibold text-[var(--bc-ink)]">{title}</h2>
         {waiting === 0 ? <span className="inline-flex items-center gap-1 text-[12px] text-[var(--bc-accent-ink)]"><Check className="h-3.5 w-3.5" aria-hidden="true" />{allClear}</span> : null}
       </div>
       <ul className="p-2">
@@ -64,7 +64,7 @@ export function AttentionList({ title, rows, allClear }: { title: string; rows: 
                 <span
                   className={cn(
                     "min-w-7 rounded-full px-2 py-0.5 text-center text-[13px] font-semibold tabular-nums",
-                    active ? "bg-[var(--bc-accent)] text-[#1c1b17]" : "text-[var(--bc-faint)]",
+                    active ? "bg-[var(--bc-accent)] text-[#0f3d2e]" : "text-[var(--bc-faint)]",
                   )}
                 >
                   {row.value}
@@ -95,7 +95,7 @@ export function ProfileProgress({
   return (
     <section className={cn(card, "p-4")} aria-label={title}>
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--bc-ink)]">{title}</h2>
+        <h2 className="text-[20px] font-semibold text-[var(--bc-ink)]">{title}</h2>
         <span className="text-[20px] font-semibold tabular-nums tracking-[-0.02em] text-[var(--bc-ink)]">{score}%</span>
       </div>
       <div

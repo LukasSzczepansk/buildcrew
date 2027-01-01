@@ -66,7 +66,7 @@ export default async function ProjectWorkspacePage({ params }: { params: Promise
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <h1 className="text-[28px] font-semibold tracking-[-0.025em] text-[var(--bc-ink)]">{data.project.name}</h1>
-              <span className="inline-flex items-center gap-1.5 rounded-[5px] border border-[var(--bc-line)] px-2 py-1 text-[11px] font-medium text-[var(--bc-muted)]">
+              <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--bc-line)] px-2 py-1 text-[12px] font-medium text-[var(--bc-muted)]">
                 <LockKeyhole className="h-3 w-3" /> {en ? "Private workspace" : "Prywatna przestrzeń projektu"}
               </span>
             </div>

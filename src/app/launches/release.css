@@ -19,7 +19,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #18251f;
+  background: var(--bc-bottle);
   color: #fff;
   padding: clamp(22px, 3vw, 44px);
   border-radius: 24px;
@@ -77,11 +77,11 @@
     transform 0.18s;
 }
 .lr-go {
-  background: #c9f46f;
-  color: #142015;
+  background: var(--bc-lime);
+  color: var(--bc-on);
 }
 .lr-go:hover {
-  background: #b4e14e;
+  background: #d3fa8c;
   transform: translateY(-1px);
 }
 .lr-icon,
@@ -328,7 +328,7 @@
  .lr-award svg{display:none}
 }
 .lr .lr-hero{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;background:none;color:var(--bc-ink);padding:0 0 18px;border-radius:0;border-bottom:1px solid var(--bc-line)}
-.lr .lr-hero h1{font-size:28px;font-weight:600;margin:0}
+.lr .lr-hero h1{font-size:34px;margin:0}
 .lr .lr-hero .mt-6{margin:0}
 .lr .lr-hero:before,.lr .lr-hero:after,.lr .lr-cover:before,.lr .lr-cover:after{display:none}
 .lr .lr-go{background:var(--bc-accent);color:var(--bc-on);border-radius:9px}

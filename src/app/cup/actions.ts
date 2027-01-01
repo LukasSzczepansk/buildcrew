@@ -1,0 +1,59 @@
+"use server";
+import { enforceUserRateLimit } from "@/lib/security";
+import { pool } from "@/db";
+import { getVerifiedCurrentUser, isAdmin } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import { play, Rule } from "./engine";
+export async function submit(f: FormData) {
+  const u = await getVerifiedCurrentUser();
+  if (!u || u.isSuspended) redirect("/login?next=/cup");
+  if (await enforceUserRateLimit("cup27", u.id, 90, 60))
+    redirect("/cup?msg=error");
+  if (
+    f.get("act") === "vote" &&
+    (process.env.CUP_TURNSTILE_SECRET ||
+      process.env.NEXT_PUBLIC_CUP_TURNSTILE_KEY)
+  ) {
+    const secret = process.env.CUP_TURNSTILE_SECRET;
+    const response = String(f.get("cf-turnstile-response") || "");
+    if (!secret || !response || !process.env.NEXT_PUBLIC_CUP_TURNSTILE_KEY)
+      redirect("/cup?msg=error");
+    const checked = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        body: new URLSearchParams({ secret, response }),
+        signal: AbortSignal.timeout(7000),
+        cache: "no-store",
+      },
+    )
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+    if (!checked?.success || checked.action !== "cup_vote")
+      redirect("/cup?msg=error");
+  }
+  const db = await pool.connect();
+  let result = "ok";
+  try {
+    await db.query("begin");
+    await play(db, u.id, isAdmin(u.email, u.systemRole), f);
+    await db.query("commit");
+  } catch (err) {
+    await db.query("rollback");
+    const code = (err as { code?: string }).code;
+    result = code === "23505" ? "duplicate" : "error";
+    if (!(err instanceof Rule) && code !== "23505")
+      console.error("Cup action failed", code);
+  } finally {
+    db.release();
+  }
+  const page = String(f.get("back"));
+  redirect(
+    (/^\/cup(\/mecz\/[1-9]\d?|\?tab=[a-z]+)?$/.test(page) ? page : "/cup") +
+      (page.startsWith("/cup?tab=") && /^\/cup\?tab=[a-z]+$/.test(page)
+        ? "&"
+        : "?") +
+      "msg=" +
+      result,
+  );
+}

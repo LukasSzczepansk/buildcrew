@@ -1,3 +1,4 @@
+import { ProjectCover } from "@/components/blocks";
 import Link from "next/link";
 import { Bookmark, ArrowUpRight, Users, Clock3 } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
@@ -94,22 +95,17 @@ export function Tile({
       {grid && (
         <Link
           href={url}
-          className="crew-cover"
-          style={
-            {
-              "--h": Array.from(p.name).reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 0),
-            } as React.CSSProperties
-          }
+          className={cover ? "crew-cover" : "block"}
           aria-label={p.name}
         >
           {cover ? (
             <Image unoptimized fill src={imagePath(cover)} alt={p.name} className="object-cover" />
           ) : (
-            <span className="text-[42px] tracking-[-.08em] font-bold text-black/80">
-              {p.name.replace(/[^A-Z0-9]/g, "").length >= 2
-                ? p.name.replace(/[^A-Z0-9]/g, "").slice(0, 2)
-                : p.name.slice(0, 2)}
-            </span>
+            <ProjectCover
+              name={p.name}
+              members={p.members.map((m) => m.profile?.username || "?")}
+              roles={roles.flatMap((r) => Array<string>(Math.max(1, r.open)).fill(l.roles[r.roleType]))}
+            />
           )}
         </Link>
       )}
@@ -163,7 +159,7 @@ export function Tile({
       </div>
       <div className="flex items-center justify-between gap-2">
         <div>
-          <b className="crew-fit">{score}%</b> <small>{reasons.join(" · ")}</small>
+          <b className="crew-fit">{score}% {en ? "match" : "dopasowania"}</b> <small>{reasons.join(" · ")}</small>
         </div>
         <Link className="crew-btn" href={url}>
           {en ? "View" : "Zobacz"} <ArrowUpRight size={14} />

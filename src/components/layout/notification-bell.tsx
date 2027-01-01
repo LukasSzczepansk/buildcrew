@@ -30,7 +30,7 @@ export function NotificationBell({ notifications }: { notifications: Notificatio
       <DropdownMenuTrigger asChild>
         <button className="relative flex h-10 w-10 items-center justify-center rounded-[var(--bc-radius)] border border-[var(--bc-line)] bg-[var(--bc-surface)] text-[var(--bc-muted)] transition-colors hover:bg-[var(--bc-surface-subtle)] hover:text-[var(--bc-ink)]" aria-label={copy("Powiadomienia", "Notifications")}>
           <Bell className="h-4.5 w-4.5" />
-          {unread > 0 ? <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#7ea819] px-1 text-[11px] font-semibold text-white">{unread > 99 ? "99+" : unread}</span> : null}
+          {unread > 0 ? <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--bc-accent-ink)] px-1 text-[12px] font-semibold text-white">{unread > 99 ? "99+" : unread}</span> : null}
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[360px] rounded-[var(--bc-radius)] border-[var(--bc-line)] bg-[var(--bc-surface)] p-0 shadow-[0_14px_36px_rgba(0,0,0,0.12)]">
@@ -55,8 +55,8 @@ export function NotificationBell({ notifications }: { notifications: Notificatio
               }}
               className={`flex items-start gap-3 border-b border-[var(--bc-line)] px-4 py-3 text-sm transition-colors last:border-0 hover:bg-[var(--bc-surface-subtle)] ${n.isRead ? "opacity-70" : ""}`}
             >
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--bc-accent-soft)] text-[#7ea819]">
-                {n.isRead ? <Check className="h-3.5 w-3.5" /> : <span className="h-2 w-2 rounded-full bg-[#7ea819]" />}
+              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--bc-accent-soft)] text-[var(--bc-accent-ink)]">
+                {n.isRead ? <Check className="h-3.5 w-3.5" /> : <span className="h-2 w-2 rounded-full bg-[var(--bc-accent-ink)]" />}
               </span>
               <span className="flex-1">
                 <span className="block font-medium text-[var(--bc-ink)]">{n.title}</span>

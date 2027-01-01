@@ -78,7 +78,7 @@ export function ProjectEnglishContentForm({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <Languages className="h-4 w-4 text-[var(--bc-accent-strong)]" />
+            <Languages className="h-4 w-4 text-[var(--bc-accent-ink)]" />
             <h2 className="text-[17px] font-semibold text-[var(--bc-ink)]">Public project content</h2>
           </div>
           <p className="mt-1 max-w-[720px] text-[13px] leading-5 text-[var(--bc-muted)]">
@@ -86,7 +86,7 @@ export function ProjectEnglishContentForm({
           </p>
         </div>
         {!legacy ? (
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--bc-line)] px-2.5 py-1 text-[11px] font-medium text-[var(--bc-muted)]">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--bc-line)] px-2.5 py-1 text-[12px] font-medium text-[var(--bc-muted)]">
             <CheckCircle2 className="h-3.5 w-3.5" /> Visible globally
           </span>
         ) : null}
@@ -175,7 +175,7 @@ export function ProjectEnglishContentForm({
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <Button type="button" onClick={save} disabled={pending}>{pending ? "Saving..." : legacy ? "Save and publish globally" : "Save English content"}</Button>
-        <span className="text-[11px] text-[var(--bc-faint)]">Saving a legacy project marks its public content as English.</span>
+        <span className="text-[12px] text-[var(--bc-faint)]">Saving a legacy project marks its public content as English.</span>
       </div>
     </section>
   );

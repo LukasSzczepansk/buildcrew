@@ -15,11 +15,11 @@ export async function Topbar({ title, subtitle }: { title?: string; subtitle?: s
   const notifications = user ? (await listNotifications(user.id)).map((n) => ({ ...n, createdAt: n.createdAt.toISOString() })) : [];
 
   return (
-    <header className="mb-6 border-b border-[var(--bc-line)] pb-4">
+    <header className="mb-7">
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-start sm:justify-between max-lg:pr-10">
         <div className="min-w-0">
           {title ? <h1 className="bc-page-title">{title}</h1> : null}
-          {subtitle ? <p className="mt-1.5 max-w-[680px] text-sm leading-5 text-[var(--bc-muted)]">{subtitle}</p> : null}
+          {subtitle ? <p className="mt-1.5 max-w-[680px] text-[15px] leading-6 text-[var(--bc-muted)]">{subtitle}</p> : null}
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           <SearchTrigger />

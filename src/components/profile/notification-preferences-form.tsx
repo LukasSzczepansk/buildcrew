@@ -57,7 +57,7 @@ export function NotificationPreferencesForm({ initial }: { initial: Prefs }) {
               <span className="block text-[13px] font-medium text-[var(--bc-ink)]">{copy(titlePl, titleEn)}</span>
               <span className="mt-0.5 block max-w-[680px] text-[12px] leading-5 text-[var(--bc-faint)]">{copy(descPl, descEn)}</span>
             </span>
-            <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#a8d72f]" checked={prefs[key]} onChange={(event) => setPrefs({ ...prefs, [key]: event.target.checked })} />
+            <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#93cc2b]" checked={prefs[key]} onChange={(event) => setPrefs({ ...prefs, [key]: event.target.checked })} />
           </label>
         ))}
       </div>

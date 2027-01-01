@@ -85,7 +85,7 @@ export function ShowcaseCard({ entry, currentUserId }: { entry: ShowcaseCardData
         <p className="mt-1 line-clamp-2 text-sm leading-5 text-[var(--bc-muted)]">{entry.tagline}</p>
 
         <div className="mt-3 flex items-center justify-between gap-3 border-t border-[var(--bc-line)] pt-3">
-          <div className="flex -space-x-2">{entry.team.slice(0, 4).map((member) => <div key={member.userId} title={member.username}><Avatar username={member.username} seed={member.userId} size="sm" className="h-7 w-7 border-2 border-[var(--bc-surface)] text-[11px]" /></div>)}</div>
+          <div className="flex -space-x-2">{entry.team.slice(0, 4).map((member) => <div key={member.userId} title={member.username}><Avatar username={member.username} seed={member.userId} size="sm" className="h-7 w-7 border-2 border-[var(--bc-surface)] text-[12px]" /></div>)}</div>
           <div className="flex items-center gap-1.5 text-[12px] text-[var(--bc-faint)]"><Users className="h-3.5 w-3.5" /> {Math.max(1, entry.team.length)}</div>
         </div>
 

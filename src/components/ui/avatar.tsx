@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 type AvatarSize = "sm" | "md" | "lg" | "xl";
 
 const PALETTES = [
-  { bg: "#e9f8b9", fg: "#171b0f", ring: "#c8f169" },
-  { bg: "#eef4c9", fg: "#1b1d13", ring: "#cbdc77" },
-  { bg: "#e3f2d1", fg: "#172016", ring: "#b7d696" },
-  { bg: "#edf1d9", fg: "#1b1d16", ring: "#d1d8a8" },
+  { bg: "#c0f55d", fg: "#0f3d2e" },
+  { bg: "#c7b5ff", fg: "#2a1b63" },
+  { bg: "#ffbd8b", fg: "#5a2606" },
+  { bg: "#a5dcf5", fg: "#0b3a52" },
 ] as const;
 
 // Usernames whose avatar endpoint already answered 404 in this tab. Skipping them avoids
@@ -63,11 +63,11 @@ function Avatar({ username, seed, emoji: _legacyEmoji, className, size = "md", d
       aria-label={`Avatar ${label}`}
       title={label}
       className={cn(
-        "relative flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full border font-semibold tracking-[-0.035em] text-neutral-950",
+        "relative flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full font-semibold tracking-[-0.02em]",
         sizes[size],
         className,
       )}
-      style={{ backgroundColor: palette.bg, color: palette.fg, borderColor: palette.ring }}
+      style={{ backgroundColor: palette.bg, color: palette.fg }}
     >
       <span aria-hidden="true" className={photoLoaded ? "opacity-0" : "opacity-100"}>{initialsForUsername(label)}</span>
       {photoSrc ? (

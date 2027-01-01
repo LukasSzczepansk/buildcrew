@@ -14,7 +14,7 @@ export async function LegalFooter({ className }: { className?: string }) {
       aria-label={en ? "Legal information" : "Informacje prawne"}
     >
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span>© BuildCrew</span>
+        <span>© Buildcreww</span>
         <span aria-hidden="true">·</span>
         <Link href={en ? "/terms" : "/regulamin"} className="transition-colors hover:text-[var(--bc-ink)]">
           {en ? "Terms" : "Regulamin"}

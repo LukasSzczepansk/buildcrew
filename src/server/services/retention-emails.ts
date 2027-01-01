@@ -102,7 +102,7 @@ function builderMatch(profile: Builder, other: Builder, locale: AppLocale) {
 }
 
 function smallLink(label: string, href: string, baseUrl: string) {
-  return `<a href="${absoluteUrl(href, baseUrl)}" style="color:#111111;text-decoration:none;font-weight:600">${escapeEmailHtml(label)} →</a>`;
+  return `<a href="${absoluteUrl(href, baseUrl)}" style="color:#0a2a20;text-decoration:none;font-weight:600">${escapeEmailHtml(label)} →</a>`;
 }
 
 function matchRows(
@@ -289,7 +289,7 @@ export async function sendWeeklyDigests() {
 
     const baseUrl = siteUrlForLocale(locale);
     const unreadBlock = unread > 0 ? `
-      <div style="margin:0 0 18px;padding:12px 14px;background:#f3f8df;border-left:3px solid #c8f169;font-size:13px;line-height:1.55">
+      <div style="margin:0 0 18px;padding:12px 14px;background:#f3f8df;border-left:3px solid #c0f55d;font-size:13px;line-height:1.55">
         ${en ? `You have <strong>${unread}</strong> unread ${unread === 1 ? "message" : "messages"}.` : `Masz <strong>${unread}</strong> ${unread === 1 ? "nieprzeczytaną wiadomość" : "nieprzeczytane wiadomości"}.`} ${smallLink(en ? "Open messages" : "Otwórz wiadomości", "/messages", baseUrl)}
       </div>` : "";
 

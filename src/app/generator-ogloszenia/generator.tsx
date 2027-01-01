@@ -35,7 +35,7 @@ export default function Generator() {
         <input maxLength={300} value={values[i]} placeholder={example} className="w-full rounded-xl border border-[var(--bc-line)] bg-transparent p-3 font-normal"
           onChange={e=>{setStatus("");setValues(values.map((v,j)=>i===j?e.target.value:v));}}/>
       </label>)}</div>
-    <section className="rounded-3xl bg-[#191c19] p-6 text-white sm:p-8">
+    <section className="dark bc-bottle rounded-[20px] rounded-br-[72px] p-6 text-white sm:p-8">
       <h2 className="mb-6 text-xl font-semibold text-[#c0f55d]">Podgląd ogłoszenia</h2>
       <p className="whitespace-pre-line leading-6 [overflow-wrap:anywhere]">{text}</p>
       <button type="button" disabled={!ready} onClick={copy} className="mt-7 rounded-full bg-[#c0f55d] px-5 py-3 font-semibold text-black disabled:opacity-50">Kopiuj tekst</button>

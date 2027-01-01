@@ -36,8 +36,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
           width: "1200px",
           height: "630px",
           display: "flex",
-          background: "#F4F4EF",
-          color: "#111111",
+          background: "#f2f6ee",
+          color: "#0a2a20",
           fontFamily: "Arial, sans-serif",
         }}
       >
@@ -49,15 +49,15 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
             flexDirection: "column",
             justifyContent: "space-between",
             padding: "54px 56px 50px",
-            borderRight: "1px solid #DADAD3",
+            borderRight: "1px solid #d8e0d4",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "13px" }}>
-              <div style={{ width: "7px", height: "34px", background: "#C8F169", borderRadius: "2px" }} />
+              <div style={{ width: "7px", height: "34px", background: "#c0f55d", borderRadius: "2px" }} />
               <div style={{ fontSize: "26px", fontWeight: 700, letterSpacing: "-0.6px" }}>BuildCrew</div>
             </div>
-            <div style={{ fontSize: "15px", color: "#70706B", letterSpacing: "0.9px", textTransform: "uppercase" }}>
+            <div style={{ fontSize: "15px", color: "#5f7167", letterSpacing: "0.9px", textTransform: "uppercase" }}>
               {isRecruitment ? (en ? "Open role" : "Otwarta rola") : (en ? "Project" : "Projekt")}
             </div>
           </div>
@@ -65,7 +65,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
           <div style={{ display: "flex", flexDirection: "column", maxWidth: "700px" }}>
             {isRecruitment ? (
               <>
-                <div style={{ fontSize: "23px", color: "#70706B", marginBottom: "12px" }}>{project.name}</div>
+                <div style={{ fontSize: "23px", color: "#5f7167", marginBottom: "12px" }}>{project.name}</div>
                 <div style={{ fontSize: "65px", lineHeight: 1.02, fontWeight: 700, letterSpacing: "-2.2px" }}>
                   {en ? "Looking for" : "Szukamy"} {labels.roles[requestedRole!.roleType]}
                 </div>
@@ -76,7 +76,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
               </div>
             )}
 
-            <div style={{ marginTop: "22px", maxWidth: "680px", fontSize: "25px", lineHeight: 1.35, color: "#5F5F5A" }}>
+            <div style={{ marginTop: "22px", maxWidth: "680px", fontSize: "25px", lineHeight: 1.35, color: "#4f6158" }}>
               {project.tagline}
             </div>
 
@@ -87,7 +87,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
             ) : null}
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #DADAD3", paddingTop: "20px" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #d8e0d4", paddingTop: "20px" }}>
             <div style={{ display: "flex", gap: "34px" }}>
               <Metric label={en ? "Stage" : "Etap"} value={stage} />
               <Metric label={en ? "Time" : "Czas"} value={commitment} />
@@ -105,8 +105,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
             flexDirection: "column",
             justifyContent: "space-between",
             padding: "54px 44px 50px",
-            background: "#111111",
-            color: "#F4F4EF",
+            background: "#0a2a20",
+            color: "#f2f6ee",
           }}
         >
           <div style={{ display: "flex", flexDirection: "column" }}>
@@ -114,18 +114,18 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
               {isRecruitment ? (en ? "Join the project" : "Dołącz do projektu") : (en ? "We are looking for" : "Szukamy")}
             </div>
 
-            <div style={{ marginTop: "22px", width: "42px", height: "5px", borderRadius: "2px", background: "#C8F169" }} />
+            <div style={{ marginTop: "22px", width: "42px", height: "5px", borderRadius: "2px", background: "#c0f55d" }} />
 
             <div style={{ marginTop: "30px", display: "flex", flexDirection: "column", gap: "16px" }}>
               {isRecruitment ? (
                 <>
                   <div style={{ fontSize: "33px", lineHeight: 1.15, fontWeight: 600 }}>{labels.roles[requestedRole!.roleType]}</div>
                   {requestedRole!.description ? (
-                    <div style={{ fontSize: "18px", lineHeight: 1.45, color: "#C8C8C2" }}>
+                    <div style={{ fontSize: "18px", lineHeight: 1.45, color: "#c6d1c3" }}>
                       {truncate(requestedRole!.description, 120)}
                     </div>
                   ) : (
-                    <div style={{ fontSize: "18px", lineHeight: 1.45, color: "#C8C8C2" }}>
+                    <div style={{ fontSize: "18px", lineHeight: 1.45, color: "#c6d1c3" }}>
                       {en ? "An open role on the team. Check the scope and contact the project owner." : "Otwarta rola w zespole. Sprawdź zakres i skontaktuj się z właścicielem projektu."}
                     </div>
                   )}
@@ -133,7 +133,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
               ) : openRoleLabels.length > 0 ? (
                 openRoleLabels.map((role) => (
                   <div key={role} style={{ display: "flex", alignItems: "center", gap: "12px", fontSize: "24px", lineHeight: 1.3 }}>
-                    <div style={{ width: "8px", height: "8px", borderRadius: "2px", background: "#C8F169" }} />
+                    <div style={{ width: "8px", height: "8px", borderRadius: "2px", background: "#c0f55d" }} />
                     {role}
                   </div>
                 ))
@@ -144,11 +144,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-            <div style={{ fontSize: "18px", lineHeight: 1.45, color: "#C8C8C2" }}>
+            <div style={{ fontSize: "18px", lineHeight: 1.45, color: "#c6d1c3" }}>
               {isRecruitment ? (en ? "See the project, team and role details." : "Zobacz projekt, zespół i szczegóły roli.") : (en ? "See the project and meet the people building it." : "Zobacz projekt i poznaj osoby, które go budują.")}
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "19px", fontWeight: 600 }}>
-              <div style={{ width: "16px", height: "4px", borderRadius: "2px", background: "#C8F169" }} />
+              <div style={{ width: "16px", height: "4px", borderRadius: "2px", background: "#c0f55d" }} />
               {en ? "Open on BuildCrew" : "Otwórz na BuildCrew"}
             </div>
           </div>

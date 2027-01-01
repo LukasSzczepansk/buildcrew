@@ -232,14 +232,14 @@ export function OnboardingWizard() {
                   placeholder={copy("np. CodePanda", "e.g. CodePanda")}
                   autoFocus
                 />
-                <p className="mt-2 text-[11px] leading-4 text-[var(--bc-faint)]">
+                <p className="mt-2 text-[12px] leading-4 text-[var(--bc-faint)]">
                   {copy("Litery, cyfry i podkreślenia. Nick będzie publiczny.", "Letters, numbers and underscores. Your username will be public.")}
                 </p>
               </div>
               <div>
                 <div className="flex items-center justify-between gap-3">
                   <Label>{copy("Czym się zajmujesz?", "What do you do?")}</Label>
-                  <span className="text-[11px] text-[var(--bc-faint)]">{form.disciplines.length}/2</span>
+                  <span className="text-[12px] text-[var(--bc-faint)]">{form.disciplines.length}/2</span>
                 </div>
                 <div className="mt-2 grid gap-2 sm:grid-cols-2">
                   {PROFILE_DISCIPLINES.map((discipline) => (
@@ -279,9 +279,9 @@ export function OnboardingWizard() {
               <div>
                 <div className="flex items-center justify-between gap-3">
                   <Label>{copy("Umiejętności / technologie", "Skills / technologies")}</Label>
-                  <span className="text-[11px] text-[var(--bc-faint)]">{form.skills.length}/{MAX_SKILLS}</span>
+                  <span className="text-[12px] text-[var(--bc-faint)]">{form.skills.length}/{MAX_SKILLS}</span>
                 </div>
-                <p className="mt-1 text-[11px] leading-4 text-[var(--bc-faint)]">
+                <p className="mt-1 text-[12px] leading-4 text-[var(--bc-faint)]">
                   {copy("Wybierz 3–5, jeśli możesz. Minimum jedna - resztę uzupełnisz później.", "Choose 3–5 if you can. One is enough for now - complete the rest later.")}
                 </p>
                 <div className="mt-3 flex max-h-[430px] flex-wrap content-start gap-2 overflow-y-auto pr-1">
@@ -360,9 +360,9 @@ function DisciplineTile({ active, title, description, onClick }: { active: boole
           : "border-[var(--bc-line)] hover:border-[var(--bc-line-strong)] hover:bg-[var(--bc-surface-subtle)]",
       )}
     >
-      {active ? <span className="absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-full bg-[#1c1b17] text-[var(--bc-accent)]"><Check className="h-3.5 w-3.5" strokeWidth={3} /></span> : null}
+      {active ? <span className="absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-full bg-[#0f3d2e] text-[var(--bc-accent)]"><Check className="h-3.5 w-3.5" strokeWidth={3} /></span> : null}
       <span className="block pr-7 text-sm font-semibold">{title}</span>
-      <span className="mt-1 block text-[11px] leading-4 text-[var(--bc-muted)]">{description}</span>
+      <span className="mt-1 block text-[12px] leading-4 text-[var(--bc-muted)]">{description}</span>
     </button>
   );
 }
@@ -380,7 +380,7 @@ function SelectableTile({ active, label, onClick }: { active: boolean; label: st
           : "border-[var(--bc-line)] hover:border-[var(--bc-line-strong)] hover:bg-[var(--bc-surface-subtle)]",
       )}
     >
-      {active ? <span className="absolute right-1.5 top-1.5 grid h-4 w-4 place-items-center rounded-full bg-[#1c1b17] text-[var(--bc-accent)]"><Check className="h-2.5 w-2.5" strokeWidth={3} /></span> : null}
+      {active ? <span className="absolute right-1.5 top-1.5 grid h-4 w-4 place-items-center rounded-full bg-[#0f3d2e] text-[var(--bc-accent)]"><Check className="h-2.5 w-2.5" strokeWidth={3} /></span> : null}
       {label}
     </button>
   );
@@ -417,7 +417,7 @@ function CheckTile({ checked, label, onChange }: { checked: boolean; label: stri
           : "border-[var(--bc-line)] hover:border-[var(--bc-line-strong)] hover:bg-[var(--bc-surface-subtle)]",
       )}
     >
-      <span className={cn("grid h-5 w-5 shrink-0 place-items-center rounded-[5px] border", checked ? "border-[#1c1b17] bg-[#1c1b17] text-[var(--bc-accent)]" : "border-[var(--bc-line-strong)]")}>{checked ? <Check className="h-3 w-3" strokeWidth={3} /> : null}</span>
+      <span className={cn("grid h-5 w-5 shrink-0 place-items-center rounded-[6px] border", checked ? "border-[#0f3d2e] bg-[#0f3d2e] text-[var(--bc-accent)]" : "border-[var(--bc-line-strong)]")}>{checked ? <Check className="h-3 w-3" strokeWidth={3} /> : null}</span>
       <span className="text-sm font-medium">{label}</span>
     </button>
   );

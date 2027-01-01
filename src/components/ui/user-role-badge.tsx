@@ -18,8 +18,8 @@ export function UserRoleBadge({
       <span
         title="Founder BuildCrew"
         className={cn(
-          "inline-flex items-center gap-1 rounded-[5px] border border-[#b6dc55] bg-[#C8F169] font-semibold uppercase tracking-[0.08em] text-neutral-950",
-          compact ? "h-5 px-1.5 text-[11px]" : "h-6 px-2 text-[11px]",
+          "inline-flex items-center gap-1 rounded-[6px] border border-[#93cc2b] bg-[#c0f55d] font-semibold   text-neutral-950",
+          compact ? "h-5 px-1.5 text-[12px]" : "h-6 px-2 text-[12px]",
           className,
         )}
       >
@@ -34,8 +34,8 @@ export function UserRoleBadge({
       <span
         title="Administrator BuildCrew"
         className={cn(
-          "inline-flex items-center gap-1 rounded-[5px] border border-[#1c1b17] bg-[#1c1b17] font-semibold uppercase tracking-[0.08em] text-white dark:border-white dark:bg-white dark:text-neutral-950",
-          compact ? "h-5 px-1.5 text-[11px]" : "h-6 px-2 text-[11px]",
+          "inline-flex items-center gap-1 rounded-[6px] border border-[#0f3d2e] bg-[#0f3d2e] font-semibold   text-white dark:border-white dark:bg-white dark:text-neutral-950",
+          compact ? "h-5 px-1.5 text-[12px]" : "h-6 px-2 text-[12px]",
           className,
         )}
       >
@@ -50,8 +50,8 @@ export function UserRoleBadge({
       <span
         title="Moderator BuildCrew"
         className={cn(
-          "inline-flex items-center gap-1 rounded-[5px] border border-[var(--bc-line-strong)] bg-[var(--bc-surface-subtle)] font-semibold uppercase tracking-[0.08em] text-[var(--bc-muted)]",
-          compact ? "h-5 px-1.5 text-[11px]" : "h-6 px-2 text-[11px]",
+          "inline-flex items-center gap-1 rounded-[6px] border border-[var(--bc-line-strong)] bg-[var(--bc-surface-subtle)] font-semibold   text-[var(--bc-muted)]",
+          compact ? "h-5 px-1.5 text-[12px]" : "h-6 px-2 text-[12px]",
           className,
         )}
       >

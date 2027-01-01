@@ -109,7 +109,7 @@ export function ProfileEditForm({ initial }: { initial: EditableProfile }) {
                 </Field>
               </div>
               <div className="mt-4">
-                <p className="mb-2 text-sm font-medium">{copy("Obszary", "Areas")} <span className="text-[11px] font-normal text-[var(--bc-faint)]">{copy("(maks. 2)", "(up to 2)")}</span></p>
+                <p className="mb-2 text-sm font-medium">{copy("Obszary", "Areas")} <span className="text-[12px] font-normal text-[var(--bc-faint)]">{copy("(maks. 2)", "(up to 2)")}</span></p>
                 <div className="flex flex-wrap gap-1.5">{PROFILE_DISCIPLINES.map((discipline) => <TagButton key={discipline} active={form.disciplines.includes(discipline)} onClick={() => setForm((f) => { if (f.disciplines.includes(discipline)) return { ...f, disciplines: f.disciplines.filter((item) => item !== discipline) }; if (f.disciplines.length >= 2) return f; return { ...f, disciplines: [...f.disciplines, discipline] }; })}>{disciplineLabels[discipline].label}</TagButton>)}</div>
               </div>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -145,7 +145,7 @@ export function ProfileEditForm({ initial }: { initial: EditableProfile }) {
             <div className="grid max-h-[34rem] gap-5 overflow-y-auto pr-2 lg:grid-cols-2">
               {Object.entries(SKILL_GROUPS).map(([group, skills]) => (
                 <div key={group} className="rounded-[9px] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] p-4">
-                  <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--bc-faint)]">{copy(group, group === "Integracje" ? "Integrations" : group)}</p>
+                  <p className="mb-3 text-[12px] font-semibold text-[var(--bc-faint)]">{copy(group, group === "Integracje" ? "Integrations" : group)}</p>
                   <div className="flex flex-wrap gap-1.5">{skills.map((skill) => <TagButton key={skill} active={form.skills.includes(skill)} onClick={() => setForm((f) => ({ ...f, skills: toggleValue(f.skills, skill) }))}>{skill}</TagButton>)}</div>
                 </div>
               ))}
@@ -193,7 +193,7 @@ export function ProfileEditForm({ initial }: { initial: EditableProfile }) {
                   <span className="block text-sm font-medium text-[var(--bc-ink)]">{copy("Publiczny profil zawodowy", "Public professional profile")}</span>
                   <span className="mt-1 block max-w-[760px] text-[12px] leading-5 text-[var(--bc-faint)]">{copy("Pozwala udostępniać profil poza BuildCrew i pokazywać projekty, portfolio oraz historię współpracy. Prywatne dane kontaktowe pozostają prywatne.", "Lets you share your profile outside BuildCrew and show projects, portfolio and collaboration history. Private contact details stay private.")}</span>
                 </span>
-                <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#a8d72f]" checked={form.publicProfile} onChange={(event) => setForm((f) => ({ ...f, publicProfile: event.target.checked }))} />
+                <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#93cc2b]" checked={form.publicProfile} onChange={(event) => setForm((f) => ({ ...f, publicProfile: event.target.checked }))} />
               </label>
             </FormSection>
 
@@ -210,7 +210,7 @@ export function ProfileEditForm({ initial }: { initial: EditableProfile }) {
       </div>
 
       <div className="flex items-center justify-between gap-3 border-t border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-5 py-3 sm:px-6">
-        <p className="hidden text-[11px] text-[var(--bc-faint)] sm:block">{copy("Zmiany zapisują się dopiero po kliknięciu przycisku.", "Changes are saved only after clicking the button.")}</p>
+        <p className="hidden text-[12px] text-[var(--bc-faint)] sm:block">{copy("Zmiany zapisują się dopiero po kliknięciu przycisku.", "Changes are saved only after clicking the button.")}</p>
         <Button onClick={save} disabled={pending || form.disciplines.length === 0 || form.skills.length === 0 || form.lookingFor.length === 0 || form.languages.length === 0} className="ml-auto gap-2"><Save className="h-4 w-4" /> {pending ? copy("Zapisywanie…", "Saving…") : copy("Zapisz profil", "Save profile")}</Button>
       </div>
     </section>

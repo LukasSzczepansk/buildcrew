@@ -380,8 +380,8 @@ export default async function Studio({
   }
   return (
     <div className="space-y-5"><div className="flex flex-wrap gap-4 text-sm print:hidden"><Link href="/launches/mine">{t("Moje premiery","My launches")}</Link><Link href="/launches?tab=saved">{t("Zapisane premiery","Saved launches")}</Link><Link href="/launches?tab=following">{t("Obserwowane","Following")}</Link></div>
-      <header className="rounded-3xl bg-[#1c231f] p-6 text-white print:hidden">
-        <p className="text-xs uppercase tracking-widest text-[#c8f169]">
+      <header className="dark bc-bottle rounded-[20px] rounded-br-[72px] p-6 text-white print:hidden">
+        <p className="text-xs st text-[#c0f55d]">
           BuildCrew / Studio
         </p>
         <h1 className="my-4 text-3xl font-semibold">{nav[tab]}</h1>
@@ -389,7 +389,7 @@ export default async function Studio({
           {Object.entries(nav).map(([v, n]) => (
             <Link
               aria-current={v === tab ? "page" : undefined}
-              className="rounded-full border border-white/25 px-3 py-2 text-xs hover:border-white aria-[current=page]:bg-[#c8f169] aria-[current=page]:text-black"
+              className="rounded-full border border-white/25 px-3 py-2 text-xs hover:border-white aria-[current=page]:bg-[#c0f55d] aria-[current=page]:text-black"
               key={v}
               href={"/studio?tab=" + v}
             >

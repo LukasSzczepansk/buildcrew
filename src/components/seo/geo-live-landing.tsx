@@ -1,3 +1,4 @@
+import { Brand } from "@/components/brand";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -99,10 +100,7 @@ export function GeoLiveLanding({
       <JsonLd data={jsonLd} />
       <header className="border-b border-[var(--bc-line)] bg-[var(--bc-surface)]">
         <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between px-5 sm:px-8 lg:px-10">
-          <Link href="/" className="flex items-center gap-2 text-[16px] font-semibold tracking-[-0.02em]">
-            <span className="h-4 w-[5px] bg-[var(--bc-accent)]" aria-hidden="true" />
-            BuildCrew
-          </Link>
+          <Brand compact />
           <div className="flex items-center gap-1.5">
             <Link href="/explore/projects" className="hidden text-[13px] text-[var(--bc-muted)] hover:text-[var(--bc-ink)] hover:underline sm:inline">Projekty</Link>
             <Link href="/launches" className="hidden text-[13px] text-[var(--bc-muted)] hover:text-[var(--bc-ink)] hover:underline sm:inline">Premiery</Link>
@@ -115,7 +113,7 @@ export function GeoLiveLanding({
       <main className="mx-auto max-w-[1180px] px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
         <section className="grid gap-10 border-b border-[var(--bc-line)] pb-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--bc-muted)]">{config.eyebrow}</p>
+            <p className="text-[12px] font-semibold text-[var(--bc-muted)]">{config.eyebrow}</p>
             <h1 className="mt-4 max-w-[820px] text-[40px] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-[54px]">{config.heading}</h1>
             <p className="mt-5 max-w-[760px] text-[16px] leading-7 text-[var(--bc-muted)]">{config.intro}</p>
             <div className="mt-7 flex flex-wrap gap-2">
@@ -124,7 +122,7 @@ export function GeoLiveLanding({
             </div>
           </div>
           <aside className="border-l-2 border-[var(--bc-accent)] pl-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--bc-faint)]">{config.answerLabel ?? "Krótka odpowiedź"}</p>
+            <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{config.answerLabel ?? "Krótka odpowiedź"}</p>
             <p className="mt-2 text-[15px] leading-6 text-[var(--bc-ink)]">{config.answer}</p>
           </aside>
         </section>
@@ -132,7 +130,7 @@ export function GeoLiveLanding({
         <section className="border-b border-[var(--bc-line)] py-12">
           <div className="grid gap-7 lg:grid-cols-[280px_minmax(0,1fr)]">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--bc-faint)]">Na żywo z BuildCrew</p>
+              <p className="text-[12px] font-semibold text-[var(--bc-faint)]">Na żywo z BuildCrew</p>
               <h2 className="mt-2 text-[27px] font-semibold tracking-[-0.03em]">{config.liveHeading}</h2>
               <p className="mt-2 text-sm leading-6 text-[var(--bc-muted)]">{config.liveDescription}</p>
             </div>
@@ -162,7 +160,7 @@ export function GeoLiveLanding({
           <ol className="border-t border-[var(--bc-line-strong)]">
             {config.steps.map((step, index) => (
               <li key={step.title} className="grid gap-2 border-b border-[var(--bc-line)] py-5 sm:grid-cols-[42px_210px_minmax(0,1fr)]">
-                <span className="text-[11px] tabular-nums text-[var(--bc-faint)]">0{index + 1}</span>
+                <span className="text-[12px] tabular-nums text-[var(--bc-faint)]">0{index + 1}</span>
                 <h3 className="text-sm font-semibold">{step.title}</h3>
                 <p className="text-sm leading-6 text-[var(--bc-muted)]">{step.text}</p>
               </li>
@@ -199,7 +197,7 @@ function BuilderPreviewList({ builders }: { builders: BuilderPreview[] }) {
     <div>
       <div className="mb-2 flex items-center justify-between gap-4">
         <h3 className="text-[13px] font-semibold">Osoby otwarte na projekty</h3>
-        <Link href="/signup" className="text-[11px] text-[var(--bc-muted)] hover:underline">Zobacz więcej po dołączeniu</Link>
+        <Link href="/signup" className="text-[12px] text-[var(--bc-muted)] hover:underline">Zobacz więcej po dołączeniu</Link>
       </div>
       <div className="border-t border-[var(--bc-line-strong)]">
         {builders.map((builder) => (
@@ -226,7 +224,7 @@ function ProjectPreviewList({ projects }: { projects: ProjectPreview[] }) {
     <div>
       <div className="mb-2 flex items-center justify-between gap-4">
         <h3 className="text-[13px] font-semibold">Projekty szukające ludzi</h3>
-        <Link href="/explore/projects" className="text-[11px] text-[var(--bc-muted)] hover:underline">Wszystkie projekty</Link>
+        <Link href="/explore/projects" className="text-[12px] text-[var(--bc-muted)] hover:underline">Wszystkie projekty</Link>
       </div>
       <div className="border-t border-[var(--bc-line-strong)]">
         {projects.map((project) => {
@@ -237,7 +235,7 @@ function ProjectPreviewList({ projects }: { projects: ProjectPreview[] }) {
                 <Link href={`/p/${project.id}`} className="text-[14px] font-semibold hover:underline">{project.name}</Link>
                 <p className="mt-0.5 line-clamp-1 text-[12px] text-[var(--bc-muted)]">{project.tagline}</p>
               </div>
-              <div className="min-w-0 text-[11px] text-[var(--bc-muted)]">
+              <div className="min-w-0 text-[12px] text-[var(--bc-muted)]">
                 <p className="truncate">{roles.length ? `Szukają: ${roles.join(" · ")}` : labels.stages[project.stage]}</p>
                 {project.technologies.length ? <p className="mt-1 truncate text-[var(--bc-faint)]">{project.technologies.slice(0, 4).join(" · ")}</p> : null}
               </div>
@@ -255,7 +253,7 @@ function LaunchPreviewList({ launches }: { launches: LaunchPreview[] }) {
     <div>
       <div className="mb-2 flex items-center justify-between gap-4">
         <h3 className="text-[13px] font-semibold">Ostatnie Premiery</h3>
-        <Link href="/launches" className="text-[11px] text-[var(--bc-muted)] hover:underline">Wszystkie Premiery</Link>
+        <Link href="/launches" className="text-[12px] text-[var(--bc-muted)] hover:underline">Wszystkie Premiery</Link>
       </div>
       <div className="border-t border-[var(--bc-line-strong)]">
         {launches.map((launch) => (
@@ -266,9 +264,9 @@ function LaunchPreviewList({ launches }: { launches: LaunchPreview[] }) {
             <div className="min-w-0">
               <Link href={`/launches/${encodeURIComponent(launch.slug)}`} className="text-[14px] font-semibold hover:underline">{launch.title}</Link>
               <p className="mt-0.5 line-clamp-1 text-[12px] text-[var(--bc-muted)]">{launch.tagline}</p>
-              <p className="mt-1 text-[11px] text-[var(--bc-faint)]">przez {launch.username}</p>
+              <p className="mt-1 text-[12px] text-[var(--bc-faint)]">przez {launch.username}</p>
             </div>
-            <div className="min-w-0 text-[11px] text-[var(--bc-muted)]">
+            <div className="min-w-0 text-[12px] text-[var(--bc-muted)]">
               {launch.needs.length ? <p className="truncate">{launch.needs.slice(0, 2).map((need) => launchNeedLabel(need, "pl")).join(" · ")}</p> : <p className="truncate">{launch.technologies.slice(0, 3).join(" · ") || "Projekt społeczności"}</p>}
               <p className="mt-1 text-[var(--bc-faint)]">↑ {launch.voteCount} · {launch.commentCount} komentarzy</p>
             </div>

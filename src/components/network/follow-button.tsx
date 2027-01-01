@@ -24,7 +24,7 @@ export function FollowButton({ targetUserId, initialFollowing, compact = false }
   }
 
   return (
-    <Button type="button" size={compact ? "sm" : "default"} variant={following ? "outline" : "secondary"} className={compact ? "shrink-0 gap-1.5 px-3" : "gap-2"} disabled={pending} onClick={toggle}>
+    <Button type="button" size={compact ? "sm" : "default"} variant={following || compact ? "outline" : "secondary"} className={compact ? "shrink-0 gap-1.5 px-3" : "gap-2"} disabled={pending} onClick={toggle}>
       {following ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
       {following ? copy("Obserwujesz", "Following") : copy("Obserwuj", "Follow")}
     </Button>

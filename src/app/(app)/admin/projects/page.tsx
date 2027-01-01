@@ -25,7 +25,7 @@ export default async function AdminProjectsPage() {
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[980px] text-left text-sm">
-            <thead className="bg-[var(--bc-surface-subtle)] text-[13px] uppercase tracking-wide text-neutral-400"><tr><th className="px-5 py-3">{en ? "Project" : "Projekt"}</th><th className="px-4 py-3">{en ? "Owner" : "Właściciel"}</th><th className="px-4 py-3">{en ? "Stage" : "Etap"}</th><th className="px-4 py-3">{en ? "Team" : "Zespół"}</th><th className="px-4 py-3">{en ? "Applications" : "Aplikacje"}</th><th className="px-4 py-3">{en ? "Time" : "Czas"}</th><th className="px-5 py-3 text-right">{en ? "Actions" : "Akcje"}</th></tr></thead>
+            <thead className="bg-[var(--bc-surface-subtle)] text-[13px] text-neutral-400"><tr><th className="px-5 py-3">{en ? "Project" : "Projekt"}</th><th className="px-4 py-3">{en ? "Owner" : "Właściciel"}</th><th className="px-4 py-3">{en ? "Stage" : "Etap"}</th><th className="px-4 py-3">{en ? "Team" : "Zespół"}</th><th className="px-4 py-3">{en ? "Applications" : "Aplikacje"}</th><th className="px-4 py-3">{en ? "Time" : "Czas"}</th><th className="px-5 py-3 text-right">{en ? "Actions" : "Akcje"}</th></tr></thead>
             <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
               {rows.map((project) => <tr key={project.id} className="hover:bg-neutral-50/60 dark:hover:bg-neutral-800/30">
                 <td className="px-5 py-4"><Link href={`/projects/${project.id}`} className="font-medium hover:text-lime-600">{project.name}</Link><p className="mt-0.5 max-w-md truncate text-[13px] text-neutral-400">{project.tagline}</p></td>

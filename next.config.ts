@@ -6,9 +6,10 @@ const canonicalOrigin = (process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUB
 const canonicalHost = new URL(canonicalOrigin).hostname.toLowerCase();
 const knownHosts = ["buildcreww.pl", "www.buildcreww.pl", "buildcreww.com", "www.buildcreww.com"];
 
+const cupChallenge = process.env.NEXT_PUBLIC_CUP_TURNSTILE_KEY ? ' https://challenges.cloudflare.com' : '';
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isProd ? "" : " 'unsafe-eval'"}`,
+  `script-src 'self'${cupChallenge} 'unsafe-inline' https://www.googletagmanager.com${isProd ? "" : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
@@ -16,6 +17,7 @@ const csp = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
+  ...(cupChallenge ? [`frame-src 'self'${cupChallenge}`] : []),
   "frame-ancestors 'none'",
   ...(isProd ? ["upgrade-insecure-requests"] : []),
 ].join("; ");

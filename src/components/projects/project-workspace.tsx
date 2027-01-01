@@ -356,7 +356,7 @@ export function ProjectWorkspace({
                   return (
                     <React.Fragment key={item.id}>
                       {isFirstUnread ? (
-                        <div className="flex items-center gap-3 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--bc-muted)]">
+                        <div className="flex items-center gap-3 py-2 text-[12px] font-medium text-[var(--bc-muted)]">
                           <span className="h-px flex-1 bg-[var(--bc-line)]" />
                           {copy("Nowe wiadomości", "New messages")}
                           <span className="h-px flex-1 bg-[var(--bc-line)]" />
@@ -427,7 +427,7 @@ export function ProjectWorkspace({
                     {copy("Wyślij", "Send")} <Send className="h-3.5 w-3.5" />
                   </Button>
                 </div>
-                <div className="mt-1 flex items-center justify-between text-[11px] text-[var(--bc-faint)]">
+                <div className="mt-1 flex items-center justify-between text-[12px] text-[var(--bc-faint)]">
                   <span>{copy("Ctrl/⌘ + Enter wysyła", "Ctrl/⌘ + Enter sends")}</span>
                   <span>{message.length}/{MAX_MESSAGE_LENGTH}</span>
                 </div>
@@ -497,7 +497,7 @@ export function ProjectWorkspace({
                       <div className="mb-1 flex items-center gap-2">
                         <TaskStatusIcon status={status} />
                         <h3 className="text-[13px] font-semibold text-[var(--bc-ink)]">{workspaceLabels.tasks[status]}</h3>
-                        <span className="text-[11px] text-[var(--bc-faint)]">{statusTasks.length}</span>
+                        <span className="text-[12px] text-[var(--bc-faint)]">{statusTasks.length}</span>
                       </div>
                       <div className="divide-y divide-[var(--bc-line)]">
                         {statusTasks.length ? statusTasks.map((task) => (
@@ -601,7 +601,7 @@ export function ProjectWorkspace({
                     <button key={task.id} type="button" onClick={() => setTab("tasks")} className="grid w-full gap-1 py-3 text-left sm:grid-cols-[1fr_150px_130px] sm:items-center">
                       <span className="text-[13px] font-medium text-[var(--bc-ink)]">{task.title}</span>
                       <span className="text-[12px] text-[var(--bc-muted)]">{task.assignee?.username ?? copy("Nieprzypisane", "Unassigned")}</span>
-                      <span className="text-[11px] text-[var(--bc-faint)] sm:text-right">{workspaceLabels.tasks[task.status]}</span>
+                      <span className="text-[12px] text-[var(--bc-faint)] sm:text-right">{workspaceLabels.tasks[task.status]}</span>
                     </button>
                   )) : <EmptyLine title={copy("Brak otwartych zadań", "No open tasks")} description={copy("Dodaj następne kroki w zakładce Zadania.", "Add next steps in the Tasks tab.")} />}
                 </div>
@@ -639,9 +639,9 @@ export function ProjectWorkspace({
                   const canDelete = link.createdBy === viewerId || isOwner;
                   return (
                     <div key={link.id} className="grid gap-2 py-3 sm:grid-cols-[120px_minmax(0,1fr)_150px_auto] sm:items-center">
-                      <span className="text-[11px] uppercase tracking-[0.06em] text-[var(--bc-faint)]">{workspaceLabels.links[link.kind]}</span>
+                      <span className="text-[12px] text-[var(--bc-faint)]">{workspaceLabels.links[link.kind]}</span>
                       <a href={link.url} target="_blank" rel="noopener noreferrer" className="min-w-0 truncate text-sm font-medium text-[var(--bc-ink)] hover:underline">{link.label}</a>
-                      <span className="text-[11px] text-[var(--bc-faint)]">{copy("Dodano", "Added")} {formatDate(link.createdAt, locale)}</span>
+                      <span className="text-[12px] text-[var(--bc-faint)]">{copy("Dodano", "Added")} {formatDate(link.createdAt, locale)}</span>
                       <div className="flex items-center justify-end gap-1">
                         <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={copy(`Open ${link.label}`, `Open ${link.label}`)} className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--bc-radius-sm)] text-[var(--bc-faint)] hover:bg-[var(--bc-surface-subtle)] hover:text-[var(--bc-ink)]"><ExternalLink className="h-3.5 w-3.5" /></a>
                         {canDelete ? <IconDeleteButton label={copy("Usuń link", "Delete link")} onClick={() => run(() => deleteProjectWorkspaceLink(link.id))} /> : null}
@@ -663,7 +663,7 @@ export function ProjectWorkspace({
                       key={filter}
                       type="button"
                       onClick={() => setActivityFilter(filter)}
-                      className={`rounded-[5px] px-2.5 py-1.5 text-[12px] ${activityFilter === filter ? "bg-[var(--bc-surface-subtle)] font-medium text-[var(--bc-ink)]" : "text-[var(--bc-muted)] hover:text-[var(--bc-ink)]"}`}
+                      className={`rounded-[6px] px-2.5 py-1.5 text-[12px] ${activityFilter === filter ? "bg-[var(--bc-surface-subtle)] font-medium text-[var(--bc-ink)]" : "text-[var(--bc-muted)] hover:text-[var(--bc-ink)]"}`}
                     >
                       {filter === "ALL" ? copy("Wszystko", "All") : filter === "TASKS" ? copy("Zadania", "Tasks") : filter === "TEAM" ? copy("Zespół", "Team") : copy("Projekt", "Project")}
                     </button>
@@ -675,7 +675,7 @@ export function ProjectWorkspace({
                   <div key={item.id} className="grid gap-1 py-3 sm:grid-cols-[130px_minmax(0,1fr)_150px] sm:items-baseline">
                     <span className="text-[12px] font-medium text-[var(--bc-ink)]">{item.actor?.username ?? "BuildCrew"}</span>
                     <span className="text-[13px] text-[var(--bc-muted)]">{item.body}</span>
-                    <time className="text-[11px] text-[var(--bc-faint)] sm:text-right" dateTime={item.createdAt}>{formatDateTime(item.createdAt, locale)}</time>
+                    <time className="text-[12px] text-[var(--bc-faint)] sm:text-right" dateTime={item.createdAt}>{formatDateTime(item.createdAt, locale)}</time>
                   </div>
                 )) : <EmptyLine title={copy("Brak aktywności", "No activity yet")} description={copy("Zmiany pojawią się tutaj automatycznie.", "Changes will appear here automatically.")} />}
               </div>
@@ -729,7 +729,7 @@ function WorkspaceTabs({
     <div className="flex overflow-x-auto border-b border-[var(--bc-line)]" role="tablist" aria-label={copy("Workspace projektu", "Project workspace")}>
       {items.map((item) => (
         <WorkspaceTab key={item.key} active={tab === item.key} onClick={() => setTab(item.key)}>
-          {item.label}{item.count ? <span className="ml-1.5 text-[11px] text-[var(--bc-faint)]">{item.count}</span> : null}
+          {item.label}{item.count ? <span className="ml-1.5 text-[12px] text-[var(--bc-faint)]">{item.count}</span> : null}
         </WorkspaceTab>
       ))}
     </div>
@@ -771,18 +771,18 @@ function OverviewTab({
     <section className="pt-5">
       <div className="grid border-y border-[var(--bc-line)] md:grid-cols-2">
         <div className="border-b border-[var(--bc-line)] py-5 md:border-b-0 md:border-r md:pr-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{copy("Na teraz", "Current focus")}</p>
+          <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{copy("Na teraz", "Current focus")}</p>
           <p className="mt-2 max-w-[620px] text-[15px] font-medium leading-6 text-[var(--bc-ink)]">{workspace?.currentFocus || copy("Brak ustawionego fokusu.", "No current focus set.")}</p>
           {isOwner ? <button type="button" onClick={onOpenPlan} className="mt-3 text-[12px] font-medium text-[var(--bc-muted)] underline decoration-[var(--bc-line-strong)] underline-offset-4 hover:text-[var(--bc-ink)]">{workspace?.currentFocus ? copy("Edytuj fokus", "Edit focus") : copy("Ustaw fokus", "Set focus")}</button> : null}
         </div>
         <div className="py-5 md:pl-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{copy("Najbliższy milestone", "Next milestone")}</p>
+          <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{copy("Najbliższy milestone", "Next milestone")}</p>
           <div className="mt-2 flex items-start justify-between gap-4">
             <div>
               <p className="text-[14px] font-medium leading-5 text-[var(--bc-ink)]">{workspace?.milestoneTitle || copy("Brak ustawionego milestone'u", "No milestone set")}</p>
-              {workspace?.milestoneDueAt ? <p className="mt-1 text-[11px] text-[var(--bc-faint)]">{formatDate(workspace.milestoneDueAt, locale)} · {workspaceLabels.milestones[workspace.milestoneStatus]}</p> : workspace?.milestoneTitle ? <p className="mt-1 text-[11px] text-[var(--bc-faint)]">{workspaceLabels.milestones[workspace.milestoneStatus]}</p> : null}
+              {workspace?.milestoneDueAt ? <p className="mt-1 text-[12px] text-[var(--bc-faint)]">{formatDate(workspace.milestoneDueAt, locale)} · {workspaceLabels.milestones[workspace.milestoneStatus]}</p> : workspace?.milestoneTitle ? <p className="mt-1 text-[12px] text-[var(--bc-faint)]">{workspaceLabels.milestones[workspace.milestoneStatus]}</p> : null}
             </div>
-            {workspace?.milestoneStatus === "DONE" ? <CheckCircle2 className="h-4 w-4 text-[var(--bc-accent-strong)]" /> : null}
+            {workspace?.milestoneStatus === "DONE" ? <CheckCircle2 className="h-4 w-4 text-[var(--bc-accent-ink)]" /> : null}
           </div>
           {isOwner ? <button type="button" onClick={onOpenPlan} className="mt-3 text-[12px] font-medium text-[var(--bc-muted)] underline decoration-[var(--bc-line-strong)] underline-offset-4 hover:text-[var(--bc-ink)]">{workspace?.milestoneTitle ? copy("Edytuj milestone", "Edit milestone") : copy("Ustaw milestone", "Set milestone")}</button> : null}
         </div>
@@ -812,7 +812,7 @@ function OverviewTab({
           <div className="divide-y divide-[var(--bc-line)]">
             {latestMessages.length ? latestMessages.map((message) => (
               <button key={message.id} type="button" onClick={() => onFocusMessage(message.id)} className="grid w-full gap-1 py-2.5 text-left sm:grid-cols-[110px_minmax(0,1fr)]">
-                <span className="truncate text-[11px] font-medium text-[var(--bc-ink)]">{message.sender?.username ?? "Builder"}</span>
+                <span className="truncate text-[12px] font-medium text-[var(--bc-ink)]">{message.sender?.username ?? "Builder"}</span>
                 <span className="truncate text-[12px] text-[var(--bc-muted)]">{message.body}</span>
               </button>
             )) : <p className="py-4 text-[12px] text-[var(--bc-faint)]">{copy("Brak wiadomości.", "No messages.")}</p>}
@@ -825,9 +825,9 @@ function OverviewTab({
         <div className="divide-y divide-[var(--bc-line)] border-y border-[var(--bc-line)]">
           {activity.length ? activity.slice(0, 5).map((item) => (
             <div key={item.id} className="grid gap-1 py-2.5 sm:grid-cols-[130px_minmax(0,1fr)_150px] sm:items-baseline">
-              <span className="text-[11px] font-medium text-[var(--bc-ink)]">{item.actor?.username ?? "BuildCrew"}</span>
+              <span className="text-[12px] font-medium text-[var(--bc-ink)]">{item.actor?.username ?? "BuildCrew"}</span>
               <span className="text-[12px] text-[var(--bc-muted)]">{item.body}</span>
-              <time className="text-[11px] text-[var(--bc-faint)] sm:text-right">{formatDateTime(item.createdAt, locale)}</time>
+              <time className="text-[12px] text-[var(--bc-faint)] sm:text-right">{formatDateTime(item.createdAt, locale)}</time>
             </div>
           )) : <p className="py-5 text-[12px] text-[var(--bc-faint)]">{copy("Aktywność pojawi się po pierwszych zmianach w workspace.", "Activity will appear after the first workspace changes.")}</p>}
         </div>
@@ -890,14 +890,14 @@ function MessageRow({
         {!grouped ? (
           <div className="flex min-h-6 flex-wrap items-center gap-x-2 gap-y-0.5">
             <span className="text-sm font-semibold text-[var(--bc-ink)]">{username}</span>
-            <time className="text-[11px] text-[var(--bc-faint)]" dateTime={item.createdAt}>{formatDateTime(item.createdAt, locale)}</time>
-            {item.editedAt && !item.deletedAt ? <span className="text-[11px] text-[var(--bc-faint)]">{copy("edytowano", "edited")}</span> : null}
+            <time className="text-[12px] text-[var(--bc-faint)]" dateTime={item.createdAt}>{formatDateTime(item.createdAt, locale)}</time>
+            {item.editedAt && !item.deletedAt ? <span className="text-[12px] text-[var(--bc-faint)]">{copy("edytowano", "edited")}</span> : null}
             {item.pinnedAt ? <Pin className="h-3 w-3 text-[var(--bc-muted)]" aria-label={copy("Przypięta wiadomość", "Pinned message")} /> : null}
           </div>
         ) : null}
 
         {item.replyTo ? (
-          <button type="button" onClick={() => onFocusReply(item.replyTo!.id)} className="mb-1.5 mt-1 block max-w-full border-l-2 border-[var(--bc-line-strong)] pl-2 text-left text-[11px] leading-4 text-[var(--bc-faint)] hover:text-[var(--bc-muted)]">
+          <button type="button" onClick={() => onFocusReply(item.replyTo!.id)} className="mb-1.5 mt-1 block max-w-full border-l-2 border-[var(--bc-line-strong)] pl-2 text-left text-[12px] leading-4 text-[var(--bc-faint)] hover:text-[var(--bc-muted)]">
             <span className="font-medium">{item.replyTo.sender?.username ?? "Builder"}</span>
             <span className="ml-1 line-clamp-1">{item.replyTo.body}</span>
           </button>
@@ -928,7 +928,7 @@ function MessageRow({
               <MiniAction label={copy("Odpowiedz", "Reply")} onClick={onReply}><Reply className="h-3 w-3" /></MiniAction>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button type="button" aria-label={copy("Więcej akcji", "More actions")} className="inline-flex h-7 w-7 items-center justify-center rounded-[5px] text-[var(--bc-faint)] hover:bg-[var(--bc-surface-subtle)] hover:text-[var(--bc-ink)]"><MoreHorizontal className="h-3.5 w-3.5" /></button>
+                  <button type="button" aria-label={copy("Więcej akcji", "More actions")} className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] text-[var(--bc-faint)] hover:bg-[var(--bc-surface-subtle)] hover:text-[var(--bc-ink)]"><MoreHorizontal className="h-3.5 w-3.5" /></button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start">
                   <DropdownMenuItem onSelect={onCreateTask}><ListPlus className="h-3.5 w-3.5" /> {copy("Utwórz zadanie", "Create task")}</DropdownMenuItem>
@@ -1021,7 +1021,7 @@ function TaskRow({
       <div className="min-w-0">
         <button type="button" onClick={onBeginEdit} className="max-w-full text-left text-[13px] font-medium text-[var(--bc-ink)] hover:underline">{task.title}</button>
         {task.description ? <p className="mt-1 line-clamp-2 max-w-[680px] text-[12px] leading-5 text-[var(--bc-muted)]">{task.description}</p> : null}
-        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[var(--bc-faint)]">
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[var(--bc-faint)]">
           {task.dueAt ? <span className={overdue ? "text-red-700 dark:text-red-400" : ""}>{copy("Termin:", "Due:")} {formatDate(task.dueAt, locale)}{overdue ? copy(" · po terminie", " · overdue") : ""}</span> : null}
           {task.sourceMessageId ? <button type="button" onClick={onSourceMessage} className="underline underline-offset-2">{copy("Z rozmowy", "From chat")} →</button> : null}
         </div>
@@ -1034,7 +1034,7 @@ function TaskRow({
         {Object.entries(workspaceLabels.tasks).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </select>
       <div className="flex items-center justify-end gap-1">
-        {!task.assigneeId ? <button type="button" onClick={() => onAssign(viewerId)} className="mr-1 text-[11px] font-medium text-[var(--bc-muted)] hover:text-[var(--bc-ink)]">{copy("Przypisz mnie", "Assign me")}</button> : null}
+        {!task.assigneeId ? <button type="button" onClick={() => onAssign(viewerId)} className="mr-1 text-[12px] font-medium text-[var(--bc-muted)] hover:text-[var(--bc-ink)]">{copy("Przypisz mnie", "Assign me")}</button> : null}
         <button type="button" aria-label={copy("Edytuj zadanie", "Edit task")} onClick={onBeginEdit} className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--bc-radius-sm)] text-[var(--bc-faint)] hover:bg-[var(--bc-surface-subtle)] hover:text-[var(--bc-ink)]"><Pencil className="h-3.5 w-3.5" /></button>
         {canDelete ? <IconDeleteButton label={copy("Usuń zadanie", "Delete task")} onClick={onDelete} /> : null}
       </div>
@@ -1071,8 +1071,8 @@ function ProjectPulse({
     <div className="space-y-6">
       <section className="border-b border-[var(--bc-line)] pb-5">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{copy("Zespół", "Team")} · {members.length}</p>
-          {assignedToViewer ? <span className="text-[11px] text-[var(--bc-muted)]">{assignedToViewer} {copy("dla Ciebie", "for you")}</span> : null}
+          <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{copy("Zespół", "Team")} · {members.length}</p>
+          {assignedToViewer ? <span className="text-[12px] text-[var(--bc-muted)]">{assignedToViewer} {copy("dla Ciebie", "for you")}</span> : null}
         </div>
         <div className="mt-3 divide-y divide-[var(--bc-line)]">
           {members.map((member) => {
@@ -1082,9 +1082,9 @@ function ProjectPulse({
                 <Avatar username={username} seed={member.userId} size="sm" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[13px] font-medium text-[var(--bc-ink)]">{username}{member.userId === viewerId ? copy(" · Ty", " · You") : ""}</p>
-                  <p className="text-[11px] text-[var(--bc-faint)]">{member.isOwner ? copy("Autor", "Owner") : member.roleType ? labels.roles[member.roleType] : member.profile?.role ? labels.roles[member.profile.role] : copy("Członek", "Member")}</p>
+                  <p className="text-[12px] text-[var(--bc-faint)]">{member.isOwner ? copy("Autor", "Owner") : member.roleType ? labels.roles[member.roleType] : member.profile?.role ? labels.roles[member.profile.role] : copy("Członek", "Member")}</p>
                 </div>
-                <span className="text-[11px] text-[var(--bc-faint)]">{activityLabel(member.profile?.lastActiveAt ?? null, locale)}</span>
+                <span className="text-[12px] text-[var(--bc-faint)]">{activityLabel(member.profile?.lastActiveAt ?? null, locale)}</span>
               </Link>
             );
           })}
@@ -1093,43 +1093,43 @@ function ProjectPulse({
 
       <section className="border-b border-[var(--bc-line)] pb-5">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{copy("Na teraz", "Current focus")}</p>
-          {isOwner ? <button type="button" onClick={onOpenPlan} className="text-[11px] text-[var(--bc-muted)] hover:text-[var(--bc-ink)]">{copy("Edytuj", "Edit")}</button> : null}
+          <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{copy("Na teraz", "Current focus")}</p>
+          {isOwner ? <button type="button" onClick={onOpenPlan} className="text-[12px] text-[var(--bc-muted)] hover:text-[var(--bc-ink)]">{copy("Edytuj", "Edit")}</button> : null}
         </div>
         <p className="mt-2 text-[13px] leading-5 text-[var(--bc-ink)]">{workspace?.currentFocus || copy("Brak ustawionego fokusu.", "No current focus set.")}</p>
       </section>
 
       <section className="border-b border-[var(--bc-line)] pb-5">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">Milestone</p>
-          {isOwner ? <button type="button" onClick={onOpenPlan} className="text-[11px] text-[var(--bc-muted)] hover:text-[var(--bc-ink)]">{copy("Edytuj", "Edit")}</button> : null}
+          <p className="text-[12px] font-semibold text-[var(--bc-faint)]">Milestone</p>
+          {isOwner ? <button type="button" onClick={onOpenPlan} className="text-[12px] text-[var(--bc-muted)] hover:text-[var(--bc-ink)]">{copy("Edytuj", "Edit")}</button> : null}
         </div>
         <p className="mt-2 text-[13px] font-medium leading-5 text-[var(--bc-ink)]">{workspace?.milestoneTitle || copy("Brak ustawionego milestone'u", "No milestone set")}</p>
-        {workspace?.milestoneDueAt ? <p className="mt-1 text-[11px] text-[var(--bc-faint)]">{formatDate(workspace.milestoneDueAt, locale)}</p> : null}
-        {workspace?.milestoneTitle ? <span className="mt-2 inline-flex rounded-[4px] border border-[var(--bc-line)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--bc-muted)]">{workspaceLabels.milestones[workspace.milestoneStatus]}</span> : null}
+        {workspace?.milestoneDueAt ? <p className="mt-1 text-[12px] text-[var(--bc-faint)]">{formatDate(workspace.milestoneDueAt, locale)}</p> : null}
+        {workspace?.milestoneTitle ? <span className="mt-2 inline-flex rounded-[6px] border border-[var(--bc-line)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--bc-muted)]">{workspaceLabels.milestones[workspace.milestoneStatus]}</span> : null}
       </section>
 
       <section className="border-b border-[var(--bc-line)] pb-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{copy("Przypięte", "Pinned")} · {pinnedMessages.length}</p>
+        <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{copy("Przypięte", "Pinned")} · {pinnedMessages.length}</p>
         <div className="mt-2 divide-y divide-[var(--bc-line)]">
           {pinnedMessages.length ? pinnedMessages.slice(0, 4).map((item) => (
             <button key={item.id} type="button" onClick={() => onOpenPinned(item.id)} className="w-full py-2 text-left">
               <p className="line-clamp-2 text-[12px] leading-4 text-[var(--bc-ink)]">{item.body}</p>
-              <p className="mt-1 text-[11px] text-[var(--bc-faint)]">{item.sender?.username ?? "Builder"} · {formatDate(item.createdAt, locale)}</p>
+              <p className="mt-1 text-[12px] text-[var(--bc-faint)]">{item.sender?.username ?? "Builder"} · {formatDate(item.createdAt, locale)}</p>
             </button>
-          )) : <p className="py-2 text-[11px] text-[var(--bc-faint)]">{copy("Brak przypiętych ustaleń.", "No pinned messages.")}</p>}
+          )) : <p className="py-2 text-[12px] text-[var(--bc-faint)]">{copy("Brak przypiętych ustaleń.", "No pinned messages.")}</p>}
         </div>
       </section>
 
       <section>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{copy("Linki", "Links")} · {links.length}</p>
+        <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{copy("Linki", "Links")} · {links.length}</p>
         <div className="mt-2 space-y-1.5">
           {links.length ? links.slice(0, 4).map((link) => (
             <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-2 py-1 text-[12px] text-[var(--bc-ink)] hover:underline">
               <span className="truncate">{link.label}</span>
               <ExternalLink className="h-3 w-3 shrink-0 text-[var(--bc-faint)]" />
             </a>
-          )) : <p className="py-1 text-[11px] text-[var(--bc-faint)]">{copy("Brak linków projektu.", "No project links.")}</p>}
+          )) : <p className="py-1 text-[12px] text-[var(--bc-faint)]">{copy("Brak linków projektu.", "No project links.")}</p>}
         </div>
       </section>
     </div>
@@ -1145,7 +1145,7 @@ function MilestoneReadOnly({ workspace }: { workspace: WorkspaceOverview }) {
     <div>
       <div className="flex flex-wrap items-center gap-2">
         <p className="text-[15px] font-medium text-[var(--bc-ink)]">{workspace.milestoneTitle}</p>
-        <span className="rounded-[4px] border border-[var(--bc-line)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--bc-muted)]">{workspaceLabels.milestones[workspace.milestoneStatus]}</span>
+        <span className="rounded-[6px] border border-[var(--bc-line)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--bc-muted)]">{workspaceLabels.milestones[workspace.milestoneStatus]}</span>
       </div>
       {workspace.milestoneDescription ? <p className="mt-2 max-w-[720px] text-sm leading-6 text-[var(--bc-muted)]">{workspace.milestoneDescription}</p> : null}
       {workspace.milestoneDueAt ? <p className="mt-2 text-[12px] text-[var(--bc-faint)]">{copy("Termin:", "Due:")} {formatDate(workspace.milestoneDueAt, locale)}</p> : null}
@@ -1171,7 +1171,7 @@ function EmptyLine({ title, description }: { title: string; description: string 
 }
 
 function Metric({ label, value }: { label: string; value: number }) {
-  return <div><p className="text-[20px] font-semibold tracking-[-0.02em] text-[var(--bc-ink)]">{value}</p><p className="mt-0.5 text-[11px] text-[var(--bc-faint)]">{label}</p></div>;
+  return <div><p className="text-[20px] font-semibold tracking-[-0.02em] text-[var(--bc-ink)]">{value}</p><p className="mt-0.5 text-[12px] text-[var(--bc-faint)]">{label}</p></div>;
 }
 
 function TaskStatusIcon({ status }: { status: WorkspaceTask["status"] }) {
@@ -1181,11 +1181,11 @@ function TaskStatusIcon({ status }: { status: WorkspaceTask["status"] }) {
 }
 
 function MiniAction({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
-  return <button type="button" aria-label={label} title={label} onClick={onClick} className="inline-flex h-7 w-7 items-center justify-center rounded-[5px] text-[var(--bc-faint)] hover:bg-[var(--bc-surface-subtle)] hover:text-[var(--bc-ink)]">{children}</button>;
+  return <button type="button" aria-label={label} title={label} onClick={onClick} className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] text-[var(--bc-faint)] hover:bg-[var(--bc-surface-subtle)] hover:text-[var(--bc-ink)]">{children}</button>;
 }
 
 function ReactionButton({ active, label, count, icon, onClick }: { active: boolean; label: string; count: number; icon: React.ReactNode; onClick: () => void }) {
-  return <button type="button" aria-label={label} onClick={onClick} className={`inline-flex h-7 items-center gap-1 rounded-[5px] border px-2 text-[11px] ${active ? "border-[color-mix(in_srgb,var(--bc-accent)_55%,var(--bc-line))] bg-[color-mix(in_srgb,var(--bc-accent)_12%,var(--bc-surface))] text-[var(--bc-ink)]" : "border-[var(--bc-line)] text-[var(--bc-muted)] hover:border-[var(--bc-line-strong)]"}`}>{icon}{count}</button>;
+  return <button type="button" aria-label={label} onClick={onClick} className={`inline-flex h-7 items-center gap-1 rounded-[6px] border px-2 text-[12px] ${active ? "border-[color-mix(in_srgb,var(--bc-accent)_55%,var(--bc-line))] bg-[color-mix(in_srgb,var(--bc-accent)_12%,var(--bc-surface))] text-[var(--bc-ink)]" : "border-[var(--bc-line)] text-[var(--bc-muted)] hover:border-[var(--bc-line-strong)]"}`}>{icon}{count}</button>;
 }
 
 function IconDeleteButton({ label, onClick }: { label: string; onClick: () => void }) {

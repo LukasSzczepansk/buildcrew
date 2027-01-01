@@ -10,7 +10,7 @@ function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement
 }
 
 function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn("text-[17px] font-semibold leading-6 tracking-[-0.012em] text-[var(--bc-ink)]", className)} {...props} />;
+  return <h3 className={cn("text-[19px] font-semibold leading-6 text-[var(--bc-ink)]", className)} {...props} />;
 }
 
 function CardDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {

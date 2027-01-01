@@ -121,7 +121,7 @@ export async function GET(request: NextRequest) {
           eyebrow: locale === "en" ? "Account security" : "Bezpieczeństwo konta",
           title: locale === "en" ? "Sign-in code" : "Kod logowania",
           intro: locale === "en" ? "Use the code below to finish signing in to the administrator panel." : "Użyj poniższego kodu, aby dokończyć logowanie do panelu administratora.",
-          content: `<div style="padding:18px 0;border-top:1px solid #E5E5DF;border-bottom:1px solid #E5E5DF;font-size:30px;line-height:38px;font-weight:700;letter-spacing:6px;color:#111111;">${codeValue}</div>`,
+          content: `<div style="padding:18px 0;border-top:1px solid #E5E5DF;border-bottom:1px solid #E5E5DF;font-size:30px;line-height:38px;font-weight:700;letter-spacing:6px;color:#0a2a20;">${codeValue}</div>`,
           footer: locale === "en" ? "The code expires after 10 minutes. If you did not try to sign in, change your password and review your active sessions." : "Kod wygasa po 10 minutach. Jeśli nie próbowałeś się logować, zmień hasło i sprawdź aktywne sesje.",
         }),
         devPreview: `${locale === "en" ? "Administrator code" : "Kod administratora"}: ${codeValue}`,

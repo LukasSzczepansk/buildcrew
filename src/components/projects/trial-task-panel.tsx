@@ -83,7 +83,7 @@ export function TrialTaskPanel({ task, attempt }: { task: TrialPanelTask; attemp
 
   const shell = "mt-3 rounded-[var(--bc-radius)] border border-dashed border-[var(--bc-accent-strong)]/60 bg-[var(--bc-accent-soft)] p-3.5";
   const header = (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-accent-ink)]">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold text-[var(--bc-accent-ink)]">
       <Timer className="h-3.5 w-3.5" aria-hidden="true" />
       {copy("Mini-próba", "Trial task")}
       <span className="font-medium normal-case tracking-normal text-[var(--bc-muted)]">· {limit}</span>
@@ -111,7 +111,7 @@ export function TrialTaskPanel({ task, attempt }: { task: TrialPanelTask; attemp
       <div className={shell}>
         <div className="flex items-start justify-between gap-3">
           {header}
-          <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold tabular-nums ${late ? "bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-200" : "bg-[#1c1b17] text-[#c8f169]"}`} role="timer" aria-live="off">
+          <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold tabular-nums ${late ? "bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-200" : "bg-[#0f3d2e] text-[#c0f55d]"}`} role="timer" aria-live="off">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
             {late ? copy("Po czasie", "Over time") : clock(remaining)}
           </span>
@@ -128,7 +128,7 @@ export function TrialTaskPanel({ task, attempt }: { task: TrialPanelTask; attemp
             <Textarea id={`trial-note-${attempt.id}`} rows={3} value={note} onChange={(event) => setNote(event.target.value)} maxLength={1500} placeholder={copy("Co zrobiłeś(-aś) i co byś poprawił(a) mając więcej czasu?", "What did you do, and what would you improve with more time?")} />
           </div>
           <label className="flex items-start gap-2 text-[13px] text-[var(--bc-muted)]">
-            <input type="checkbox" checked={portfolio} onChange={(event) => setPortfolio(event.target.checked)} className="mt-0.5 h-4 w-4 accent-[#a8cf3d]" />
+            <input type="checkbox" checked={portfolio} onChange={(event) => setPortfolio(event.target.checked)} className="mt-0.5 h-4 w-4 accent-[#93cc2b]" />
             {copy("Dodaj wynik do mojego portfolio, jeśli próba zostanie zaliczona.", "Add the result to my portfolio if the trial is passed.")}
           </label>
           <Button type="submit" size="sm" disabled={pending || (!url.trim() && !note.trim())}>

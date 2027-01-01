@@ -1,3 +1,4 @@
+import { Brand } from "@/components/brand";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site-config";
 import Generator from "./generator";
@@ -12,7 +13,7 @@ export const metadata = {
 };
 export default function Page() {
   return <main lang="pl" className="mx-auto max-w-6xl px-5 py-9 sm:px-10">
-    <nav className="flex items-center justify-between text-sm"><Link className="text-xl font-bold tracking-tight" href="/">Buildcreww</Link><Link href="/explore/projects">Zobacz projekty →</Link></nav>
+    <nav className="flex items-center justify-between text-sm"><Brand /><Link href="/explore/projects">Zobacz projekty →</Link></nav>
     <h1 className="mt-14 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Generator ogłoszenia o współpracy</h1>
     <p className="mt-4 max-w-2xl leading-7 text-[var(--bc-muted)]">Uzupełnij pola i skopiuj tekst na Facebooka lub Discorda. Treść pozostaje w przeglądarce do zamknięcia lub odświeżenia strony. Konto nie jest potrzebne.</p>
     <Generator/>

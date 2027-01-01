@@ -74,7 +74,7 @@ export function buildPremieryAnnouncementEmail(locale: "pl" | "en") {
             <td style="background:#FFFFFF;border:1px solid #DCDCD4;border-radius:18px;overflow:hidden;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
-                  <td style="height:7px;background:#C8F169;font-size:0;line-height:0;">&nbsp;</td>
+                  <td style="height:7px;background:#c0f55d;font-size:0;line-height:0;">&nbsp;</td>
                 </tr>
                 <tr>
                   <td style="padding:38px 34px 8px;">
@@ -99,8 +99,8 @@ export function buildPremieryAnnouncementEmail(locale: "pl" | "en") {
 
                 <tr>
                   <td style="padding:28px 34px 36px;">
-                    <p style="margin:0 0 20px;padding:14px 16px;background:#FBFBF7;border-left:3px solid #C8F169;font-size:13px;line-height:20px;color:#65655F;">${escapeEmailHtml(copy.note)}</p>
-                    <a href="${ctaUrl}" style="display:inline-block;padding:13px 20px;background:#C8F169;border:1px solid #B6DD54;border-radius:8px;color:#151515;text-decoration:none;font-size:14px;line-height:20px;font-weight:800;">${escapeEmailHtml(copy.cta)} →</a>
+                    <p style="margin:0 0 20px;padding:14px 16px;background:#FBFBF7;border-left:3px solid #c0f55d;font-size:13px;line-height:20px;color:#65655F;">${escapeEmailHtml(copy.note)}</p>
+                    <a href="${ctaUrl}" style="display:inline-block;padding:13px 20px;background:#c0f55d;border:1px solid #B6DD54;border-radius:8px;color:#151515;text-decoration:none;font-size:14px;line-height:20px;font-weight:800;">${escapeEmailHtml(copy.cta)} →</a>
                   </td>
                 </tr>
               </table>

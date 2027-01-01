@@ -1,10 +1,11 @@
 "use client";
+import { Brand } from "@/components/brand";
 
 import styles from "./sidebar.module.css";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment } from "react";
-import { Plus,Bookmark,Compass,ClipboardCheck,Files,Inbox,CircleHelp, FolderKanban, LayoutDashboard, LogOut, MessageCircle, Newspaper, Rocket, ShieldCheck, Users } from "lucide-react";
+import { Plus,Bookmark,Compass,ClipboardCheck,Files,Inbox,CircleHelp, FolderKanban, LayoutDashboard, LogOut, MessageCircle, Newspaper, Rocket, Trophy, ShieldCheck, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,7 @@ export function Sidebar({ username, avatarEmoji, admin = false, founder = false,
     { href: "/projects", label: copy("Projekty", "Projects"), icon: FolderKanban },
     { href:"/matches",label:copy("Dopasowania","Matches"),icon:Compass },
     { href: "/launches", label: copy("Premiery", "Launches"), icon: Rocket },
+    { href: "/cup", label: copy("Mistrzostwa", "Cup"), icon: Trophy },
     { href: "/feed", label: copy("Aktualności", "Feed"), icon: Newspaper },
     { href:"/testuj",label:copy("Wymiany","Exchanges"),icon:ClipboardCheck },
     { href:"/my-projects",label:copy("Moje projekty","My projects"),icon:Files },
@@ -36,31 +38,28 @@ export function Sidebar({ username, avatarEmoji, admin = false, founder = false,
   }
 
   return (
-    <aside className={cn(styles.panel, "sticky top-0 hidden h-dvh w-[236px] shrink-0 border-r border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-3.5 py-4 lg:flex lg:flex-col xl:w-[248px] [@media(max-height:720px)]:py-3")}>
-      <Link href="/dashboard" className="mb-5 flex items-center gap-3 px-1.5 text-[16px] font-semibold tracking-[-0.025em] text-[var(--bc-ink)] [@media(max-height:720px)]:mb-3.5">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--bc-radius-sm)] bg-[#1c1b17] text-white dark:bg-white dark:text-neutral-950">BC</span>
-        <span className="truncate">Buildcreww</span>
-      </Link>
+    <aside className={cn(styles.panel, "dark bc-bottle sticky top-0 hidden h-dvh w-[236px] shrink-0 px-3.5 py-4 lg:flex lg:flex-col xl:w-[248px] [@media(max-height:720px)]:py-3")}>
+      <Brand href="/dashboard" className="mb-5 px-1.5 [@media(max-height:720px)]:mb-3.5" />
 
       <Link className="crew-btn mb-4 shrink-0" href="/projects/new"><Plus size={16}/>{copy("Utwórz projekt","Create project")}</Link>
-      <p className="mb-2 px-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--bc-faint)]">{copy("Odkrywaj","Discover")}</p>
+      <p className="bc-kicker mb-2 px-3">{copy("Odkrywaj","Discover")}</p>
       <nav className={styles.links}>
         {primaryItems.map((item) => {
           const active = isActive(item.href);
           const Icon = item.icon;
           return (
-            <Fragment key={item.href}>{(item.href==="/launches"||item.href==="/my-projects")&&<p className="bc-kicker px-2 pt-4 pb-1">{item.href==="/launches"?copy("Społeczność","Community"):copy("Moja przestrzeń","My space")}</p>}
+            <Fragment key={item.href}>{(item.href==="/launches"||item.href==="/my-projects")&&<p className="bc-kicker px-3 pt-4 pb-1">{item.href==="/launches"?copy("Społeczność","Community"):copy("Moja przestrzeń","My space")}</p>}
             <Link
               href={item.href}
+              aria-current={active ? "page" : undefined}
               className={cn(
                 "group relative flex min-h-9 items-center gap-2.5 rounded-[var(--bc-radius)] px-3 text-sm font-medium transition-colors [@media(max-height:720px)]:min-h-9",
-                active ? "bg-[var(--bc-surface)] text-[var(--bc-ink)] shadow-[var(--bc-shadow-sm)] ring-1 ring-[var(--bc-line)]" : "text-[var(--bc-muted)] hover:bg-[var(--bc-surface)]/70 hover:text-[var(--bc-ink)]",
+                active ? "bg-[var(--bc-lime)] font-semibold text-[var(--bc-on)]" : "text-[var(--bc-muted)] hover:bg-[var(--bc-surface-subtle)] hover:text-[var(--bc-ink)]",
               )}
             >
-              {active ? <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-full bg-[var(--bc-accent)]" /> : null}
               <Icon className="h-4 w-4 shrink-0" strokeWidth={1.8} />
               <span className="min-w-0 flex-1">{item.label}</span>
-              {item.href === "/messages" && unreadMessages > 0 ? <span className="min-w-5 rounded-full bg-[var(--bc-accent)] px-1.5 py-0.5 text-center text-[11px] font-semibold text-[#1c1b17]">{unreadMessages > 99 ? "99+" : unreadMessages}</span> : null}
+              {item.href === "/messages" && unreadMessages > 0 ? <span className="min-w-5 rounded-full bg-[var(--bc-apricot)] px-1.5 py-0.5 text-center text-[12px] font-semibold text-[#5a2606]">{unreadMessages > 99 ? "99+" : unreadMessages}</span> : null}
             </Link></Fragment>
           );
         })}
@@ -68,7 +67,7 @@ export function Sidebar({ username, avatarEmoji, admin = false, founder = false,
 
       <div className={styles.tools}>
         <div className="mb-2 flex items-center justify-between gap-2 px-2">
-          <span className="text-[11px] text-[var(--bc-faint)]">{copy("Język", "Language")}</span>
+          <span className="text-[12px] text-[var(--bc-faint)]">{copy("Język", "Language")}</span>
           <LanguageSwitcher compact />
         </div>
         <Link href="/help" className="flex min-h-9 items-center gap-2.5 rounded-[var(--bc-radius)] px-3 text-[13px] text-[var(--bc-muted)] transition-colors hover:bg-[var(--bc-surface)] hover:text-[var(--bc-ink)] [@media(max-height:720px)]:min-h-8">
@@ -79,7 +78,7 @@ export function Sidebar({ username, avatarEmoji, admin = false, founder = false,
             href="/admin"
             className={cn(
               "mt-1 flex min-h-9 items-center gap-2.5 rounded-[var(--bc-radius)] px-3 text-[13px] font-medium transition-colors [@media(max-height:720px)]:min-h-8",
-              pathname.startsWith("/admin") ? "bg-[#1c1b17] text-white dark:bg-white dark:text-neutral-950" : "text-[var(--bc-muted)] hover:bg-[var(--bc-surface)] hover:text-[var(--bc-ink)]",
+              pathname.startsWith("/admin") ? "bg-[var(--bc-lime)] font-semibold text-[var(--bc-on)]" : "text-[var(--bc-muted)] hover:bg-[var(--bc-surface)] hover:text-[var(--bc-ink)]",
             )}
           >
             <ShieldCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
@@ -92,13 +91,13 @@ export function Sidebar({ username, avatarEmoji, admin = false, founder = false,
 
       <div className={styles.account}>
         <Link href="/profile" className="flex items-center gap-2.5 rounded-[var(--bc-radius)] px-2 py-2 transition-colors hover:bg-[var(--bc-surface)]">
-          <Avatar username={username} seed={avatarEmoji || username} size="sm" className={cn("h-9 w-9 shrink-0 text-[13px]", founder && "ring-2 ring-[#C8F169] ring-offset-2 ring-offset-[var(--bc-surface-subtle)]")} />
+          <Avatar username={username} seed={avatarEmoji || username} size="sm" className={cn("h-9 w-9 shrink-0 text-[13px]", founder && "ring-2 ring-[#c0f55d] ring-offset-2 ring-offset-[var(--bc-surface-subtle)]")} />
           <div className="min-w-0 flex-1">
             <div className="flex min-w-0 items-center gap-1.5">
               <p className="truncate text-sm font-medium text-[var(--bc-ink)]">{username}</p>
               {founder ? <UserRoleBadge founder compact /> : admin ? <UserRoleBadge systemRole="ADMIN" compact /> : null}
             </div>
-            <p className="truncate text-[11px] text-[var(--bc-faint)]">{copy("Profil i ustawienia", "Profile & settings")}</p>
+            <p className="truncate text-[12px] text-[var(--bc-faint)]">{copy("Profil i ustawienia", "Profile & settings")}</p>
           </div>
         </Link>
         <form action={logoutAction}>

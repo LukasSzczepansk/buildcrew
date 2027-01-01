@@ -27,15 +27,15 @@ export function LanguageSwitcher({ compact = false, className }: { compact?: boo
   }
 
   return (
-    <div className={cn("inline-flex items-center rounded-[var(--bc-radius)] border border-[var(--bc-line)] bg-[var(--bc-surface)] p-0.5 text-[11px] font-semibold", className)} aria-label={locale === "en" ? "Language" : "Język"}>
+    <div className={cn("inline-flex items-center rounded-[var(--bc-radius)] border border-[var(--bc-line)] bg-[var(--bc-surface)] p-0.5 text-[12px] font-semibold", className)} aria-label={locale === "en" ? "Language" : "Język"}>
       {(["pl", "en"] as const).map((item) => (
         <button
           key={item}
           type="button"
           onClick={() => switchLocale(item)}
           className={cn(
-            "rounded-[5px] px-2 py-1 transition-colors",
-            locale === item ? "bg-[var(--bc-ink)] text-[var(--bc-surface)]" : "text-[var(--bc-muted)] hover:text-[var(--bc-ink)]",
+            "rounded-[6px] px-2 py-1 transition-colors",
+            locale === item ? "bg-[var(--bc-bottle)] text-white dark:bg-[var(--bc-lime)] dark:text-[var(--bc-on)]" : "text-[var(--bc-muted)] hover:text-[var(--bc-ink)]",
             compact && "px-1.5 py-0.5",
           )}
           aria-pressed={locale === item}

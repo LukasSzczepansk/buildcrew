@@ -189,23 +189,23 @@ export function ChatThread({
               const showDay = index === 0 || new Date(messages[index - 1].createdAt).toDateString() !== new Date(message.createdAt).toDateString();
               return (
                 <React.Fragment key={message.id}>
-                {showDay ? <div className="flex justify-center py-1"><span className="rounded-full bg-neutral-200/70 px-3 py-0.5 text-[11px] font-medium text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400">{dayLabel(message.createdAt)}</span></div> : null}
+                {showDay ? <div className="flex justify-center py-1"><span className="rounded-full bg-neutral-200/70 px-3 py-0.5 text-[12px] font-medium text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400">{dayLabel(message.createdAt)}</span></div> : null}
                 <div className={cn("flex", mine ? "justify-end" : "justify-start", message.localState === "sending" && "opacity-60")}>
                   <div className={cn(
                     "max-w-[82%] rounded-[var(--bc-radius)] px-3.5 py-2.5 text-sm",
                     mine
-                      ? "rounded-br-md bg-lime-600 text-white"
+                      ? "rounded-br-md bg-[var(--bc-bottle)] text-white dark:bg-[#1f6b50]"
                       : "rounded-bl-md border border-[var(--bc-line)] bg-[var(--bc-surface)] text-neutral-800 dark:bg-neutral-900 dark:text-neutral-100",
                   )}>
                     <p className="whitespace-pre-wrap break-words">{message.body}</p>
                     <div className="mt-1 flex items-center justify-between gap-3">
-                      <p className={cn("text-[11px]", mine ? "text-lime-100" : "text-neutral-400")}>
+                      <p className={cn("text-[12px]", mine ? "text-lime-100" : "text-neutral-400")}>
                         {new Date(message.createdAt).toLocaleTimeString(locale === "en" ? "en-US" : "pl-PL", { hour: "2-digit", minute: "2-digit" })}
                         {mine ? ` · ${message.localState === "sending" ? copy("Wysyłanie…", "Sending…") : message.localState === "failed" ? copy("Nie wysłano", "Not sent") : message.readAt ? copy("Przeczytano", "Read") : copy("Wysłano", "Sent")}` : ""}
                       </p>
                       {!mine ? <ContentReportDialog targetType="MESSAGE" targetId={message.id} compact label={copy("Zgłoś", "Report")} /> : null}
                       {message.localState === "failed" ? (
-                        <span className="flex items-center gap-1.5 text-[11px]">
+                        <span className="flex items-center gap-1.5 text-[12px]">
                           <AlertCircle className="h-3 w-3 text-red-200" aria-hidden="true" />
                           <button type="button" onClick={() => retry(message)} className="inline-flex items-center gap-1 underline"><RotateCcw className="h-3 w-3" />{copy("Ponów", "Retry")}</button>
                           <button type="button" onClick={() => discard(message)} aria-label={copy("Usuń nieudaną wiadomość", "Discard failed message")}><X className="h-3 w-3" /></button>
@@ -240,7 +240,7 @@ export function ChatThread({
             autoComplete="off"
             className="min-h-10 resize-none py-2"
           />
-          {body.length > 650 ? <p className={cn("mt-1 text-right text-[11px]", body.length >= 780 ? "text-red-500" : "text-neutral-400")}>{body.length}/800</p> : null}
+          {body.length > 650 ? <p className={cn("mt-1 text-right text-[12px]", body.length >= 780 ? "text-red-500" : "text-neutral-400")}>{body.length}/800</p> : null}
         </div>
         <Button type="submit" size="icon" disabled={sending || !body.trim()} aria-label={copy("Wyślij wiadomość", "Send message")}>
           <Send className="h-4 w-4" />

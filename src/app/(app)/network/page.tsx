@@ -142,7 +142,7 @@ export default async function NetworkPage({ searchParams }: { searchParams: Prom
               {suggestions.map((item) => (
                 <div key={item.profile.userId} className="py-3">
                   <Link href={`/builders/${item.profile.userId}`} className="flex items-center gap-3"><Avatar username={item.profile.username} seed={item.profile.userId} size="sm" /><div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{item.profile.username}</p><p className="truncate text-[12px] text-[var(--bc-faint)]">{item.profile.role ? labels.roles[item.profile.role as RoleType] : "Builder"} · {item.score}% {en ? "match" : "dopasowania"}</p></div></Link>
-                  <div className="mt-2 flex items-center justify-between gap-2"><p className="bc-truncate-1 text-[11px] text-[var(--bc-muted)]">{item.reasons.slice(0, 2).join(" · ") || (en ? "Similar building direction" : "Podobny kierunek budowania")}</p><FollowButton targetUserId={item.profile.userId} initialFollowing={false} compact /></div>
+                  <div className="mt-2 flex items-center justify-between gap-2"><p className="bc-truncate-1 text-[12px] text-[var(--bc-muted)]">{item.reasons.slice(0, 2).join(" · ") || (en ? "Similar building direction" : "Podobny kierunek budowania")}</p><FollowButton targetUserId={item.profile.userId} initialFollowing={false} compact /></div>
                 </div>
               ))}
               {!suggestions.length ? <p className="py-4 text-[12px] text-[var(--bc-faint)]">{en ? "New suggestions will appear as the community becomes more active." : "Nowe propozycje pojawią się wraz z aktywnością społeczności."}</p> : null}
@@ -150,7 +150,7 @@ export default async function NetworkPage({ searchParams }: { searchParams: Prom
           </section>
 
           <section>
-            <div className="flex items-center justify-between gap-3"><h2 className="text-[14px] font-semibold">{en ? "Your network activity" : "Aktywność Twojej sieci"}</h2><Link href="/feed?filter=following" className="text-[11px] font-medium text-[var(--bc-muted)] hover:text-[var(--bc-ink)] hover:underline">{en ? "All updates" : "Wszystkie aktualności"}</Link></div>
+            <div className="flex items-center justify-between gap-3"><h2 className="text-[14px] font-semibold">{en ? "Your network activity" : "Aktywność Twojej sieci"}</h2><Link href="/feed?filter=following" className="text-[12px] font-medium text-[var(--bc-muted)] hover:text-[var(--bc-ink)] hover:underline">{en ? "All updates" : "Wszystkie aktualności"}</Link></div>
             <div className="mt-3 divide-y divide-[var(--bc-line)] border-y border-[var(--bc-line)]">
               {activity.map((item) => (
                 <Link key={item.id} href={`/projects/${item.id}`} className="block py-3 hover:bg-[var(--bc-surface-subtle)]">
@@ -169,7 +169,7 @@ export default async function NetworkPage({ searchParams }: { searchParams: Prom
 }
 
 function Metric({ value, label }: { value: number; label: string }) {
-  return <div className="border-b border-[var(--bc-line)] px-4 py-4 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0"><p className="text-[22px] font-semibold tabular-nums tracking-[-0.02em]">{value}</p><p className="mt-0.5 text-[11px] uppercase tracking-[0.08em] text-[var(--bc-faint)]">{label}</p></div>;
+  return <div className="border-b border-[var(--bc-line)] px-4 py-4 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0"><p className="text-[22px] font-semibold tabular-nums tracking-[-0.02em]">{value}</p><p className="mt-0.5 text-[12px] text-[var(--bc-faint)]">{label}</p></div>;
 }
 
 function NetworkTab({ active, href, children }: { active: boolean; href: string; children: React.ReactNode }) {
@@ -186,10 +186,10 @@ function PersonRow({ profile, meta, openToBuild, children, locale }: { profile: 
       <Link href={`/builders/${profile.userId}`} className="flex min-w-0 items-center gap-3">
         <Avatar username={profile.username} seed={profile.userId} />
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2"><p className="truncate text-sm font-semibold">{profile.username}</p>{openToBuild ? <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--bc-muted)]"><span className="h-1.5 w-1.5 rounded-full bg-[var(--bc-accent-strong)]" />{locale === "en" ? "Open to opportunities" : "Otwarty na możliwości"}</span> : null}</div>
+          <div className="flex flex-wrap items-center gap-2"><p className="truncate text-sm font-semibold">{profile.username}</p>{openToBuild ? <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--bc-muted)]"><span className="h-1.5 w-1.5 rounded-full bg-[var(--bc-accent-strong)]" />{locale === "en" ? "Open to opportunities" : "Otwarty na możliwości"}</span> : null}</div>
           <p className="mt-0.5 text-[12px] text-[var(--bc-muted)]">{profile.role ? labelsFor(locale)["roles"][profile.role] : "Builder"}{profile.skills.length ? ` · ${profile.skills.slice(0, 3).join(" · ")}` : ""}</p>
           {(profile.city || profile.country) ? <p className="mt-1 text-[12px] font-medium text-[var(--bc-ink)]">{locationLabel(profile.city, profile.country)}</p> : null}
-          <p className="mt-1 text-[11px] text-[var(--bc-faint)]">{meta}</p>
+          <p className="mt-1 text-[12px] text-[var(--bc-faint)]">{meta}</p>
         </div>
       </Link>
       <div className="flex flex-wrap gap-2 md:justify-end">{children}</div>

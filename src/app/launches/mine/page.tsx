@@ -145,7 +145,7 @@ function Activity({
           </span>
         </span>
       </figcaption>
-      <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[10px] tabular-nums">
+      <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[12px] tabular-nums">
         {days.map((d) => (
           <div key={d.day}>
             <div className="flex h-24 items-end justify-center gap-1 border-b">

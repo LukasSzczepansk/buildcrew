@@ -111,7 +111,7 @@ export function NotificationsList({ notifications }: { notifications: Notificati
         <div className="space-y-6">
           {groups.map((group) => (
             <section key={group.key} aria-label={group.label}>
-              <h2 className="mb-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--bc-faint)]">{group.label}</h2>
+              <h2 className="mb-1 text-[12px] font-semibold text-[var(--bc-faint)]">{group.label}</h2>
               <div className="divide-y divide-[var(--bc-line)] border-y border-[var(--bc-line)]">
                 {group.rows.map((item) => (
                   <Link

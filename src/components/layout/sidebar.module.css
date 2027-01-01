@@ -1,6 +1,6 @@
 .panel {
   --space: clamp(6px, 1.2dvh, 15px);
-  padding-block: var(--space);
+  padding-block: max(var(--space), 16px);
 }
 .panel > :not(.links) { flex-shrink: 0; }
 .panel > a { margin-bottom: var(--space); }
@@ -31,7 +31,7 @@
 .tools > div { margin-bottom: 3px; }
 .account > a { padding-block: 4px; }
 @media (max-height: 780px) {
-  .panel { --space: 7px; }
+  .panel { --space: 7px; padding-block: 10px; }
   .tools {display:grid;grid-template-columns:1fr auto;align-items:center;}
   .tools > div {margin:0;grid-area:1 / 2;padding-inline:0;}
   .tools > div > span {display:none;}

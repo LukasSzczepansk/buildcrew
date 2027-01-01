@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, UsersRound } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Monogram, Seats } from "@/components/blocks";
 import s from "./home.module.css";
 
 export type Opening = {
@@ -48,16 +49,11 @@ export function Openings({ items, en }: { items: Opening[]; en: boolean }) {
             key={p.id}
             href={"/p/" + p.id + "?share=role&role=" + p.roles[0].id}
           >
-            <span className={s.monogram}>
-              {p.name.slice(0, 1).toUpperCase()}
-            </span>
+            <Monogram name={p.name} className={s.monogram} />
             <div>
               <h3>{p.name}</h3>
               <p>{p.tagline}</p>
-              <small>
-                <UsersRound size={14} />
-                {p.team} · {p.stage}
-              </small>
+              <small>{p.stage}</small>
             </div>
             <div className={s.role}>
               <strong>
@@ -66,6 +62,11 @@ export function Openings({ items, en }: { items: Opening[]; en: boolean }) {
               </strong>
               <p>{p.roles[0].terms}</p>
             </div>
+            <Seats
+              taken={p.team}
+              open={p.roles.length}
+              label={en ? `In the team: ${p.team}, open roles: ${p.roles.length}` : `W zespole: ${p.team}, wolne role: ${p.roles.length}`}
+            />
             <ArrowUpRight size={21} />
           </Link>
         ))}

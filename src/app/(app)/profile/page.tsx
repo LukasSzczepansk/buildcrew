@@ -112,7 +112,7 @@ export default async function ProfilePage() {
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2.5">
                 <h2 className="truncate text-[26px] font-semibold tracking-[-0.035em]">{profile.username}</h2>
-                {profile.lookingFor.length ? <span className="rounded-full bg-[var(--bc-accent-soft)] px-2.5 py-1 text-[11px] font-semibold text-[#44720e]">{en ? "Open to collaboration" : "Otwarty na współpracę"}</span> : null}
+                {profile.lookingFor.length ? <span className="rounded-full bg-[var(--bc-accent-soft)] px-2.5 py-1 text-[12px] font-semibold text-[var(--bc-accent-ink)]">{en ? "Open to collaboration" : "Otwarty na współpracę"}</span> : null}
               </div>
               <p className="mt-1 text-[13px] text-[var(--bc-muted)]">
                 {labels.roles[profile.role]}{profile.headline ? ` · ${profile.headline}` : ` · ${labels.levels[profile.level]}`}
@@ -124,8 +124,8 @@ export default async function ProfilePage() {
               </div>
               {profile.skills.length ? (
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  {profile.skills.slice(0, 6).map((skill) => <span key={skill} className="rounded-[var(--bc-radius-sm)] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2.5 py-1 text-[11px] font-medium text-[var(--bc-muted)]">{skill}</span>)}
-                  {profile.skills.length > 6 ? <span className="rounded-[var(--bc-radius-sm)] border border-[var(--bc-line)] px-2.5 py-1 text-[11px] font-medium text-[var(--bc-faint)]">+{profile.skills.length - 6}</span> : null}
+                  {profile.skills.slice(0, 6).map((skill) => <span key={skill} className="rounded-[var(--bc-radius-sm)] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2.5 py-1 text-[12px] font-medium text-[var(--bc-muted)]">{skill}</span>)}
+                  {profile.skills.length > 6 ? <span className="rounded-[var(--bc-radius-sm)] border border-[var(--bc-line)] px-2.5 py-1 text-[12px] font-medium text-[var(--bc-faint)]">+{profile.skills.length - 6}</span> : null}
                 </div>
               ) : null}
             </div>
@@ -135,7 +135,7 @@ export default async function ProfilePage() {
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="text-[12px] font-semibold">{en ? "Profile completeness" : "Kompletność profilu"}</p>
-                <p className="mt-1 text-[11px] leading-4 text-[var(--bc-faint)]">{en ? "Better profile, better recommendations." : "Lepszy profil to trafniejsze rekomendacje."}</p>
+                <p className="mt-1 text-[12px] leading-4 text-[var(--bc-faint)]">{en ? "Better profile, better recommendations." : "Lepszy profil to trafniejsze rekomendacje."}</p>
               </div>
               <strong className="text-[28px] font-semibold tabular-nums tracking-[-0.04em]">{completion.score}%</strong>
             </div>
@@ -146,7 +146,7 @@ export default async function ProfilePage() {
               {completion.complete ? (
                 <p className="text-[12px] text-[var(--bc-muted)]">{en ? "Your core profile is complete." : "Najważniejsze elementy profilu są uzupełnione."}</p>
               ) : completion.missing.slice(0, 4).map((item) => (
-                <a key={item} href="#edit-profile" className="flex items-center justify-between gap-3 text-[11px] text-[var(--bc-muted)] hover:text-[var(--bc-ink)]">
+                <a key={item} href="#edit-profile" className="flex items-center justify-between gap-3 text-[12px] text-[var(--bc-muted)] hover:text-[var(--bc-ink)]">
                   <span className="flex min-w-0 items-center gap-2"><span className="h-2 w-2 shrink-0 rounded-full border border-[var(--bc-line-strong)]" /> <span className="truncate">{item}</span></span>
                   <span className="shrink-0 text-[var(--bc-faint)]">→</span>
                 </a>
@@ -212,9 +212,9 @@ export default async function ProfilePage() {
 
             {completedCredits.length ? (
               <section className="rounded-[var(--bc-radius-lg)] border border-[var(--bc-line)] bg-[var(--bc-surface)] p-5 shadow-[0_1px_2px_rgba(0,0,0,0.025)]">
-                <div className="flex items-center justify-between gap-4"><h2 className="text-[16px] font-semibold">{en ? "Built" : "Zbudowane"}</h2><span className="text-[11px] text-[var(--bc-faint)]">{completedCredits.length}</span></div>
+                <div className="flex items-center justify-between gap-4"><h2 className="text-[16px] font-semibold">{en ? "Built" : "Zbudowane"}</h2><span className="text-[12px] text-[var(--bc-faint)]">{completedCredits.length}</span></div>
                 <div className="mt-3 divide-y divide-[var(--bc-line)]">
-                  {completedCredits.slice(0, 4).map((credit) => <Link key={credit.creditId} href={`/projects/${credit.projectId}`} className="grid gap-1 py-3 first:pt-0 last:pb-0 hover:text-[var(--bc-ink)] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"><div><p className="text-sm font-medium">{credit.projectName}</p><p className="mt-0.5 bc-truncate-2 text-[12px] leading-4 text-[var(--bc-muted)]">{credit.outcome || credit.tagline}</p></div><span className="text-[11px] text-[var(--bc-faint)]">{credit.isOwner ? (en ? "Owner" : "Właściciel") : credit.roleType ? labels.roles[credit.roleType] : (en ? "Collaborator" : "Współtwórca")}</span></Link>)}
+                  {completedCredits.slice(0, 4).map((credit) => <Link key={credit.creditId} href={`/projects/${credit.projectId}`} className="grid gap-1 py-3 first:pt-0 last:pb-0 hover:text-[var(--bc-ink)] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"><div><p className="text-sm font-medium">{credit.projectName}</p><p className="mt-0.5 bc-truncate-2 text-[12px] leading-4 text-[var(--bc-muted)]">{credit.outcome || credit.tagline}</p></div><span className="text-[12px] text-[var(--bc-faint)]">{credit.isOwner ? (en ? "Owner" : "Właściciel") : credit.roleType ? labels.roles[credit.roleType] : (en ? "Collaborator" : "Współtwórca")}</span></Link>)}
                 </div>
               </section>
             ) : null}
@@ -256,7 +256,7 @@ export default async function ProfilePage() {
       <section id="launches" className="scroll-mt-24 pt-4">
         <div className="rounded-[var(--bc-radius-lg)] border border-[var(--bc-line)] bg-[var(--bc-surface)] p-5 shadow-[0_1px_2px_rgba(0,0,0,0.025)] sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-[17px] font-semibold tracking-[-0.015em]">{en ? "Launches" : "Premiery"}</h2><p className="mt-1 text-[12px] text-[var(--bc-muted)]">{en ? "Projects you publicly showed to the BuildCrew community." : "Projekty, które publicznie pokazałeś społeczności BuildCrew."}</p></div><Button asChild size="sm"><Link href="/launches/new">{en ? "Show project" : "Pokaż projekt"}</Link></Button></div>
-          {launches.length ? <div className="mt-4 divide-y divide-[var(--bc-line)] border-y border-[var(--bc-line)]">{launches.map((launch) => <Link key={launch.id} href={`/launches/${launch.slug}`} className="grid gap-2 py-3.5 hover:bg-[var(--bc-surface-subtle)] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"><div className="min-w-0"><p className="truncate text-[13px] font-semibold">{launch.title}</p><p className="mt-0.5 truncate text-[11px] text-[var(--bc-faint)]">{launch.tagline}</p></div><span className="text-[11px] text-[var(--bc-faint)]">▲ {launch.voteCount} · {launch.commentCount} {en ? "comments" : "komentarzy"}</span></Link>)}</div> : <div className="mt-4 rounded-[9px] border border-dashed border-[var(--bc-line-strong)] bg-[var(--bc-surface-subtle)] px-5 py-7 text-center"><Rocket className="mx-auto h-5 w-5 text-[var(--bc-faint)]" /><p className="mt-2 text-[13px] font-medium">{en ? "You have not shown a project yet" : "Nie pokazałeś jeszcze żadnego projektu"}</p><p className="mx-auto mt-1 max-w-md text-[11px] leading-5 text-[var(--bc-faint)]">{en ? "Publish a launch to get feedback, testers or new collaborators." : "Opublikuj premierę, żeby zdobyć feedback, testerów albo nowych współtwórców."}</p></div>}
+          {launches.length ? <div className="mt-4 divide-y divide-[var(--bc-line)] border-y border-[var(--bc-line)]">{launches.map((launch) => <Link key={launch.id} href={`/launches/${launch.slug}`} className="grid gap-2 py-3.5 hover:bg-[var(--bc-surface-subtle)] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"><div className="min-w-0"><p className="truncate text-[13px] font-semibold">{launch.title}</p><p className="mt-0.5 truncate text-[12px] text-[var(--bc-faint)]">{launch.tagline}</p></div><span className="text-[12px] text-[var(--bc-faint)]">▲ {launch.voteCount} · {launch.commentCount} {en ? "comments" : "komentarzy"}</span></Link>)}</div> : <div className="mt-4 rounded-[9px] border border-dashed border-[var(--bc-line-strong)] bg-[var(--bc-surface-subtle)] px-5 py-7 text-center"><Rocket className="mx-auto h-5 w-5 text-[var(--bc-faint)]" /><p className="mt-2 text-[13px] font-medium">{en ? "You have not shown a project yet" : "Nie pokazałeś jeszcze żadnego projektu"}</p><p className="mx-auto mt-1 max-w-md text-[12px] leading-5 text-[var(--bc-faint)]">{en ? "Publish a launch to get feedback, testers or new collaborators." : "Opublikuj premierę, żeby zdobyć feedback, testerów albo nowych współtwórców."}</p></div>}
         </div>
       </section>
 
@@ -314,7 +314,7 @@ function SummaryBox({ icon: Icon, title, children }: { icon: typeof BriefcaseBus
   return (
     <div className="min-h-[118px] rounded-[9px] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] p-3.5">
       <div className="flex items-center gap-2 text-[12px] font-semibold"><Icon className="h-3.5 w-3.5 text-[var(--bc-muted)]" />{title}</div>
-      <div className="mt-2.5 flex flex-col gap-1 text-[11px] leading-4 text-[var(--bc-muted)]">{children}</div>
+      <div className="mt-2.5 flex flex-col gap-1 text-[12px] leading-4 text-[var(--bc-muted)]">{children}</div>
     </div>
   );
 }

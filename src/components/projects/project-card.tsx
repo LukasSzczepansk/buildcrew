@@ -100,13 +100,13 @@ export function ProjectCard({
                 >
                   {project.name}
                 </Link>
-                {project.owner?.isDemo ? <span className="rounded-full border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--bc-faint)]">BuildCrew Lab</span> : null}
-                <span className="inline-flex h-6 items-center gap-1.5 rounded-[var(--bc-radius-sm)] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2 text-[11px] font-medium text-[var(--bc-muted)]">
+                {project.owner?.isDemo ? <span className="rounded-full border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2 py-0.5 text-[12px] font-semibold text-[var(--bc-faint)]">BuildCrew Lab</span> : null}
+                <span className="inline-flex h-6 items-center gap-1.5 rounded-[var(--bc-radius-sm)] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2 text-[12px] font-medium text-[var(--bc-muted)]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--bc-accent)]" />
                   {labels.stages[project.stage]}
                 </span>
                 {score !== null ? (
-                  <span className={`inline-flex h-6 items-center gap-1 rounded-[var(--bc-radius-sm)] border px-2 text-[11px] font-semibold ${strongMatch ? "border-[#b8db5a] bg-[#f1f8db] text-[#66890e] dark:border-[#759624] dark:bg-[#202810] dark:text-[#c8f169]" : "border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] text-[var(--bc-muted)]"}`}>
+                  <span className={`inline-flex h-6 items-center gap-1 rounded-[var(--bc-radius-sm)] border px-2 text-[12px] font-semibold ${strongMatch ? "border-[#b8db5a] bg-[#f1f8db] text-[var(--bc-accent-ink)] dark:border-[#759624] dark:bg-[#202810] dark:text-[#c0f55d]" : "border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] text-[var(--bc-muted)]"}`}>
                     <Sparkles className="h-3 w-3" /> {matchLabel}
                   </span>
                 ) : null}
@@ -128,7 +128,7 @@ export function ProjectCard({
                 <TechnologyStack items={project.technologies} max={4} compact className="mt-3 gap-1.5" />
               ) : null}
 
-              <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-[var(--bc-faint)]">
+              <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-[12px] text-[var(--bc-faint)]">
                 <span className="inline-flex items-center gap-1"><Languages className="h-3 w-3" />{intl.projectLanguage[projectLanguage]}</span>
                 <span className="inline-flex items-center gap-1"><Globe2 className="h-3 w-3" />{intl.marketScope[marketScope]}</span>
                 {project.country ? <span className="inline-flex items-center gap-1 font-medium text-[var(--bc-ink)]"><MapPin className="h-3 w-3 text-[var(--bc-faint)]" />{countryLabel(project.country)}</span> : null}
@@ -145,9 +145,9 @@ export function ProjectCard({
           <div className="flex h-full flex-col justify-center gap-4 p-4 sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--bc-faint)]">{en ? "Looking for" : "Szukamy"}</p>
+                <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{en ? "Looking for" : "Szukamy"}</p>
                 <div className="mt-1.5 flex min-h-7 flex-wrap items-center gap-1.5">
-                  {openSlots === 1 ? <span className="inline-flex h-6 items-center rounded-[5px] bg-[#C8F169] px-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-neutral-950">{en ? "Last spot" : "Ostatnie miejsce"}</span> : null}
+                  {openSlots === 1 ? <span className="inline-flex h-6 items-center rounded-[6px] bg-[#c0f55d] px-2 text-[12px] font-semibold text-neutral-950">{en ? "Last spot" : "Ostatnie miejsce"}</span> : null}
                   {visibleRoles.length > 0 ? (
                     <>
                       {visibleRoles.map((role) => (
@@ -165,7 +165,7 @@ export function ProjectCard({
                 </div>
 
                 <div className="mt-2 flex flex-wrap gap-1.5">
-                  {needs.slice(0, 3).map((need) => <span key={need} className="rounded-[5px] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2 py-1 text-[11px] font-medium text-[var(--bc-muted)]">{intl.needs[need]}</span>)}
+                  {needs.slice(0, 3).map((need) => <span key={need} className="rounded-[6px] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2 py-1 text-[12px] font-medium text-[var(--bc-muted)]">{intl.needs[need]}</span>)}
                 </div>
 
                 <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-[var(--bc-muted)]">
@@ -193,7 +193,7 @@ export function ProjectCard({
                       username={member.profile?.username ?? "Builder"}
                       seed={member.userId}
                       size="sm"
-                      className="h-8 w-8 border-2 border-[var(--bc-surface)] text-[11px]"
+                      className="h-8 w-8 border-2 border-[var(--bc-surface)] text-[12px]"
                     />
                   ))
                 ) : project.owner ? (
@@ -201,7 +201,7 @@ export function ProjectCard({
                     username={project.owner.username}
                     seed={project.id}
                     size="sm"
-                    className="h-8 w-8 border-2 border-[var(--bc-surface)] text-[11px]"
+                    className="h-8 w-8 border-2 border-[var(--bc-surface)] text-[12px]"
                   />
                 ) : null}
               </div>
@@ -228,7 +228,7 @@ export function ProjectCard({
 
               <Link
                 href={`/projects/${project.id}`}
-                className="inline-flex h-9 items-center gap-1.5 rounded-[var(--bc-radius-sm)] bg-[var(--bc-ink)] px-3.5 text-[13px] font-medium text-[var(--bc-surface)] transition-opacity hover:opacity-85"
+                className="inline-flex h-9 items-center gap-1.5 rounded-[var(--bc-radius-sm)] bg-[var(--bc-bottle)] px-3.5 text-[13px] font-semibold text-white dark:bg-[var(--bc-lime)] dark:text-[var(--bc-on)] transition-opacity hover:opacity-85"
               >
                 {en ? "View" : "Zobacz"}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -245,7 +245,7 @@ function IdentityChip({ label, index }: { label: string; index: number }) {
   const Icon = index === 0 ? Globe2 : Tags;
 
   return (
-    <span className="inline-flex h-6 items-center gap-1.5 rounded-[var(--bc-radius-sm)] border border-[var(--bc-line)] px-2 text-[11px] font-medium text-[var(--bc-muted)]">
+    <span className="inline-flex h-6 items-center gap-1.5 rounded-[var(--bc-radius-sm)] border border-[var(--bc-line)] px-2 text-[12px] font-medium text-[var(--bc-muted)]">
       <Icon className="h-3 w-3" aria-hidden="true" />
       {label}
     </span>

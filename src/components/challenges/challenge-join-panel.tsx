@@ -173,16 +173,16 @@ export function ChallengeJoinPanel({
   if (existing && !editing) {
     return (
       <Card className="overflow-hidden">
-        <div className="border-b border-[var(--bc-line)] bg-[#f7f9ef] p-5 dark:bg-lime-500/5">
+        <div className="border-b border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] p-5 dark:bg-lime-500/5">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-lime-500/40 bg-lime-300/40 px-2.5 py-1 text-[11px] font-semibold text-neutral-900 dark:bg-lime-400/15 dark:text-lime-200">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-lime-500/40 bg-lime-300/40 px-2.5 py-1 text-[12px] font-semibold text-neutral-900 dark:bg-lime-400/15 dark:text-lime-200">
                 <Check className="h-3.5 w-3.5" /> {copy("Zgłoszenie przyjęte", "Application received")}
               </div>
               <h3 className="mt-3 text-xl font-semibold">{copy("Jesteś na liście kandydatów.", "You're on the applicant list.")}</h3>
               <p className="mt-1 text-sm leading-6 text-neutral-500">{copy("Te dane wykorzystamy przy dobieraniu Twojej Crew.", "We'll use these answers when matching your Crew.")}</p>
             </div>
-            <Sparkles className="h-5 w-5 text-[#8eb51f]" />
+            <Sparkles className="h-5 w-5 text-[var(--bc-accent-ink)]" />
           </div>
         </div>
         <div className="grid gap-px bg-[var(--bc-line)] sm:grid-cols-2">
@@ -208,7 +208,7 @@ export function ChallengeJoinPanel({
       <div className="border-b border-[var(--bc-line)] p-5">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">{copy(`Krok ${step} z ${TOTAL_STEPS}`, `Step ${step} of ${TOTAL_STEPS}`)}</p>
+            <p className="text-[12px] font-semibold text-neutral-400">{copy(`Krok ${step} z ${TOTAL_STEPS}`, `Step ${step} of ${TOTAL_STEPS}`)}</p>
             <h3 className="mt-1 text-lg font-semibold">{stepTitle(step, locale)}</h3>
           </div>
           <span className="text-xs font-medium text-neutral-400">{progress}%</span>
@@ -315,7 +315,7 @@ export function ChallengeJoinPanel({
             </Field>
 
             <div className="rounded-[var(--bc-radius)] border border-[var(--bc-line)] p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-neutral-400">{copy("Podsumowanie", "Summary")}</p>
+              <p className="text-xs font-semibold text-neutral-400">{copy("Podsumowanie", "Summary")}</p>
               <p className="mt-2 text-sm font-semibold">{ROLE_LABELS[form.role]} · {labels.levels[form.level]}</p>
               <p className="mt-1 text-sm text-neutral-500">{form.skills.join(" · ")} · {COMMITMENT_LABELS[form.weeklyHours]}</p>
             </div>
@@ -329,9 +329,9 @@ export function ChallengeJoinPanel({
               <input id="sprint-terms-accepted" type="checkbox" checked={form.sprintTermsAccepted} onChange={(event) => setForm({ ...form, sprintTermsAccepted: event.target.checked })} className="mt-1 h-4 w-4 shrink-0 accent-lime-500" />
               <p>
                 <label htmlFor="sprint-terms-accepted" className="cursor-pointer">{copy("Akceptuję ", "I accept ")}</label>
-                <Link href="/sprint/regulamin" target="_blank" rel="noreferrer" className="font-semibold text-[#66820f] underline underline-offset-4 dark:text-lime-300">{copy("Regulamin BuildCrew Sprint", "BuildCrew Sprint Terms")}</Link>
+                <Link href="/sprint/regulamin" target="_blank" rel="noreferrer" className="font-semibold text-[#3f6212] underline underline-offset-4 dark:text-lime-300">{copy("Regulamin BuildCrew Sprint", "BuildCrew Sprint Terms")}</Link>
                 {copy(" i potwierdzam zapoznanie się z ", " and confirm that I have read the ")}
-                <Link href="/privacy" target="_blank" rel="noreferrer" className="font-semibold text-[#66820f] underline underline-offset-4 dark:text-lime-300">{copy("Polityką prywatności", "Privacy Policy")}</Link>.
+                <Link href="/privacy" target="_blank" rel="noreferrer" className="font-semibold text-[#3f6212] underline underline-offset-4 dark:text-lime-300">{copy("Polityką prywatności", "Privacy Policy")}</Link>.
                 <span className="mt-1 block text-xs leading-5 text-neutral-500">{copy("Rozumiem, że zgłoszenie nie gwarantuje przyjęcia do Sprintu ani znalezienia Crew.", "I understand that applying does not guarantee admission to the Sprint or a Crew match.")}</span>
               </p>
             </div>
@@ -360,7 +360,7 @@ function SliderField({ label, opposite, value, onChange }: { label: string; oppo
 }
 
 function SummaryCell({ label, value }: { label: string; value: string }) {
-  return <div className="bg-[var(--bc-surface)] p-4 dark:bg-[#171715]"><p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-400">{label}</p><p className="mt-1.5 text-sm font-medium">{value}</p></div>;
+  return <div className="bg-[var(--bc-surface)] p-4 dark:bg-[#0a2a20]"><p className="text-[12px] font-semibold text-neutral-400">{label}</p><p className="mt-1.5 text-sm font-medium">{value}</p></div>;
 }
 
 function stepTitle(step: number, locale: "pl" | "en") {

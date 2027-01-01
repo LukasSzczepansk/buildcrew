@@ -11,7 +11,7 @@ export function StarterIdeaCard({ idea }: { idea: StarterIdea }) {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-[16px] font-semibold tracking-[-0.015em]">{idea.name}</h3>
-              <span className="rounded-[4px] border border-[var(--bc-line)] px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--bc-faint)]">Example</span>
+              <span className="rounded-[6px] border border-[var(--bc-line)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--bc-faint)]">Example</span>
             </div>
             <p className="mt-1 max-w-[780px] text-sm leading-5 text-[var(--bc-muted)]">{idea.tagline}</p>
 
@@ -36,7 +36,7 @@ export function StarterIdeaCard({ idea }: { idea: StarterIdea }) {
         <Link href="#add-idea" className="inline-flex h-9 items-center justify-center rounded-[var(--bc-radius-sm)] border border-[var(--bc-line-strong)] px-3 text-[13px] font-medium transition-colors hover:bg-[var(--bc-surface-subtle)]">
           Add your own
         </Link>
-        <span className="hidden text-center text-[11px] leading-4 text-[var(--bc-faint)] sm:block">Example content, not a real user account.</span>
+        <span className="hidden text-center text-[12px] leading-4 text-[var(--bc-faint)] sm:block">Example content, not a real user account.</span>
       </div>
     </article>
   );

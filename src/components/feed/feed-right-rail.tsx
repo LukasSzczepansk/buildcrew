@@ -24,7 +24,7 @@ export function FeedRightRail({
       <section className="rounded-[var(--bc-radius-lg)] border border-[var(--bc-line)] bg-[var(--bc-surface)] p-4">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-[13px] font-semibold text-[var(--bc-ink)]">{en ? "Projects to explore" : "Projekty do odkrycia"}</h2>
-          <Link href="/projects" className="text-[11px] font-medium text-[var(--bc-accent-strong)] hover:underline">{en ? "All" : "Wszystkie"}</Link>
+          <Link href="/projects" className="text-[12px] font-medium text-[var(--bc-accent-ink)] hover:underline">{en ? "All" : "Wszystkie"}</Link>
         </div>
         <div className="mt-3 space-y-1">
           {projects.map((project) => (
@@ -32,7 +32,7 @@ export function FeedRightRail({
               <ActivityVisual compact title={project.name} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[12px] font-semibold text-[var(--bc-ink)]">{project.name}</p>
-                <p className="mt-0.5 truncate text-[11px] text-[var(--bc-faint)]">{project.technologies.slice(0, 2).join(" · ") || project.tagline}</p>
+                <p className="mt-0.5 truncate text-[12px] text-[var(--bc-faint)]">{project.technologies.slice(0, 2).join(" · ") || project.tagline}</p>
               </div>
               <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--bc-faint)]" />
             </Link>
@@ -43,15 +43,15 @@ export function FeedRightRail({
       <section className="rounded-[var(--bc-radius-lg)] border border-[var(--bc-line)] bg-[var(--bc-surface)] p-4">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-[13px] font-semibold text-[var(--bc-ink)]">{en ? "People to meet" : "Ludzie, których warto poznać"}</h2>
-          <Link href="/builders" className="text-[11px] font-medium text-[var(--bc-accent-strong)] hover:underline">{en ? "All" : "Wszyscy"}</Link>
+          <Link href="/builders" className="text-[12px] font-medium text-[var(--bc-accent-ink)] hover:underline">{en ? "All" : "Wszyscy"}</Link>
         </div>
         <div className="mt-3 space-y-1">
           {builders.map((builder) => (
             <Link key={builder.userId} href={`/builders/${builder.userId}`} className="group flex items-center gap-3 rounded-[var(--bc-radius)] px-1 py-2.5 hover:bg-[var(--bc-surface-subtle)]">
-              <Avatar username={builder.username} seed={builder.avatarEmoji || builder.username} size="sm" className="h-9 w-9 text-[11px]" />
+              <Avatar username={builder.username} seed={builder.avatarEmoji || builder.username} size="sm" className="h-9 w-9 text-[12px]" />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[12px] font-semibold text-[var(--bc-ink)]">@{builder.username}</p>
-                <p className="mt-0.5 truncate text-[11px] text-[var(--bc-faint)]">{builder.role ? labels.roles[builder.role] : builder.headline || (en ? "Builder" : "Builder")}{locationLabel(builder.city, builder.country) ? ` · ${locationLabel(builder.city, builder.country)}` : ""}</p>
+                <p className="mt-0.5 truncate text-[12px] text-[var(--bc-faint)]">{builder.role ? labels.roles[builder.role] : builder.headline || (en ? "Builder" : "Builder")}{locationLabel(builder.city, builder.country) ? ` · ${locationLabel(builder.city, builder.country)}` : ""}</p>
               </div>
             </Link>
           ))}

@@ -70,10 +70,10 @@ export default async function AdminReportsPage() {
                     </div>
                     {report.reported?.isSuspended ? <Badge variant="destructive" className="mt-2">{en ? "Account suspended" : "Konto zawieszone"}</Badge> : null}
                     {report.targetType === "PROJECT" && report.targetId ? <Link href={`/projects/${report.targetId}`} className="mt-2 block text-[12px] font-medium text-lime-700 hover:underline dark:text-lime-400">{en ? "Open reported project" : "Otwórz zgłoszony projekt"}</Link> : null}
-                    {report.targetType === "MESSAGE" && report.targetId ? <p className="mt-2 text-[11px] text-neutral-400">{en ? "Reported message ID" : "ID zgłoszonej wiadomości"}: {report.targetId}</p> : null}
+                    {report.targetType === "MESSAGE" && report.targetId ? <p className="mt-2 text-[12px] text-neutral-400">{en ? "Reported message ID" : "ID zgłoszonej wiadomości"}: {report.targetId}</p> : null}
                   </div>
                 </div>
-                {report.description ? <div className="mt-3 rounded-[var(--bc-radius-sm)] border border-[var(--bc-line)] p-3 text-sm"><p className="mb-1 text-[13px] font-medium uppercase tracking-wide text-neutral-400">{en ? "Report context" : "Kontekst zgłoszenia"}</p>{report.description}</div> : null}
+                {report.description ? <div className="mt-3 rounded-[var(--bc-radius-sm)] border border-[var(--bc-line)] p-3 text-sm"><p className="mb-1 text-[13px] font-medium text-neutral-400">{en ? "Report context" : "Kontekst zgłoszenia"}</p>{report.description}</div> : null}
               </div>
 
               <form action={updateReportAction} className="w-full space-y-3 rounded-[var(--bc-radius-sm)] border border-[var(--bc-line)] p-4 xl:w-[360px]">

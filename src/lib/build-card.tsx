@@ -2,9 +2,9 @@ import { ImageResponse } from "next/og";
 import { labelsFor } from "@/lib/constants-i18n";
 import type { RoleType } from "@/db/schema";
 
-const INK = "#1C1B17";
+const INK = "#0f3d2e";
 const PAPER = "#F5F3EC";
-const LIME = "#C8F169";
+const LIME = "#c0f55d";
 
 export type BuildCardData = {
   project: { name: string; tagline: string; technologies: string[]; createdAt: Date; completedAt: Date | null; updatedAt: Date };
@@ -64,7 +64,7 @@ export function renderBuildCard({ project, credit, team: credits, locale, host, 
             {tech.length ? (
               <div style={{ display: "flex", flexWrap: "wrap", marginTop: "22px" }}>
                 {tech.map((item) => (
-                  <div key={item} style={{ display: "flex", marginRight: "10px", marginBottom: "8px", padding: "6px 14px", borderRadius: "999px", border: "1.5px solid #D6D1C0", background: "#FFFDF8", fontSize: "17px", fontWeight: 600, color: "#3D3B33" }}>{item}</div>
+                  <div key={item} style={{ display: "flex", marginRight: "10px", marginBottom: "8px", padding: "6px 14px", borderRadius: "999px", border: "1.5px solid #D6D1C0", background: "#ffffff", fontSize: "17px", fontWeight: 600, color: "#3D3B33" }}>{item}</div>
                 ))}
               </div>
             ) : null}
@@ -83,18 +83,18 @@ export function renderBuildCard({ project, credit, team: credits, locale, host, 
 
         <div style={{ width: "370px", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "52px 44px", background: INK, color: PAPER }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <div style={{ display: "flex", fontSize: "14px", letterSpacing: "1.6px", color: "#A9A79C", fontWeight: 700 }}>BUILD CARD</div>
+            <div style={{ display: "flex", fontSize: "14px", letterSpacing: "1.6px", color: "#9db3a6", fontWeight: 700 }}>BUILD CARD</div>
             <div style={{ display: "flex", width: "44px", height: "6px", background: LIME, borderRadius: "3px" }} />
           </div>
 
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontSize: "92px", fontWeight: 700, letterSpacing: "-4px", lineHeight: 1, color: LIME }}>{durationValue}</div>
             <div style={{ display: "flex", marginTop: "4px", fontSize: "20px", color: "#D8D5C8" }}>{durationLabel}</div>
-            <div style={{ display: "flex", marginTop: "6px", fontSize: "16px", color: "#8F8D82" }}>{range}</div>
+            <div style={{ display: "flex", marginTop: "6px", fontSize: "16px", color: "#8aa294" }}>{range}</div>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontSize: "13px", letterSpacing: "1.4px", color: "#A9A79C", fontWeight: 700 }}>{en ? `TEAM · ${credits.length}` : `ZESPÓŁ · ${credits.length}`}</div>
+            <div style={{ display: "flex", fontSize: "13px", letterSpacing: "1.4px", color: "#9db3a6", fontWeight: 700 }}>{en ? `TEAM · ${credits.length}` : `ZESPÓŁ · ${credits.length}`}</div>
             <div style={{ display: "flex", marginTop: "12px" }}>
               {team.map((member, index) => (
                 <div key={member.id} style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "22px", marginLeft: index === 0 ? "0" : "-10px", background: member.id === credit.id ? LIME : "#EEF6D3", color: INK, border: `3px solid ${INK}`, fontSize: "15px", fontWeight: 700 }}>
@@ -105,7 +105,7 @@ export function renderBuildCard({ project, credit, team: credits, locale, host, 
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "22px", marginLeft: "-10px", background: "#34332C", color: PAPER, border: `3px solid ${INK}`, fontSize: "14px", fontWeight: 700 }}>+{extra}</div>
               ) : null}
             </div>
-            <div style={{ display: "flex", marginTop: "22px", fontSize: "15px", color: "#8F8D82" }}>{host}</div>
+            <div style={{ display: "flex", marginTop: "22px", fontSize: "15px", color: "#8aa294" }}>{host}</div>
           </div>
         </div>
       </div>

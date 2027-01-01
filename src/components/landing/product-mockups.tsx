@@ -21,7 +21,7 @@ function Chip({ children, tone = "plain" }: { children: React.ReactNode; tone?: 
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-[3px] text-[11px] font-medium",
+        "inline-flex items-center rounded-full border px-2.5 py-[3px] text-[12px] font-medium",
         tone === "plain" && "border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] text-[var(--bc-muted)]",
         tone === "accent" && "border-[var(--bc-accent-strong)]/50 bg-[var(--bc-accent-soft)] text-[var(--bc-accent-ink)]",
         tone === "open" && "border-dashed border-[var(--bc-line-strong)] text-[var(--bc-ink)]",
@@ -52,7 +52,7 @@ export function ProjectMock({
   return (
     <div aria-hidden="true" className={cn(surface, "p-5", className)}>
       <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--bc-radius)] bg-[#1c1b17] text-[15px] font-semibold text-[#c8f169]">{name.slice(0, 1).toUpperCase()}</span>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--bc-radius)] bg-[#0f3d2e] text-[15px] font-semibold text-[#c0f55d]">{name.slice(0, 1).toUpperCase()}</span>
         <div className="min-w-0">
           <p className="truncate text-[15px] font-semibold tracking-[-0.01em] text-[var(--bc-ink)]">{name}</p>
           <p className="mt-0.5 line-clamp-2 text-[13px] leading-5 text-[var(--bc-muted)]">{tagline}</p>
@@ -96,7 +96,7 @@ export function PersonMock({
           <p className="truncate text-[12px] text-[var(--bc-muted)]">{role}</p>
         </div>
         {match ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bc-accent)] px-2.5 py-1 text-[12px] font-semibold text-[#1c1b17]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bc-accent)] px-2.5 py-1 text-[12px] font-semibold text-[#0f3d2e]">
             <Sparkles className="h-3 w-3" />{match}%
           </span>
         ) : null}
@@ -116,7 +116,7 @@ export function ChatMock({ lines, className }: { lines: { mine?: boolean; text: 
           <span
             className={cn(
               "max-w-[85%] rounded-[14px] px-3 py-2 text-[13px] leading-5",
-              line.mine ? "rounded-br-[4px] bg-[#1c1b17] text-[#fffdf8]" : "rounded-bl-[4px] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] text-[var(--bc-ink)]",
+              line.mine ? "rounded-br-[4px] bg-[#0f3d2e] text-[#ffffff]" : "rounded-bl-[4px] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] text-[var(--bc-ink)]",
             )}
           >
             {line.text}
@@ -133,10 +133,10 @@ export function TasksMock({ tasks, className }: { tasks: { title: string; done?:
       {tasks.map((task) => (
         <div key={task.title} className="flex items-center gap-3 px-4 py-3">
           <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-full border", task.done ? "border-[var(--bc-accent-strong)] bg-[var(--bc-accent)]" : "border-[var(--bc-line-strong)]")}>
-            {task.done ? <Check className="h-3 w-3 text-[#1c1b17]" strokeWidth={3} /> : null}
+            {task.done ? <Check className="h-3 w-3 text-[#0f3d2e]" strokeWidth={3} /> : null}
           </span>
           <span className={cn("min-w-0 flex-1 truncate text-[13px]", task.done ? "text-[var(--bc-faint)] line-through" : "text-[var(--bc-ink)]")}>{task.title}</span>
-          <Initials name={task.who} className="h-6 w-6 text-[10px]" />
+          <Initials name={task.who} className="h-6 w-6 text-[12px]" />
         </div>
       ))}
     </div>

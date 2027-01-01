@@ -33,15 +33,15 @@ function TechIcon({ label }: { label: string }) {
   }
 
   if (["typescript", "ts"].includes(key)) {
-    return <span className="text-[11px] font-bold uppercase tracking-[0.02em] text-[#3178c6]">TS</span>;
+    return <span className="text-[12px] font-bold text-[#3178c6]">TS</span>;
   }
 
   if (["javascript", "js"].includes(key)) {
-    return <span className="text-[11px] font-bold uppercase tracking-[0.02em] text-[#b78a00]">JS</span>;
+    return <span className="text-[12px] font-bold text-[#b78a00]">JS</span>;
   }
 
   if (["nextjs", "next", "next.js"].includes(key)) {
-    return <span className="text-[11px] font-bold uppercase tracking-[0.02em] text-neutral-900 dark:text-white">N</span>;
+    return <span className="text-[12px] font-bold text-neutral-900 dark:text-white">N</span>;
   }
 
   if (["nodejs", "node", "node.js"].includes(key)) {
@@ -63,7 +63,7 @@ function TechIcon({ label }: { label: string }) {
   }
 
   if (["svelte", "sveltekit"].includes(key)) {
-    return <span className="text-[11px] font-bold uppercase tracking-[0.02em] text-[#ff5b2d]">S</span>;
+    return <span className="text-[12px] font-bold text-[#ff5b2d]">S</span>;
   }
 
   if (["tailwindcss", "tailwind"].includes(key)) {
@@ -75,7 +75,7 @@ function TechIcon({ label }: { label: string }) {
   }
 
   if (["python", "py"].includes(key)) {
-    return <span className="text-[11px] font-bold uppercase tracking-[0.02em] text-[#3d7ab8]">Py</span>;
+    return <span className="text-[12px] font-bold text-[#3d7ab8]">Py</span>;
   }
 
   if (["postgresql", "postgres", "psql"].includes(key)) {
@@ -138,11 +138,11 @@ function TechIcon({ label }: { label: string }) {
   }
 
   if (["stripe"].includes(key)) {
-    return <span className="text-[11px] font-black uppercase tracking-[0.02em] text-[#635bff]">S</span>;
+    return <span className="text-[12px] font-black text-[#635bff]">S</span>;
   }
 
   if (["html", "htmlcss", "css", "html/css"].includes(key)) {
-    return <span className="text-[11px] font-bold uppercase tracking-[0.02em] text-orange-500">&lt;/&gt;</span>;
+    return <span className="text-[12px] font-bold text-orange-500">&lt;/&gt;</span>;
   }
 
   if (["gemini", "geminiapi"].includes(key)) {
@@ -153,7 +153,7 @@ function TechIcon({ label }: { label: string }) {
     );
   }
 
-  return <span className="text-[11px] font-semibold uppercase tracking-[0.02em] text-[var(--bc-faint)]">{initials(label)}</span>;
+  return <span className="text-[12px] font-semibold text-[var(--bc-faint)]">{initials(label)}</span>;
 }
 
 export function TechnologyBadge({
@@ -173,7 +173,7 @@ export function TechnologyBadge({
         className,
       )}
     >
-      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] bg-black/[0.045] dark:bg-white/[0.06]">
+      <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[6px] bg-black/[0.045] dark:bg-white/[0.06]">
         <TechIcon label={label} />
       </span>
       <span className="whitespace-nowrap">{label}</span>

@@ -97,7 +97,7 @@ export default async function FeedPage({ searchParams }: { searchParams: Promise
               <Link
                 href="/feed?filter=saved"
                 aria-label={en ? "Saved posts" : "Zapisane posty"}
-                className={`mb-2 grid h-8 w-8 shrink-0 place-items-center rounded-[var(--bc-radius)] border transition-colors ${savedOnly ? "border-[var(--bc-accent-strong)] bg-[color-mix(in_srgb,var(--bc-accent)_10%,transparent)] text-[var(--bc-accent-strong)]" : "border-[var(--bc-line)] text-[var(--bc-faint)] hover:bg-[var(--bc-surface-subtle)] hover:text-[var(--bc-ink)]"}`}
+                className={`mb-2 grid h-8 w-8 shrink-0 place-items-center rounded-[var(--bc-radius)] border transition-colors ${savedOnly ? "border-[var(--bc-accent-strong)] bg-[color-mix(in_srgb,var(--bc-accent)_10%,transparent)] text-[var(--bc-accent-ink)]" : "border-[var(--bc-line)] text-[var(--bc-faint)] hover:bg-[var(--bc-surface-subtle)] hover:text-[var(--bc-ink)]"}`}
               >
                 <Bookmark className="h-3.5 w-3.5" fill={savedOnly ? "currentColor" : "none"} />
               </Link>

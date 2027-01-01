@@ -21,10 +21,10 @@ export function PortfolioGallery({ items, locale = "pl", compact = false }: { it
             <div className="p-3.5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0"><h3 className="text-[15px] font-semibold tracking-[-0.01em]">{item.title}</h3>{item.role ? <p className="mt-0.5 text-[12px] font-medium text-[var(--bc-muted)]">{item.role}</p> : null}</div>
-                {item.images.length > 1 ? <span className="shrink-0 text-[11px] text-[var(--bc-faint)]">{item.images.length} {en ? "screens" : "screenów"}</span> : null}
+                {item.images.length > 1 ? <span className="shrink-0 text-[12px] text-[var(--bc-faint)]">{item.images.length} {en ? "screens" : "screenów"}</span> : null}
               </div>
               {item.description ? <p className="bc-truncate-3 mt-2 text-[13px] leading-5 text-[var(--bc-muted)]">{item.description}</p> : null}
-              {item.tools.length ? <div className="mt-3 flex flex-wrap gap-1.5">{item.tools.slice(0, 8).map((tool) => <span key={tool} className="rounded-[5px] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2 py-1 text-[11px] font-medium text-[var(--bc-muted)]">{tool}</span>)}</div> : null}
+              {item.tools.length ? <div className="mt-3 flex flex-wrap gap-1.5">{item.tools.slice(0, 8).map((tool) => <span key={tool} className="rounded-[6px] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2 py-1 text-[12px] font-medium text-[var(--bc-muted)]">{tool}</span>)}</div> : null}
               {item.projectId && item.projectName ? <Link href={`/p/${item.projectId}`} className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--bc-ink)] hover:underline">{en ? "BuildCrew project:" : "Projekt BuildCrew:"} {item.projectName}<ExternalLink className="h-3 w-3" /></Link> : null}
             </div>
           </article>

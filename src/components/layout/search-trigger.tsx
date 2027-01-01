@@ -15,7 +15,7 @@ export function SearchTrigger() {
     >
       <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
       <span className="flex-1 truncate">{copy("Szukaj…", "Search…")}</span>
-      <kbd className="rounded border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-1.5 py-0.5 text-[11px] font-medium">Ctrl K</kbd>
+      <kbd className="rounded border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-1.5 py-0.5 text-[12px] font-medium">Ctrl K</kbd>
     </button>
   );
 }

@@ -114,7 +114,7 @@ function OwnedProjects({ projects, pendingByProject, locale, labels }: {
                 <div className="min-w-0 flex-1">
                   <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                     <Link href={`/projects/${project.id}`} className="truncate text-[15px] font-semibold tracking-[-0.01em] text-[var(--bc-ink)] hover:underline">{project.name}</Link>
-                    <span className="text-[11px] font-medium text-[var(--bc-faint)]">{labels.stages[project.stage]}</span>
+                    <span className="text-[12px] font-medium text-[var(--bc-faint)]">{labels.stages[project.stage]}</span>
                   </div>
                   <p className="mt-1 line-clamp-1 max-w-[700px] text-[13px] leading-5 text-[var(--bc-muted)]">{project.tagline}</p>
                   {openSlots>0&&<Link className="crew-alt mt-2" href={"/matches?team="+project.id}>{en?"Complete team":"Uzupełnij zespół"} ↗</Link>}
@@ -122,14 +122,14 @@ function OwnedProjects({ projects, pendingByProject, locale, labels }: {
                   <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-[var(--bc-faint)]">
                     <span className="inline-flex items-center gap-1.5"><UsersRound className="h-3.5 w-3.5" strokeWidth={1.7} />{memberCount} {en ? (memberCount === 1 ? "person" : "people") : (memberCount === 1 ? "osoba" : "osoby")}</span>
                     {openRoleCount > 0 ? <span>{en ? "Looking for:" : "Szukamy:"} <span className="text-[var(--bc-muted)]">{openRoleNames}{openRoleCount > 2 ? ` +${openRoleCount - 2}` : ""}</span></span> : <span>{en ? "Team complete" : "Zespół kompletny"}</span>}
-                    {openSlots === 1 ? <span className="rounded-[5px] bg-[#C8F169] px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-neutral-950">{en ? "Last spot" : "Ostatnie miejsce"}</span> : null}
+                    {openSlots === 1 ? <span className="rounded-[6px] bg-[#c0f55d] px-1.5 py-0.5 text-[12px] font-semibold text-neutral-950">{en ? "Last spot" : "Ostatnie miejsce"}</span> : null}
                     {openRoleCount > 0 ? <span className={staleRecruitment ? "font-medium text-amber-700 dark:text-amber-300" : ""}>{freshness.shortLabel}</span> : null}
                   </div>
                 </div>
               </div>
 
               <div className="lg:border-l lg:border-[var(--bc-line)] lg:pl-5">
-                <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--bc-faint)]">{pending > 0 ? (en ? "Needs review" : "Do sprawdzenia") : openRoleCount > 0 ? (en ? "Recruiting" : "Rekrutacja") : (en ? "Team" : "Zespół")}</p>
+                <p className="text-[12px] font-medium text-[var(--bc-faint)]">{pending > 0 ? (en ? "Needs review" : "Do sprawdzenia") : openRoleCount > 0 ? (en ? "Recruiting" : "Rekrutacja") : (en ? "Team" : "Zespół")}</p>
                 {pending > 0 ? (
                   <>
                     <p className="mt-1.5 text-sm font-semibold text-[var(--bc-ink)]">{pending} {en ? (pending === 1 ? "new application" : "new applications") : (pending === 1 ? "nowa aplikacja" : "nowe aplikacje")}</p>
@@ -187,14 +187,14 @@ function JoinedProjects({ projects, userId, labels, locale }: {
               <div className="flex min-w-0 gap-3.5">
                 <ProjectIdentityMark name={project.name} tagline={project.tagline} projectType={project.projectType} technologies={project.technologies} size="sm" />
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2"><Link href={`/projects/${project.id}`} className="text-[15px] font-semibold text-[var(--bc-ink)] hover:underline">{project.name}</Link><span className="text-[11px] font-medium text-[var(--bc-faint)]">{labels.stages[project.stage]}</span></div>
+                  <div className="flex flex-wrap items-center gap-2"><Link href={`/projects/${project.id}`} className="text-[15px] font-semibold text-[var(--bc-ink)] hover:underline">{project.name}</Link><span className="text-[12px] font-medium text-[var(--bc-faint)]">{labels.stages[project.stage]}</span></div>
                   <p className="mt-1 line-clamp-1 max-w-[700px] text-[13px] leading-5 text-[var(--bc-muted)]">{project.tagline}</p>
                   <TechnologyStack items={project.technologies} max={3} compact className="mt-2.5 gap-1.5" />
                 </div>
               </div>
 
               <div className="lg:border-l lg:border-[var(--bc-line)] lg:pl-5">
-                <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--bc-faint)]">{en ? "Your role" : "Twoja rola"}</p>
+                <p className="text-[12px] font-medium text-[var(--bc-faint)]">{en ? "Your role" : "Twoja rola"}</p>
                 <p className="mt-1.5 text-sm font-medium text-[var(--bc-ink)]">{roleLabel}</p>
                 <p className="mt-1 text-[12px] text-[var(--bc-muted)]">{memberCount} {en ? (memberCount === 1 ? "person" : "people") : (memberCount === 1 ? "osoba" : "osoby")} {en ? "on the team" : "w zespole"}</p>
               </div>

@@ -74,12 +74,12 @@ export function ProjectTeamManager({ projectId, members }: { projectId: string; 
               </Link>
 
               <div>
-                <p className="text-[11px] uppercase tracking-[0.08em] text-[var(--bc-faint)]">{copy("Rola w projekcie", "Project role")}</p>
+                <p className="text-[12px] text-[var(--bc-faint)]">{copy("Rola w projekcie", "Project role")}</p>
                 <p className="mt-1 text-[13px] text-[var(--bc-ink)]">{member.isOwner ? copy("Autor", "Owner") : member.roleType ? roleLabels[member.roleType] : copy("Bez przypisanej roli", "No assigned role")}</p>
               </div>
 
               <div>
-                <p className="text-[11px] uppercase tracking-[0.08em] text-[var(--bc-faint)]">{copy("Dołączył", "Joined")}</p>
+                <p className="text-[12px] text-[var(--bc-faint)]">{copy("Dołączył", "Joined")}</p>
                 <p className="mt-1 text-[12px] text-[var(--bc-muted)]">{formatDate(member.joinedAt, locale)}</p>
               </div>
 

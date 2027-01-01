@@ -102,7 +102,7 @@ export default async function BuildersPage({ searchParams }: { searchParams: Pro
 
       <div className="mb-5 grid gap-3 border-b border-[var(--bc-line)] pb-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--bc-faint)]">{en ? "What you're open to" : "Na co jesteś otwarty"}</p>
+          <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{en ? "What you're open to" : "Na co jesteś otwarty"}</p>
           <p className="mt-1 max-w-[760px] text-sm leading-5 text-[var(--bc-muted)]">{myProfile.lookingFor.length ? myProfile.lookingFor.map((item) => labels.lookingFor[item]).join(" · ") : (en ? "Complete your profile to improve recommendations and let people know why they should reach out." : "Uzupełnij profil, aby poprawić rekomendacje i pokazać innym, dlaczego warto się odezwać.")}</p>
         </div>
         <div className="flex flex-wrap gap-1 text-[12px] font-medium">
@@ -161,7 +161,7 @@ function DiscoveryTab({ href, active, children }: { href: string; active: boolea
 }
 
 function SortLink({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
-  return <Link href={href} className={`rounded-[5px] border px-2.5 py-1.5 transition-colors ${active ? "border-[var(--bc-line-strong)] bg-[var(--bc-surface)] text-[var(--bc-ink)]" : "border-transparent text-[var(--bc-muted)] hover:border-[var(--bc-line)] hover:text-[var(--bc-ink)]"}`}>{children}</Link>;
+  return <Link href={href} className={`rounded-[6px] border px-2.5 py-1.5 transition-colors ${active ? "border-[var(--bc-line-strong)] bg-[var(--bc-surface)] text-[var(--bc-ink)]" : "border-transparent text-[var(--bc-muted)] hover:border-[var(--bc-line)] hover:text-[var(--bc-ink)]"}`}>{children}</Link>;
 }
 
 function withPage(params: Record<string, string | undefined>, page: number) {

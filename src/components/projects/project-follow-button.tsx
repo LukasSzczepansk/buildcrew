@@ -40,7 +40,7 @@ export function ProjectFollowButton({ projectId, initialFollowing, initialFollow
     <Button type="button" variant={following ? "secondary" : "outline"} size={compact ? "sm" : "default"} onClick={toggle} disabled={pending} className="gap-1.5">
       {following ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
       {following ? copy("Obserwujesz", "Following") : copy("Obserwuj", "Follow")}
-      <span className="text-[11px] tabular-nums opacity-65">{followers}</span>
+      <span className="text-[12px] tabular-nums opacity-65">{followers}</span>
     </Button>
   );
 }

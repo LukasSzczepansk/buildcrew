@@ -43,17 +43,17 @@ export function buildCrewEmail(input: {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
   </head>
-  <body style="margin:0;padding:0;background:#F4F4EF;color:#111111;font-family:Arial,Helvetica,sans-serif;">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background:#F4F4EF;">
+  <body style="margin:0;padding:0;background:#f2f6ee;color:#0a2a20;font-family:Arial,Helvetica,sans-serif;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background:#f2f6ee;">
       <tr>
         <td align="center" style="padding:40px 16px;">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #DADAD3;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #d8e0d4;">
             <tr>
-              <td style="padding:20px 28px;border-bottom:1px solid #DADAD3;">
+              <td style="padding:20px 28px;border-bottom:1px solid #d8e0d4;">
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                   <tr>
-                    <td style="font-size:18px;line-height:24px;font-weight:600;color:#111111;">BuildCrew</td>
-                    <td align="right"><span style="display:inline-block;width:8px;height:8px;background:#C8F169;"></span></td>
+                    <td style="font-size:18px;line-height:24px;font-weight:600;color:#0a2a20;">BuildCrew</td>
+                    <td align="right"><span style="display:inline-block;width:8px;height:8px;background:#c0f55d;"></span></td>
                   </tr>
                 </table>
               </td>
@@ -61,23 +61,23 @@ export function buildCrewEmail(input: {
 
             <tr>
               <td style="padding:34px 28px 32px;">
-                ${input.eyebrow ? `<div style="margin-bottom:10px;font-size:11px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#70706B;">${escapeEmailHtml(input.eyebrow)}</div>` : ""}
-                <h1 style="margin:0;font-size:26px;line-height:34px;font-weight:600;letter-spacing:-0.5px;color:#111111;">${escapeEmailHtml(input.title)}</h1>
-                ${input.intro ? `<p style="margin:14px 0 0;font-size:15px;line-height:23px;color:#70706B;">${escapeEmailHtml(input.intro)}</p>` : ""}
+                ${input.eyebrow ? `<div style="margin-bottom:10px;font-size:11px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#5f7167;">${escapeEmailHtml(input.eyebrow)}</div>` : ""}
+                <h1 style="margin:0;font-size:26px;line-height:34px;font-weight:600;letter-spacing:-0.5px;color:#0a2a20;">${escapeEmailHtml(input.title)}</h1>
+                ${input.intro ? `<p style="margin:14px 0 0;font-size:15px;line-height:23px;color:#5f7167;">${escapeEmailHtml(input.intro)}</p>` : ""}
                 ${input.content ? `<div style="margin-top:22px;">${input.content}</div>` : ""}
-                ${target && input.ctaLabel ? `<div style="margin-top:28px;"><a href="${target}" style="display:inline-block;padding:12px 18px;background:#111111;color:#FFFFFF;text-decoration:none;font-size:14px;line-height:20px;font-weight:600;border-radius:6px;">${escapeEmailHtml(input.ctaLabel)} →</a></div>` : ""}
+                ${target && input.ctaLabel ? `<div style="margin-top:28px;"><a href="${target}" style="display:inline-block;padding:12px 18px;background:#0a2a20;color:#FFFFFF;text-decoration:none;font-size:14px;line-height:20px;font-weight:600;border-radius:6px;">${escapeEmailHtml(input.ctaLabel)} →</a></div>` : ""}
               </td>
             </tr>
 
             <tr>
-              <td style="padding:18px 28px;border-top:1px solid #DADAD3;font-size:12px;line-height:18px;color:#9A9A94;">
+              <td style="padding:18px 28px;border-top:1px solid #d8e0d4;font-size:12px;line-height:18px;color:#9A9A94;">
                 ${footerText}
                 <div style="margin-top:12px;">
-                  <a href="${absoluteUrl("/", input.baseUrl)}" style="color:#70706B;text-decoration:none;">BuildCrew</a>
+                  <a href="${absoluteUrl("/", input.baseUrl)}" style="color:#5f7167;text-decoration:none;">BuildCrew</a>
                   <span style="color:#B0B0AA;"> · </span>
-                  <a href="${absoluteUrl(locale === "en" ? "/privacy" : "/privacy", input.baseUrl)}" style="color:#70706B;text-decoration:none;">${locale === "en" ? "Privacy" : "Prywatność"}</a>
+                  <a href="${absoluteUrl(locale === "en" ? "/privacy" : "/privacy", input.baseUrl)}" style="color:#5f7167;text-decoration:none;">${locale === "en" ? "Privacy" : "Prywatność"}</a>
                   <span style="color:#B0B0AA;"> · </span>
-                  <a href="${absoluteUrl(locale === "en" ? "/terms" : "/terms", input.baseUrl)}" style="color:#70706B;text-decoration:none;">${locale === "en" ? "Terms" : "Regulamin"}</a>
+                  <a href="${absoluteUrl(locale === "en" ? "/terms" : "/terms", input.baseUrl)}" style="color:#5f7167;text-decoration:none;">${locale === "en" ? "Terms" : "Regulamin"}</a>
                 </div>
               </td>
             </tr>

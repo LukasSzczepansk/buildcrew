@@ -63,7 +63,7 @@ export function ApplyDialog({
         </DialogHeader>
 
         <div className="rounded-[var(--bc-radius-sm)] bg-[var(--bc-surface-subtle)] p-4 text-sm dark:bg-neutral-800/50">
-          <p className="mb-2 text-[13px] font-semibold uppercase tracking-wide text-neutral-400">{copy("Twój profil", "Your profile")}</p>
+          <p className="mb-2 text-[13px] font-semibold text-neutral-400">{copy("Twój profil", "Your profile")}</p>
           <div className="flex flex-col gap-1.5">
             <p>
               <span className="text-neutral-400">{copy("Rola:", "Role:")}</span> {myProfile.role ? labels.roles[myProfile.role] : "-"}

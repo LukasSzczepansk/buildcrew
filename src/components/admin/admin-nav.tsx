@@ -34,7 +34,7 @@ export function AdminNav() {
               className={cn(
                 "flex items-center gap-2 rounded-[var(--bc-radius-sm)] px-3.5 py-2 text-sm font-medium transition-colors",
                 active
-                  ? "bg-[#1c1b17] text-white dark:bg-white dark:text-neutral-950"
+                  ? "bg-[#0f3d2e] text-white dark:bg-white dark:text-neutral-950"
                   : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white",
               )}
             >

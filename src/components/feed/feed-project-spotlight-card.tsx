@@ -39,11 +39,11 @@ export function FeedProjectSpotlightCard({ project, locale }: { project: FeedPro
           <div className="flex min-w-0 items-center gap-3">
             <ActivityVisual compact title={project.name} label={en ? "Active project" : "Aktywny projekt"} />
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--bc-accent-strong)]">{en ? "Project spotlight" : "Projekt wart poznania"}</p>
-              <p className="mt-0.5 truncate text-[11px] text-[var(--bc-faint)]">{project.owner ? `@${project.owner.username}` : "BuildCrew"} · {timeAgo(project.updatedAt, locale)}</p>
+              <p className="text-[12px] font-semibold text-[var(--bc-accent-ink)]">{en ? "Project spotlight" : "Projekt wart poznania"}</p>
+              <p className="mt-0.5 truncate text-[12px] text-[var(--bc-faint)]">{project.owner ? `@${project.owner.username}` : "BuildCrew"} · {timeAgo(project.updatedAt, locale)}</p>
             </div>
           </div>
-          <span className="shrink-0 rounded-full border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2.5 py-1 text-[11px] font-medium text-[var(--bc-muted)]">{labels.stages[project.stage]}</span>
+          <span className="shrink-0 rounded-full border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2.5 py-1 text-[12px] font-medium text-[var(--bc-muted)]">{labels.stages[project.stage]}</span>
         </div>
 
         <Link href={`/projects/${project.id}`} className="mt-4 block">
@@ -53,11 +53,11 @@ export function FeedProjectSpotlightCard({ project, locale }: { project: FeedPro
 
         <div className="mt-3 flex flex-wrap gap-1.5">
           {project.technologies.slice(0, 5).map((technology) => (
-            <span key={technology} className="rounded-[var(--bc-radius-sm)] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2 py-1 text-[11px] font-medium text-[var(--bc-muted)] sm:text-[11px]">{technology}</span>
+            <span key={technology} className="rounded-[var(--bc-radius-sm)] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2 py-1 text-[12px] font-medium text-[var(--bc-muted)] sm:text-[12px]">{technology}</span>
           ))}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] text-[var(--bc-faint)] sm:text-[12px]">
+        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[12px] text-[var(--bc-faint)] sm:text-[12px]">
           {project.country ? <span>{countryLabel(project.country)}</span> : null}
           <span className="inline-flex items-center gap-1"><UsersRound className="h-3.5 w-3.5" />{Math.max(project.members.length, 1)} {en ? "people" : "os."}</span>
           {project.commitment ? <span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" />{labels.commitments[project.commitment]}</span> : null}
@@ -68,12 +68,12 @@ export function FeedProjectSpotlightCard({ project, locale }: { project: FeedPro
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--bc-line)] px-4 py-3 sm:px-5">
         <div className="flex items-center -space-x-2">
           {team.length ? team.map((member) => (
-            <Avatar key={member.userId} username={member.profile?.username ?? "Builder"} seed={member.profile?.avatarEmoji || member.userId} size="sm" className="h-7 w-7 border-2 border-[var(--bc-surface)] text-[11px]" />
-          )) : project.owner ? <Avatar username={project.owner.username} seed={project.owner.avatarEmoji || project.id} size="sm" className="h-7 w-7 border-2 border-[var(--bc-surface)] text-[11px]" /> : null}
+            <Avatar key={member.userId} username={member.profile?.username ?? "Builder"} seed={member.profile?.avatarEmoji || member.userId} size="sm" className="h-7 w-7 border-2 border-[var(--bc-surface)] text-[12px]" />
+          )) : project.owner ? <Avatar username={project.owner.username} seed={project.owner.avatarEmoji || project.id} size="sm" className="h-7 w-7 border-2 border-[var(--bc-surface)] text-[12px]" /> : null}
         </div>
         <div className="ml-auto flex items-center gap-2">
           {project.viewerCanFollow ? <ProjectFollowButton projectId={project.id} initialFollowing={Boolean(project.viewerFollowing)} initialFollowers={project.followerCount ?? 0} compact /> : null}
-          <Link href={`/projects/${project.id}`} className="inline-flex h-9 items-center gap-1.5 rounded-[var(--bc-radius)] bg-[var(--bc-ink)] px-3.5 text-[12px] font-medium text-[var(--bc-surface)] transition-opacity hover:opacity-85">
+          <Link href={`/projects/${project.id}`} className="inline-flex h-9 items-center gap-1.5 rounded-[var(--bc-radius)] bg-[var(--bc-bottle)] px-3.5 text-[12px] font-semibold text-white dark:bg-[var(--bc-lime)] dark:text-[var(--bc-on)] transition-opacity hover:opacity-85">
             {en ? "View project" : "Zobacz projekt"}<ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

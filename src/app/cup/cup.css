@@ -1,0 +1,324 @@
+.cup {
+  max-width: 1140px;
+  margin: auto;
+  padding: 28px 20px 96px;
+  color: var(--bc-ink);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.cup header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 56px);
+  padding: clamp(24px, 4vw, 52px);
+  border-radius: 20px;
+  border-bottom-right-radius: 88px;
+}
+.cup header > div:only-child {
+  grid-column: 1 / -1;
+}
+.cup .bracketArt {
+  width: 100%;
+  height: auto;
+}
+.cup header small {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--bc-muted);
+}
+.cup h1 {
+  font-size: clamp(38px, 4.9vw, 66px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  margin: 10px 0 30px;
+}
+.cup header .cupRow > strong {
+  font-family: var(--bc-font-display);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--bc-gold);
+}
+.cup h2 {
+  font-size: 32px;
+  line-height: 1.1;
+  margin: 32px 0 16px;
+  font-weight: 700;
+}
+.cup h3 {
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+.cup .cupRow,
+.cup nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.cup > .cupRow {
+  margin: 24px 0;
+}
+.cup nav {
+  margin: 18px 0 26px;
+  border-bottom: 1px solid var(--bc-line);
+  gap: 4px;
+}
+.cup a,
+.cup button,
+.cup summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+.cup nav a {
+  padding: 12px;
+  border-bottom: 3px solid transparent;
+  color: var(--bc-muted);
+  font-size: 14px;
+}
+.cup nav [aria-current],
+.cup nav a:hover {
+  color: var(--bc-ink);
+  border-color: var(--bc-accent-strong);
+}
+.cup .go,
+.cup button,
+.cup .gold {
+  display: inline-block;
+  background: var(--bc-bottle);
+  color: #fff;
+  padding: 11px 17px;
+  border-radius: 10px;
+  font-size: 14px;
+  max-width: 100%;
+}
+.cup .gold,
+.dark .cup .go,
+.dark .cup button:not(.quiet) {
+  color: var(--bc-on);
+  background: var(--bc-lime);
+}
+.cup .quiet {
+  background: var(--bc-surface);
+  color: var(--bc-ink);
+  border: 1px solid var(--bc-line);
+}
+.cup button:disabled {
+  opacity: 0.55;
+}
+.cup button:hover,
+.cup .go:hover {
+  background: #17543f;
+}
+.cup .gold:hover,
+.dark .cup .go:hover,
+.dark .cup button:not(.quiet):hover {
+  background: #d3fa8c;
+}
+.cup .quiet:hover {
+  background: var(--bc-surface-2);
+}
+.cup .cupGrid,
+.cup .duel,
+.cup .pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.cup article,
+.cup .pairs > a,
+.cup .pairs > section,
+.cup details {
+  border: 1px solid var(--bc-line);
+  background: var(--bc-surface);
+  border-radius: 16px;
+  padding: 22px;
+  min-width: 0;
+}
+.cup article {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cup article + article:not(.cupGrid article, .duel article) {
+  margin-top: 10px;
+}
+.cup article a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cup p,
+.cup small {
+  color: var(--bc-muted);
+  line-height: 1.65;
+}
+.cup .stepNo {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  font: 800 28px/1 var(--bc-font-display);
+}
+.cup .go + .go {
+  margin-left: 10px;
+}
+.cup .seed {
+  width: 32px;
+  height: 32px;
+  font-size: 17px;
+}
+.cup .rankRow {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  padding: 14px 18px;
+}
+.cup .crown {
+  background: var(--bc-gold);
+  border-color: transparent;
+  color: #0f3d2e;
+}
+.cup .crown p {
+  color: inherit;
+}
+.cup .pairs > a:hover,
+.cup article.champ {
+  border-color: var(--bc-accent-strong);
+}
+.cup article.champ {
+  box-shadow: inset 0 0 0 2px var(--bc-gold);
+}
+.cup .pairs > section {
+  border-style: dashed;
+  background: none;
+  color: var(--bc-faint);
+}
+.cup .pairs div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  font-size: 16px;
+}
+.cup .pairs div > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.cup .pairs b {
+  font-variant-numeric: tabular-nums;
+}
+.cup .won {
+  font-weight: 800;
+}
+.cup .tree .pairs > * {
+  padding: 14px;
+}
+.cup .tree {
+  display: flex;
+  gap: 20px;
+  overflow: auto;
+  max-height: 76vh;
+}
+.cup .tree > div {
+  flex: 0 0 262px;
+  display: flex;
+  flex-direction: column;
+}
+.cup .tree h3 {
+  position: sticky;
+  top: 0;
+  background: var(--bc-canvas);
+  padding: 10px;
+}
+.cup .tree .pairs {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  flex-grow: 1;
+}
+.cup .cover {
+  aspect-ratio: 16/9;
+  border-radius: 10px;
+  border-bottom-right-radius: 44px;
+  background: var(--bc-surface-2) center/cover no-repeat;
+}
+.cup .mono {
+  display: grid;
+  place-items: center;
+  font: 800 64px/1 var(--bc-font-display);
+}
+.cup .duel article > form {
+  margin-top: auto;
+}
+.cup form {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin: 12px 0;
+  width: 100%;
+}
+.cup .cupRow form {
+  width: auto;
+}
+.cup input:not([type="checkbox"]),
+.cup textarea,
+.cup select {
+  width: 100%;
+  padding: 12px;
+  background: var(--bc-surface);
+  border: 1px solid var(--bc-line);
+  border-radius: 10px;
+  color: var(--bc-ink);
+}
+.cup textarea {
+  min-height: 110px;
+}
+.cup form > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.cup form .cupGrid,
+.cup progress {
+  width: 100%;
+  accent-color: var(--bc-accent-strong);
+}
+.cup strong {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 700px) {
+  .cup {
+    padding: 16px 14px 80px;
+  }
+  .cup header {
+    grid-template-columns: 1fr;
+    border-bottom-right-radius: 56px;
+  }
+  .cup .bracketArt {
+    display: none;
+  }
+  .cup nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .cup nav a {
+    padding: 10px 8px;
+  }
+  .cup article {
+    padding: 16px;
+  }
+  .cup .duel {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cup .mono.bc-c1 { background: var(--bc-lime); }
+.cup .mono.bc-c2 { background: var(--bc-lilac); }
+.cup .mono.bc-c3 { background: var(--bc-apricot); }
+.cup .mono.bc-c4 { background: var(--bc-sky); }

@@ -1,6 +1,6 @@
+import { Brand } from "@/components/brand";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Hammer } from "lucide-react";
 import { OnboardingWizard } from "@/components/onboarding/onboarding-wizard";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { getCurrentUser } from "@/lib/auth";
@@ -23,12 +23,9 @@ export default async function OnboardingPage() {
   const en = locale === "en";
 
   return (
-    <div className="min-h-screen bg-[#f7f7f3] px-4 py-10 dark:bg-neutral-950">
+    <div className="min-h-screen bg-[var(--bc-canvas)] px-4 py-10 dark:bg-neutral-950">
       <div className="mx-auto mb-10 flex w-full max-w-[820px] items-center justify-between">
-        <span className="flex items-center gap-2.5 text-xl font-bold tracking-[-0.04em]">
-          <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-lime-300 text-neutral-950"><Hammer className="h-4 w-4" strokeWidth={2.5} /></span>
-          BuildCrew
-        </span>
+        <Brand href={null} />
         <LanguageSwitcher />
       </div>
       <div className="mb-6 text-center">

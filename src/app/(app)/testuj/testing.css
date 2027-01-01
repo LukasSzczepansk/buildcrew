@@ -56,7 +56,7 @@
 }
 .tx-primary {
   background: var(--bc-accent);
-  color: #1c1b17;
+  color: var(--bc-on);
 }
 .tx-secondary {
   border: 1px solid var(--bc-line);
@@ -96,7 +96,7 @@
   resize: vertical;
 }
 .tx-form [role="alert"] {
-  color: #dc4545;
+  color: var(--bc-danger);
 }
 .tx .tx-cover {
   display: block;
@@ -118,7 +118,7 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-  accent-color: #74a414;
+  accent-color: var(--bc-accent-strong);
 }
 .tx-edit {
   padding: 14px;
@@ -131,7 +131,7 @@
 }
 .tx-own {
   background: var(--bc-accent);
-  color: #1c1b17;
+  color: var(--bc-on);
   padding: 4px 10px;
   border-radius: 20px;
   white-space: nowrap;

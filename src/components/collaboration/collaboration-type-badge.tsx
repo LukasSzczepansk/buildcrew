@@ -21,7 +21,7 @@ export function CollaborationTypeBadge({
       data-collaboration-type={type}
       className={cn(
         "inline-flex items-center rounded-[var(--bc-radius-sm)] border border-[var(--bc-line-strong)] bg-[var(--bc-surface-subtle)] font-semibold text-[var(--bc-ink)]",
-        compact ? "h-6 px-2 text-[11px]" : "min-h-7 px-2.5 py-1 text-[11px]",
+        compact ? "h-6 px-2 text-[12px]" : "min-h-7 px-2.5 py-1 text-[12px]",
         className,
       )}
     >

@@ -194,7 +194,7 @@ export default async function ProjectDetailPage({
 
       {project.lifecycleStatus === "COMPLETED" && project.outcome ? (
         <section className="mt-6 border-l-[3px] border-[var(--bc-accent)] bg-[var(--bc-surface-subtle)] px-4 py-3">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{en ? "Project outcome" : "Rezultat projektu"}</p>
+          <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{en ? "Project outcome" : "Rezultat projektu"}</p>
           <p className="mt-1.5 max-w-[900px] text-[14px] leading-6 text-[var(--bc-ink)]">{project.outcome}</p>
         </section>
       ) : null}
@@ -211,14 +211,14 @@ export default async function ProjectDetailPage({
 
             {project.goal ? (
               <div className="mt-6 border-l-[3px] border-[var(--bc-accent)] pl-4">
-                <p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[var(--bc-faint)]">{en ? "Next goal" : "Najbliższy cel"}</p>
+                <p className="text-[12px] font-medium text-[var(--bc-faint)]">{en ? "Next goal" : "Najbliższy cel"}</p>
                 <p className="mt-1.5 max-w-[780px] text-[14px] leading-[21px] text-[var(--bc-ink)]">{project.goal}</p>
               </div>
             ) : null}
 
             {project.existingAssets.length ? (
               <div className="mt-6">
-                <p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[var(--bc-faint)]">{en ? "What already exists" : "Co już istnieje"}</p>
+                <p className="text-[12px] font-medium text-[var(--bc-faint)]">{en ? "What already exists" : "Co już istnieje"}</p>
                 <p className="mt-1.5 text-sm leading-5 text-[var(--bc-muted)]">
                   {project.existingAssets.map((item) => labels.projectAssets[item]).join(" · ")}
                 </p>
@@ -241,12 +241,12 @@ export default async function ProjectDetailPage({
                 {updates.map((update) => (
                   <article key={update.id} className="grid gap-2 border-b border-[var(--bc-line)] py-4 last:border-b-0 sm:grid-cols-[110px_minmax(0,1fr)] sm:gap-5">
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{projectUpdateKindLabel(update.kind, locale)}</p>
-                      <p className="mt-1 text-[11px] text-[var(--bc-faint)]">{update.createdAt.toLocaleDateString(en ? "en-US" : "pl-PL", { day: "2-digit", month: "short" })}</p>
+                      <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{projectUpdateKindLabel(update.kind, locale)}</p>
+                      <p className="mt-1 text-[12px] text-[var(--bc-faint)]">{update.createdAt.toLocaleDateString(en ? "en-US" : "pl-PL", { day: "2-digit", month: "short" })}</p>
                     </div>
                     <div>
                       <p className="whitespace-pre-line text-sm leading-5 text-[var(--bc-ink)]">{update.body}</p>
-                      <p className="mt-1.5 text-[11px] text-[var(--bc-faint)]">{update.username}</p>
+                      <p className="mt-1.5 text-[12px] text-[var(--bc-faint)]">{update.username}</p>
                     </div>
                   </article>
                 ))}
@@ -401,7 +401,7 @@ export default async function ProjectDetailPage({
             <SideSection title={en ? "Owner" : "Autor"}>
               <Link
                 href={`/builders/${ownerProfile.userId}`}
-                className="-mx-2 flex items-center gap-3 rounded-[5px] px-2 py-1.5 transition-colors hover:bg-[var(--bc-surface-hover)]"
+                className="-mx-2 flex items-center gap-3 rounded-[6px] px-2 py-1.5 transition-colors hover:bg-[var(--bc-surface-hover)]"
               >
                 <Avatar username={ownerProfile.username} seed={ownerProfile.userId} size="sm" />
                 <div className="min-w-0">
@@ -426,7 +426,7 @@ export default async function ProjectDetailPage({
                 <Link
                   key={member.userId}
                   href={`/builders/${member.userId}`}
-                  className="-mx-2 flex min-h-11 items-center gap-3 rounded-[5px] px-2 py-1.5 transition-colors hover:bg-[var(--bc-surface-hover)]"
+                  className="-mx-2 flex min-h-11 items-center gap-3 rounded-[6px] px-2 py-1.5 transition-colors hover:bg-[var(--bc-surface-hover)]"
                 >
                   <Avatar username={member.profile?.username ?? "Builder"} seed={member.userId} size="sm" />
                   <div className="min-w-0">
@@ -556,7 +556,7 @@ function ProjectSection({
 function SideSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="border-b border-[var(--bc-line)] pb-6">
-      <h2 className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{title}</h2>
+      <h2 className="mb-3 text-[12px] font-semibold text-[var(--bc-faint)]">{title}</h2>
       {children}
     </section>
   );
@@ -568,7 +568,7 @@ function ExternalProjectLink({ href, label }: { href: string; label: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="-mx-2 flex min-h-9 items-center justify-between gap-2 rounded-[5px] px-2 text-[var(--bc-muted)] transition-colors hover:bg-[var(--bc-surface-hover)] hover:text-[var(--bc-ink)]"
+      className="-mx-2 flex min-h-9 items-center justify-between gap-2 rounded-[6px] px-2 text-[var(--bc-muted)] transition-colors hover:bg-[var(--bc-surface-hover)] hover:text-[var(--bc-ink)]"
     >
       <span>{label}</span>
       <ExternalLink className="h-3.5 w-3.5" />

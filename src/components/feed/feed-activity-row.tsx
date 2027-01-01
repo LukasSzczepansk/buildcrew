@@ -41,7 +41,7 @@ export function FeedActivityRow({
           <span className="text-[var(--bc-muted)]">{en ? "joined" : "dołączył(a) do"}</span>{" "}
           <span className="font-semibold">{projectName}</span>
         </p>
-        <p className="mt-0.5 truncate text-[11px] text-[var(--bc-faint)] sm:text-[12px]">
+        <p className="mt-0.5 truncate text-[12px] text-[var(--bc-faint)] sm:text-[12px]">
           {[roleLabel, location, timeAgo(joinedAt, locale)].filter(Boolean).join(" · ")}
         </p>
       </div>

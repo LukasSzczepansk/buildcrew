@@ -135,12 +135,12 @@ export function CommandPalette() {
               >
                 <Icon className="h-4 w-4 shrink-0" />
                 <span className="min-w-0 flex-1 truncate">{command.label}</span>
-                {command.hint ? <span className="text-[11px] text-[var(--bc-faint)]">{command.hint}</span> : null}
+                {command.hint ? <span className="text-[12px] text-[var(--bc-faint)]">{command.hint}</span> : null}
               </button>
             );
           })}
         </div>
-        <div className="flex items-center justify-between border-t border-[var(--bc-line)] px-4 py-2 text-[11px] text-[var(--bc-faint)]">
+        <div className="flex items-center justify-between border-t border-[var(--bc-line)] px-4 py-2 text-[12px] text-[var(--bc-faint)]">
           <span>↑↓ {copy("wybierz", "select")} · Enter {copy("otwórz", "open")} · Esc {copy("zamknij", "close")}</span>
           <kbd className="rounded border border-[var(--bc-line)] px-1.5 py-0.5">Ctrl K</kbd>
         </div>

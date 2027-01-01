@@ -29,7 +29,7 @@ export function SprintCheckIn({ challengeId, latest }: { challengeId: string; la
 
   return (
     <Card className="p-5">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">Weekly check-in</p>
+      <p className="text-[12px] font-semibold text-neutral-400">Weekly check-in</p>
       <h2 className="mt-2 text-lg font-semibold">Jak idzie Waszej Crew?</h2>
       <p className="mt-1 text-sm leading-6 text-neutral-500">Krótki sygnał raz w tygodniu pomaga szybko wyłapać zespoły, które utknęły.</p>
       <div className="mt-4 grid gap-2 sm:grid-cols-3">

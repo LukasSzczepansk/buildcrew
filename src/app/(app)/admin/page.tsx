@@ -40,7 +40,7 @@ export default async function AdminPage() {
       <Card className="overflow-hidden border-[var(--bc-line)]">
         <div className="flex items-center justify-between gap-4 border-b border-[var(--bc-line)] px-5 py-4 sm:px-6">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--bc-faint)]">{en ? "Launch moderation" : "Moderacja Premier"}</p>
+            <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{en ? "Launch moderation" : "Moderacja Premier"}</p>
             <h2 className="mt-1 text-[17px] font-semibold">{en ? "Projects waiting for approval" : "Projekty czekające na zatwierdzenie"}</h2>
             <p className="mt-1 text-[12px] text-[var(--bc-muted)]">
               {en ? "New launches stay private until an administrator approves them." : "Nowe Premiery nie są publiczne, dopóki administrator ich nie zatwierdzi."}
@@ -74,8 +74,8 @@ export default async function AdminPage() {
                     <p className="mt-1 text-[13px] leading-5 text-[var(--bc-muted)]">{launch.tagline}</p>
                     <p className="mt-2 line-clamp-3 text-[12px] leading-5 text-[var(--bc-faint)]">{launch.description}</p>
 
-                    <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-[var(--bc-faint)]">
-                      <Avatar username={launch.username} seed={launch.avatarEmoji || launch.creatorId} size="sm" className="h-6 w-6 text-[10px]" />
+                    <div className="mt-3 flex flex-wrap items-center gap-2 text-[12px] text-[var(--bc-faint)]">
+                      <Avatar username={launch.username} seed={launch.avatarEmoji || launch.creatorId} size="sm" className="h-6 w-6 text-[12px]" />
                       <span className="font-medium text-[var(--bc-ink)]">{launch.username}</span>
                       <span>·</span>
                       <span>{formatDate(launch.createdAt, en)}</span>
@@ -84,7 +84,7 @@ export default async function AdminPage() {
                     {launch.technologies.length ? (
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {launch.technologies.slice(0, 6).map((tech) => (
-                          <span key={tech} className="rounded-full border border-[var(--bc-line)] px-2 py-0.5 text-[11px] text-[var(--bc-muted)]">{tech}</span>
+                          <span key={tech} className="rounded-full border border-[var(--bc-line)] px-2 py-0.5 text-[12px] text-[var(--bc-muted)]">{tech}</span>
                         ))}
                       </div>
                     ) : null}
@@ -102,7 +102,7 @@ export default async function AdminPage() {
                 <form action={moderateLaunchAction} className="mt-4 flex flex-col gap-3 border-t border-[var(--bc-line)] pt-4 sm:flex-row sm:items-end">
                   <input type="hidden" name="launchId" value={launch.id} />
                   <label className="min-w-0 flex-1">
-                    <span className="mb-1.5 block text-[11px] font-medium text-[var(--bc-muted)]">
+                    <span className="mb-1.5 block text-[12px] font-medium text-[var(--bc-muted)]">
                       {en ? "Note for creator (optional)" : "Wiadomość dla twórcy (opcjonalnie)"}
                     </span>
                     <input
@@ -141,7 +141,7 @@ export default async function AdminPage() {
           </div>
         ) : (
           <div className="px-5 py-9 text-center sm:px-6">
-            <CheckCircle2 className="mx-auto h-5 w-5 text-[#7ea819]" />
+            <CheckCircle2 className="mx-auto h-5 w-5 text-[var(--bc-accent-ink)]" />
             <p className="mt-2 text-[13px] font-medium">{en ? "Nothing waiting for review" : "Brak Premier do sprawdzenia"}</p>
             <p className="mt-1 text-[12px] text-[var(--bc-faint)]">{en ? "New submissions will appear here." : "Nowe zgłoszenia pojawią się tutaj."}</p>
           </div>
@@ -152,11 +152,11 @@ export default async function AdminPage() {
         <div className="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-3xl">
             <div className="flex items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-[var(--bc-radius)] bg-[var(--bc-accent-soft)] text-[#7ea819]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-[var(--bc-radius)] bg-[var(--bc-accent-soft)] text-[var(--bc-accent-ink)]">
                 <BellRing className="h-4.5 w-4.5" />
               </span>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--bc-faint)]">{en ? "Community announcement" : "Komunikat do społeczności"}</p>
+                <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{en ? "Community announcement" : "Komunikat do społeczności"}</p>
                 <h2 className="mt-0.5 text-[17px] font-semibold">{en ? "Tell everyone about Launches" : "Powiadom wszystkich o Premierach"}</h2>
               </div>
             </div>
@@ -196,7 +196,7 @@ export default async function AdminPage() {
       <section className="border-y border-[var(--bc-line)] py-5">
         <div className="mb-3 flex items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--bc-faint)]">{en ? "Collaborations / 7 days" : "Współprace / 7 dni"}</p>
+            <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{en ? "Collaborations / 7 days" : "Współprace / 7 dni"}</p>
             <h2 className="mt-1 text-[17px] font-semibold">{en ? "Are people actually starting to build together?" : "Czy ludzie faktycznie zaczynają razem budować?"}</h2>
           </div>
           <Link href="/admin/activity" className="hidden text-[12px] font-medium text-[var(--bc-muted)] hover:text-[var(--bc-ink)] hover:underline sm:inline">{en ? "Full events" : "Wszystkie zdarzenia"}</Link>
@@ -289,7 +289,7 @@ function FunnelStat({ icon: Icon, value, label, helper }: { icon: LucideIcon; va
         <span className="text-[22px] font-semibold tabular-nums tracking-[-0.03em]">{value}</span>
       </div>
       <p className="mt-3 text-[12px] font-medium text-[var(--bc-ink)]">{label}</p>
-      <p className="mt-1 text-[11px] leading-4 text-[var(--bc-faint)]">{helper}</p>
+      <p className="mt-1 text-[12px] leading-4 text-[var(--bc-faint)]">{helper}</p>
     </div>
   );
 }

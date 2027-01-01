@@ -41,7 +41,7 @@ export default async function ManageProjectPage({ params }: { params: Promise<{ 
         <Button asChild variant="ghost" size="sm" className="mb-3 -ml-3"><Link href="/my-projects"><ArrowLeft className="h-3.5 w-3.5" /> {en ? "My projects" : "Moje projekty"}</Link></Button>
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--bc-faint)]">{en ? "Project management" : "Zarządzanie projektem"}</p>
+            <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{en ? "Project management" : "Zarządzanie projektem"}</p>
             <h1 className="mt-1 text-[28px] font-semibold tracking-[-0.03em] text-[var(--bc-ink)]">{project.name}</h1>
             <p className="mt-2 max-w-[700px] text-sm leading-5 text-[var(--bc-muted)]">{en ? "Team, applications and ongoing work in one place." : "Zespół, zgłoszenia i bieżąca praca nad projektem w jednym miejscu."}</p>
           </div>
@@ -101,12 +101,12 @@ export default async function ManageProjectPage({ params }: { params: Promise<{ 
 
         <aside className="space-y-6">
           <section className="border-b border-[var(--bc-line)] pb-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{en ? "Discovery settings" : "Ustawienia odkrywania"}</p>
+            <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{en ? "Discovery settings" : "Ustawienia odkrywania"}</p>
             <p className="mt-2 text-[12px] leading-4 text-[var(--bc-muted)]">{en ? "Set reach, location and current needs so the right people can discover the project." : "Ustaw zasięg, lokalizację i aktualne potrzeby, aby właściwe osoby mogły znaleźć projekt."}</p>
             <div className="mt-4"><ProjectInternationalSettings projectId={id} initial={{ projectLanguage: project.projectLanguage, country: project.country, marketScope: project.marketScope, needs: project.needs, fundingStage: project.fundingStage, fundingAmount: project.fundingAmount, fundingUse: project.fundingUse, pitchDeckUrl: project.pitchDeckUrl }} /></div>
           </section>
           <section className="border-b border-[var(--bc-line)] pb-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{en ? "Project status" : "Stan projektu"}</p>
+            <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{en ? "Project status" : "Stan projektu"}</p>
             <dl className="mt-3 space-y-3 text-[13px]">
               <Summary label="Status" value={project.lifecycleStatus === "COMPLETED" ? (en ? "Completed" : "Ukończony") : project.lifecycleStatus === "PAUSED" ? (en ? "Paused" : "Wstrzymany") : (en ? "Active" : "Aktywny")} />
               <Summary label={en ? "Team" : "Zespół"} value={en ? `${nonOwnerMembers + 1} people` : `${nonOwnerMembers + 1} osób`} />
@@ -116,13 +116,13 @@ export default async function ManageProjectPage({ params }: { params: Promise<{ 
           </section>
 
           <section>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{en ? "Project lifecycle" : "Cykl życia projektu"}</p>
+            <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{en ? "Project lifecycle" : "Cykl życia projektu"}</p>
             <p className="mt-2 text-[12px] leading-4 text-[var(--bc-muted)]">{en ? "Pause an inactive project or complete it when the team has shipped a result. Completion saves contributor credits." : "Wstrzymaj nieaktywny projekt albo oznacz go jako ukończony, gdy zespół dowiezie rezultat. Ukończenie zapisuje wkład współtwórców."}</p>
             <ProjectLifecycleControls projectId={id} status={project.lifecycleStatus} />
           </section>
 
           <section className="border-b border-[var(--bc-line)] pb-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{en ? "Open roles" : "Otwarte role"}</p>
+            <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{en ? "Open roles" : "Otwarte role"}</p>
             <div className="mt-3 space-y-2">
               {project.openRoles.length ? project.openRoles.map((role) => (
                 <div key={role.id} className="flex items-center justify-between gap-3 text-[13px]">
@@ -134,7 +134,7 @@ export default async function ManageProjectPage({ params }: { params: Promise<{ 
           </section>
 
           <section>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{en ? "Shortcuts" : "Skróty"}</p>
+            <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{en ? "Shortcuts" : "Skróty"}</p>
             <div className="mt-2 flex flex-col items-start gap-1">
               <Link href={`/projects/${id}/applications`} className="text-[13px] text-[var(--bc-muted)] hover:text-[var(--bc-ink)] hover:underline">{en ? "Open applications" : "Otwórz zgłoszenia"}</Link>
               <Link href={`/projects/${id}/workspace`} className="text-[13px] text-[var(--bc-muted)] hover:text-[var(--bc-ink)] hover:underline">{en ? "Open workspace" : "Otwórz workspace"}</Link>

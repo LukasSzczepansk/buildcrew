@@ -174,7 +174,7 @@ export function HackathonManager({ events }: { events: HackathonAdminItem[] }) {
       <Card className="p-5">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--bc-faint)]">
+            <p className="text-[12px] font-semibold text-[var(--bc-faint)]">
               {editingId ? copy("Edycja", "Edit") : copy("Nowe wydarzenie", "New event")}
             </p>
             <h2 className="mt-1 text-[17px] font-semibold">
@@ -243,7 +243,7 @@ export function HackathonManager({ events }: { events: HackathonAdminItem[] }) {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-sm font-semibold">{item.name}</p>
-                  <span className="text-[11px] text-[var(--bc-faint)]">
+                  <span className="text-[12px] text-[var(--bc-faint)]">
                     {item.isPublished ? copy("publiczny", "public") : copy("ukryty", "hidden")}
                     {item.isPartner ? ` · ${copy("partner", "partner")}` : ""}
                     {item.isCancelled ? ` · ${copy("odwołany", "canceled")}` : ""}

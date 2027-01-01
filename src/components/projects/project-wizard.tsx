@@ -824,7 +824,7 @@ function PreviewStep({ form, qualityHints }: { form: FormState; qualityHints: st
       subtitle={copy("Po publikacji od razu przejdziesz do projektu i będziesz mógł go udostępnić.", "After publishing, you’ll go straight to the project and can share it immediately.")}
     >
       <div className="border-y border-[var(--bc-line)] py-6">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] uppercase tracking-[0.07em] text-[var(--bc-faint)]">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[var(--bc-faint)]">
           <span>{form.projectType ? labels.projectTypes[form.projectType] : copy("Typ projektu", "Project type")}</span>
           <span>·</span>
           <span>{form.stage ? labels.stages[form.stage] : copy("Etap", "Stage")}</span>
@@ -847,13 +847,13 @@ function PreviewStep({ form, qualityHints }: { form: FormState; qualityHints: st
         </div>
 
         <div className="mt-6">
-          <p className="text-[12px] uppercase tracking-[0.07em] text-[var(--bc-faint)]">Stack</p>
+          <p className="text-[12px] text-[var(--bc-faint)]">Stack</p>
           <p className="mt-2 text-sm leading-6">{form.technologies.join(" · ") || "-"}</p>
         </div>
       </div>
 
       <div>
-        <p className="text-[13px] font-semibold uppercase tracking-[0.07em] text-[var(--bc-faint)]">{copy("Otwarte role", "Open roles")}</p>
+        <p className="text-[13px] font-semibold text-[var(--bc-faint)]">{copy("Otwarte role", "Open roles")}</p>
         <div className="mt-2 divide-y divide-[var(--bc-line)] border-y border-[var(--bc-line)]">
           {form.roles.map((role, index) => (
             <div key={index} className="grid gap-3 py-4 sm:grid-cols-[180px_minmax(0,1fr)_90px] sm:items-start">
@@ -904,7 +904,7 @@ function StepShell({
   return (
     <div>
       <div className="max-w-[680px]">
-        <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-[var(--bc-faint)]">{eyebrow}</p>
+        <p className="text-[12px] font-medium text-[var(--bc-faint)]">{eyebrow}</p>
         <h1 className="mt-2 text-[26px] font-semibold tracking-[-0.025em] text-[var(--bc-ink)] sm:text-[30px]">{title}</h1>
         <p className="mt-2 text-sm leading-6 text-[var(--bc-muted)]">{subtitle}</p>
       </div>
@@ -934,7 +934,7 @@ function Field({
         <Label className="text-sm font-medium text-[var(--bc-ink)]">
           {label}{required ? <span className="ml-1 text-[var(--bc-faint)]">*</span> : null}
         </Label>
-        {hint ? <span className="text-[11px] tabular-nums text-[var(--bc-faint)]">{hint}</span> : null}
+        {hint ? <span className="text-[12px] tabular-nums text-[var(--bc-faint)]">{hint}</span> : null}
       </div>
       {description ? <p className="mb-2.5 text-[12px] leading-5 text-[var(--bc-muted)]">{description}</p> : null}
       {children}
@@ -961,7 +961,7 @@ function ToggleButton({ active, disabled, onClick, children }: { active: boolean
       className={cn(
         "min-h-9 rounded-[var(--bc-radius-sm)] border px-3 text-[13px] transition-colors disabled:cursor-not-allowed disabled:opacity-35",
         active
-          ? "border-[var(--bc-ink)] bg-[var(--bc-ink)] text-[var(--bc-surface)] dark:border-[var(--bc-accent)] dark:bg-[var(--bc-accent)] dark:text-neutral-950"
+          ? "border-[var(--bc-bottle)] bg-[var(--bc-bottle)] text-white dark:border-[var(--bc-accent)] dark:bg-[var(--bc-accent)] dark:text-neutral-950"
           : "border-[var(--bc-line)] bg-[var(--bc-surface)] text-[var(--bc-muted)] hover:border-[var(--bc-line-strong)] hover:text-[var(--bc-ink)]",
       )}
     >
@@ -997,7 +997,7 @@ function TechnologyPicker({ values, onChange, placeholder, max }: { values: stri
               key={value}
               type="button"
               onClick={() => onChange(values.filter((item) => item !== value))}
-              className="inline-flex min-h-8 items-center gap-1.5 rounded-[5px] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2.5 text-[12px] text-[var(--bc-ink)] hover:border-[var(--bc-line-strong)]"
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-[6px] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-2.5 text-[12px] text-[var(--bc-ink)] hover:border-[var(--bc-line-strong)]"
               title={`${copy("Usuń", "Remove")} ${value}`}
             >
               {value}<X className="h-3 w-3 text-[var(--bc-faint)]" />
@@ -1034,7 +1034,7 @@ function TechnologyPicker({ values, onChange, placeholder, max }: { values: stri
           ) : null}
         </div>
       ) : null}
-      <p className="mt-1.5 text-[11px] tabular-nums text-[var(--bc-faint)]">{values.length}/{max}</p>
+      <p className="mt-1.5 text-[12px] tabular-nums text-[var(--bc-faint)]">{values.length}/{max}</p>
     </div>
   );
 }
@@ -1042,7 +1042,7 @@ function TechnologyPicker({ values, onChange, placeholder, max }: { values: stri
 function PreviewCell({ label, value }: { label: string; value: string }) {
   return (
     <div className="bg-[var(--bc-surface)] p-4">
-      <p className="text-[11px] uppercase tracking-[0.07em] text-[var(--bc-faint)]">{label}</p>
+      <p className="text-[12px] text-[var(--bc-faint)]">{label}</p>
       <p className="mt-1.5 text-[13px] leading-5 text-[var(--bc-ink)]">{value}</p>
     </div>
   );

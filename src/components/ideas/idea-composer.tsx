@@ -45,7 +45,7 @@ export function IdeaComposer() {
         <span className="absolute inset-y-0 left-0 w-[4px] bg-[var(--bc-accent)]" aria-hidden="true" />
         <div className="grid gap-6 px-5 py-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <div className="max-w-[720px] pl-1">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">The simplest start</p>
+            <p className="text-[12px] font-semibold text-[var(--bc-faint)]">The simplest start</p>
             <h2 className="mt-2 text-[21px] font-semibold tracking-[-0.025em]">Have a direction? You do not need a full project yet.</h2>
             <p className="mt-2 max-w-[660px] text-sm leading-5 text-[var(--bc-muted)]">A name, two sentences and a few areas are enough. Other builders can show interest, and you can turn the idea into a full project later.</p>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-[var(--bc-faint)]">
@@ -65,7 +65,7 @@ export function IdeaComposer() {
       <div className="max-w-[800px]">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">New direction</p>
+            <p className="text-[12px] font-semibold text-[var(--bc-faint)]">New direction</p>
             <h2 className="mt-1 text-[20px] font-semibold tracking-[-0.02em]">Add an idea</h2>
             <p className="mt-1 text-[13px] leading-5 text-[var(--bc-muted)]">You do not need a stack, roadmap or complete team. This is a quick signal: “I want to build something like this.”</p>
           </div>
@@ -87,7 +87,7 @@ export function IdeaComposer() {
             <div className="mt-2 flex flex-wrap gap-2">
               {INTEREST_OPTIONS.map((interest) => {
                 const active = interests.includes(interest);
-                return <button key={interest} type="button" onClick={() => toggleInterest(interest)} className={cn("rounded-[5px] border px-2.5 py-1.5 text-[13px] transition-colors", active ? "border-[var(--bc-accent-strong)] bg-[var(--bc-accent-soft)] text-[var(--bc-ink)]" : "border-[var(--bc-line)] text-[var(--bc-muted)] hover:border-[var(--bc-line-strong)] hover:text-[var(--bc-ink)]")}>{interest}</button>;
+                return <button key={interest} type="button" onClick={() => toggleInterest(interest)} className={cn("rounded-[6px] border px-2.5 py-1.5 text-[13px] transition-colors", active ? "border-[var(--bc-accent-strong)] bg-[var(--bc-accent-soft)] text-[var(--bc-ink)]" : "border-[var(--bc-line)] text-[var(--bc-muted)] hover:border-[var(--bc-line-strong)] hover:text-[var(--bc-ink)]")}>{interest}</button>;
               })}
             </div>
           </div>

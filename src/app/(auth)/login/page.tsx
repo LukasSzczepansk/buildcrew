@@ -84,7 +84,7 @@ export default async function LoginPage({
   return (
     <div>
       <AnalyticsEvent name="login_view" params={{ locale }} />
-      <h1 className="mb-1 text-2xl font-bold tracking-tight">{en ? "Welcome back" : "Witaj z powrotem"}</h1>
+      <h1 className="mb-1 text-[36px] font-bold leading-tight">{en ? "Welcome back" : "Witaj z powrotem"}</h1>
       <p className="mb-6 text-sm text-neutral-500">{en ? "Log in to get back to building." : "Zaloguj się, aby wrócić do budowania."}</p>
       <AuthForm
         mode="login"

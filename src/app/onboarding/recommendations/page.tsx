@@ -106,11 +106,11 @@ export default async function OnboardingRecommendationsPage({ searchParams }: { 
                     {project.technologies.length ? <TechnologyStack items={project.technologies} max={5} compact className="mt-3" /> : null}
                   </div>
                   <div className="border-t border-[var(--bc-line)] pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{en ? "Why it fits" : "Dlaczego pasuje"}</p>
+                    <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{en ? "Why it fits" : "Dlaczego pasuje"}</p>
                     <p className="mt-1.5 text-[13px] leading-5 text-[var(--bc-muted)]">{match.reasons[0] || (en ? "The project has open roles and is worth checking." : "Ten projekt ma otwarte role i warto go sprawdzić.")}</p>
                     {project.commitment ? <p className="mt-2 inline-flex items-center gap-1 text-[12px] text-[var(--bc-faint)]"><Clock3 className="h-3 w-3" />{labels.commitments[project.commitment]}</p> : null}
                   </div>
-                  <div className="border-t border-[var(--bc-line)] pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0"><p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{en ? "Match" : "Dopasowanie"}</p><p className="mt-1 text-[24px] font-semibold tracking-[-0.03em] text-[#94bf28] dark:text-[var(--bc-accent)]">{match.score}%</p></div>
+                  <div className="border-t border-[var(--bc-line)] pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0"><p className="text-[12px] font-semibold text-[var(--bc-faint)]">{en ? "Match" : "Dopasowanie"}</p><p className="mt-1 text-[24px] font-semibold tracking-[-0.03em] text-[var(--bc-accent-ink)] dark:text-[var(--bc-accent)]">{match.score}%</p></div>
                   <div className="border-t border-[var(--bc-line)] pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0"><Button asChild size="sm" className="w-full"><Link href={`/projects/${project.id}`}>{en ? "View" : "Zobacz"} <ArrowRight className="h-3.5 w-3.5" /></Link></Button></div>
                 </article>
               ))}

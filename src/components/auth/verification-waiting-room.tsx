@@ -111,7 +111,7 @@ export function VerificationWaitingRoom({
   if (verified) {
     return (
       <div>
-        <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-[var(--bc-faint)]">{copy("Weryfikacja konta", "Account verification")}</p>
+        <p className="text-[12px] font-medium text-[var(--bc-faint)]">{copy("Weryfikacja konta", "Account verification")}</p>
         <h1 className="mt-2 text-[26px] font-semibold tracking-[-0.025em] text-[var(--bc-ink)]">{copy("E-mail zweryfikowany", "Email verified")}</h1>
         <div className="mt-6 border-y border-[var(--bc-line)] py-5">
           <div className="flex items-center gap-2.5 text-[14px] font-medium text-[var(--bc-ink)]">
@@ -126,7 +126,7 @@ export function VerificationWaitingRoom({
 
   return (
     <div>
-      <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-[var(--bc-faint)]">{copy("Weryfikacja konta", "Account verification")}</p>
+      <p className="text-[12px] font-medium text-[var(--bc-faint)]">{copy("Weryfikacja konta", "Account verification")}</p>
       <h1 className="mt-2 text-[26px] font-semibold tracking-[-0.025em] text-[var(--bc-ink)]">{copy("Sprawdź swoją skrzynkę", "Check your inbox")}</h1>
       <p className="mt-3 text-[14px] leading-6 text-[var(--bc-muted)]">
         {copy("Wysłaliśmy link potwierdzający na", "We sent a confirmation link to")} <span className="font-medium text-[var(--bc-ink)]">{email}</span>.

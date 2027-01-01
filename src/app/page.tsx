@@ -4,9 +4,6 @@ import { redirect } from "next/navigation";
 import {
   ArrowRight,
   ArrowUpRight,
-  UsersRound,
-  Layers,
-  MessagesSquare,
   Plus,
   Rocket,
   ChevronDown,
@@ -14,7 +11,8 @@ import {
 import { JsonLd } from "@/components/seo/json-ld";
 import { AnalyticsEvent } from "@/components/analytics/analytics-event";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
-import { CrewMap, Mark } from "@/components/landing/crew-map";
+import { Brand } from "@/components/brand";
+import { CrewMap, StepBlocks } from "@/components/landing/crew-map";
 import { Openings } from "@/components/landing/openings";
 import { paid, termsText, notice } from "@/lib/terms";
 import s from "@/components/landing/home.module.css";
@@ -132,7 +130,6 @@ export default async function LandingPage() {
     }));
   const steps = [
     {
-      icon: Layers,
       title: c("Pokaż, co tworzysz", "Show your project"),
       text: c(
         "Opisz pomysł, pokaż pierwszą wersję i dodaj role. Dla każdej ustal czas i warunki współpracy.",
@@ -140,7 +137,6 @@ export default async function LandingPage() {
       ),
     },
     {
-      icon: UsersRound,
       title: c("Znajdź swoją ekipę", "Meet your team"),
       text: c(
         "Porównaj umiejętności i dostępność. Zaproś konkretną osobę albo zgłoś się do zespołu.",
@@ -148,7 +144,6 @@ export default async function LandingPage() {
       ),
     },
     {
-      icon: MessagesSquare,
       title: c("Zacznijcie od rozmowy", "Start a conversation"),
       text: c(
         "Ustalcie pierwszy cel na czacie, rozdzielcie zadania i pokażcie efekt w Premierach.",
@@ -189,18 +184,14 @@ export default async function LandingPage() {
         name="landing_view"
         params={{ locale, market: "poland_first" }}
       />
-      <header className={s.header}>
+      <header className={`${s.header} dark bc-bottle`}>
         <div className={s.wrap}>
-          <Link href="/" className={s.brand}>
-            <span>
-              <Mark />
-            </span>
-            Buildcreww
-          </Link>
+          <Brand />
           <nav>
             <a href="#live">{c("Projekty", "Projects")}</a>
             <a href="#how-it-works">{c("Jak to działa", "How it works")}</a>
             <Link href="/launches">{c("Premiery", "Launches")}</Link>
+            <Link href="/cup">{c("Mistrzostwa", "Cup")}</Link>
             <a href="#faq">FAQ</a>
           </nav>
           <div className={s.actions}>
@@ -213,31 +204,10 @@ export default async function LandingPage() {
         </div>
       </header>
       <main>
-        <section className={s.hero}>
+        <section className={`${s.hero} dark bc-bottle`}>
           <div className={s.wrap}>
             <div className={s.copy}>
-              <div className={s.eyebrow}>
-                <i />
-                {c("Społeczność twórców", "Creator community")}
-              </div>
-              <h1>
-                {c("Znajdź ludzi do", "Find people for")}
-                <br />
-                {c("swojego ", "your next ")}
-                <span>
-                  {c("projektu.", "project.")}
-                  <svg
-                    viewBox="0 0 300 25"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M3 19Q112 -6 296 12Q161 8 20 24Z"
-                      fill="currentColor"
-                    />
-                  </svg>
-                </span>
-              </h1>
+              <h1>{c("Znajdź ludzi do swojego projektu", "Find people for your next project")}</h1>
               <p>
                 {c(
                   "Zbierz zespół do swojego pomysłu lub dołącz do projektu, w którym przydadzą się Twoje umiejętności. Po godzinach albo za wynagrodzeniem.",
@@ -255,7 +225,7 @@ export default async function LandingPage() {
                 </Link>
               </div>
             </div>
-            <CrewMap />
+            <CrewMap en={en} />
           </div>
         </section>
         <section className={s.wrap} id="live">
@@ -299,13 +269,12 @@ export default async function LandingPage() {
           <div className={s.wrap}>
             <h2>{c("Jak to działa?", "How does it work?")}</h2>
             <div className={s.steps}>
-              {steps.map(({ icon: Icon, title, text }, i) => (
+              {steps.map(({ title, text }, i) => (
                 <article key={title}>
-                  <div>
-                    <Icon size={24} />
-                  </div>
-                  <small>0{i + 1}</small>
-                  <h3>{title}</h3>
+                  <StepBlocks filled={[1, 3, 4][i]} />
+                  <h3>
+                    {i + 1}. {title}
+                  </h3>
                   <p>{text}</p>
                 </article>
               ))}
@@ -337,7 +306,7 @@ export default async function LandingPage() {
           <div className={s.wrap}>
             <h2>
               {c(
-                "Kogo brakuje w Twojej ekipie?",
+                "Kogo brakuje w\u00a0Twojej ekipie?",
                 "Who’s missing from your team?",
               )}
             </h2>
@@ -348,10 +317,13 @@ export default async function LandingPage() {
           </div>
         </div>
       </main>
-      <footer className="border-t border-[var(--bc-line)]">
-        <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-4 px-5 py-7 text-[12px] text-[var(--bc-faint)] sm:flex-row sm:items-center sm:px-8 lg:px-10">
-          <p>© {new Date().getFullYear()} Buildcreww</p>
-          <div className="flex flex-wrap items-center gap-5">
+      <footer className="dark bc-bottle">
+        <div className="mx-auto flex w-[min(1180px,90%)] flex-col justify-between gap-6 py-10 text-[14px] text-[var(--bc-muted)] sm:flex-row sm:items-start">
+          <div className="space-y-2">
+            <Brand />
+            <p>© {new Date().getFullYear()} Buildcreww</p>
+          </div>
+          <div className="flex max-w-[640px] flex-wrap items-center gap-x-6 gap-y-3 sm:justify-end">
             <LanguageSwitcher compact />
             <Link href="/explore/projects" className="hover:underline">
               {c("Projekty", "Projects")}

@@ -1,13 +1,6 @@
-import { CodeXml, PenTool, Megaphone, MousePointer2 } from "lucide-react";
+import Link from "next/link";
+import { CodeXml, PenTool, Megaphone, Plus } from "lucide-react";
 import s from "./home.module.css";
-
-export function Mark() {
-  return (
-    <svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">
-      <path d="M5 10Q5 5 10 5H30V24Q30 30 24 30H5Z M34 5H59V14Q59 30 43 30H34Z M5 34H30V59H21Q5 59 5 43Z M34 34H59V54Q59 59 54 59H34Z" />
-    </svg>
-  );
-}
 
 function Face({ type }: { type: number }) {
   return (
@@ -82,48 +75,33 @@ function Face({ type }: { type: number }) {
   );
 }
 
-export function CrewMap() {
+/** The logo built out of people. Three seats are taken, the fourth is yours. */
+export function CrewMap({ en, href = "/signup" }: { en: boolean; href?: string }) {
   return (
-    <div className={s.map} aria-hidden="true">
-      <svg className={s.routes} viewBox="0 0 560 440" fill="none">
-        <g
-          stroke="currentColor"
-          strokeDasharray="5 7"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        >
-          <path d="M127 110C220 58 271 99 278 190M321 213C425 220 342 113 449 140M259 254C267 338 193 270 172 349" />
-          <path
-            d="M98 154Q28 244 112 307M245 369Q435 435 468 225"
-            opacity=".38"
-          />
-        </g>
-        <g fill="currentColor">
-          <path d="M343 46Q345 66 362 68Q345 70 343 88Q341 70 324 68Q341 66 343 46M69 258Q70 271 82 272Q70 273 69 286Q68 273 56 272Q68 271 69 258M413 284Q416 310 438 313Q416 316 413 342Q410 316 388 313Q410 310 413 284" />
-          <circle cx="211" cy="90" r="4" />
-          <circle cx="464" cy="256" r="4" />
-        </g>
-        <path
-          d="M26 101l20 6M37 73l15 12M503 68l-8 15M524 89l-16 7M310 377l9 15M333 368l16 11"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-      </svg>
-      <div className={s.center}>
-        <Mark />
-      </div>
+    <div className={s.crew}>
       {[CodeXml, PenTool, Megaphone].map((Icon, i) => (
-        <div className={s.node} key={i}>
-          <div className={s.face}>
-            <Face type={i} />
-          </div>
+        <div className={s.seat} key={i} aria-hidden="true">
+          <Face type={i} />
           <span>
-            <MousePointer2 size={26} fill="currentColor" />
-            <Icon size={16} />
+            <Icon size={18} />
             {["Frontend", "Design", "Marketing"][i]}
           </span>
         </div>
+      ))}
+      <Link href={href} className={s.free}>
+        <Plus aria-hidden="true" />
+        <strong>{en ? "Your seat" : "Twoje miejsce"}</strong>
+      </Link>
+    </div>
+  );
+}
+
+/** Three frames of the same mark: one person, a team forming, a complete crew. */
+export function StepBlocks({ filled }: { filled: number }) {
+  return (
+    <div className={s.stepBlocks} aria-hidden="true">
+      {[1, 2, 3, 4].map((n) => (
+        <i key={n} className={n <= filled ? `bc-b${n} bc-c${n}` : `bc-b${n} bc-free`} />
       ))}
     </div>
   );

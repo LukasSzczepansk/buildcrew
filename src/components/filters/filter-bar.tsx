@@ -50,7 +50,7 @@ export function FilterBar({ filters, showSearch, searchPlaceholder }: { filters:
   }
 
   return (
-    <div className="border-y border-[var(--bc-line)] py-3">
+    <div className="py-1">
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
         {showSearch ? (
           <div className="relative w-full xl:max-w-[340px]">

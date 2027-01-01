@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Plus, Rocket } from "lucide-react";
+import { Plus, Rocket, Trophy } from "lucide-react";
 import { LaunchListItem } from "@/components/launches/launch-list-item";
 import { Button } from "@/components/ui/button";
 import { Topbar } from "@/components/layout/topbar";
@@ -60,6 +60,7 @@ export default async function LaunchesPage({ searchParams }: { searchParams: Pro
           }
         />
       ) : null}
+      <Link href="/cup" className="mb-5 flex items-center justify-between gap-3 dark bc-bottle rounded-[var(--bc-radius-lg)] px-5 py-4 font-[family-name:var(--bc-font-display)] text-[18px] font-bold"><span className="flex items-center gap-3"><Trophy className="h-5 w-5 text-[var(--bc-gold)]" aria-hidden="true" />{en ? "App Championships 2027" : "Mistrzostwa Polski Aplikacji 2027"}</span><span className="hidden text-[14px] font-medium text-[var(--bc-lime)] sm:inline">{en ? "Go to the cup" : "Zobacz turniej"}</span></Link>
       <div>
         <div className={`flex flex-wrap items-start justify-between gap-5 ${user ? "justify-end" : ""}`}>
           {!user ? (
@@ -117,7 +118,7 @@ export default async function LaunchesPage({ searchParams }: { searchParams: Pro
           <section>
             <div className="border-b border-[var(--bc-line)] py-12 sm:py-14">
               <div className="mx-auto max-w-[640px] rounded-[16px] border border-[var(--bc-line)] bg-[var(--bc-surface-subtle)] px-6 py-8 text-center sm:px-8">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[var(--bc-line)] bg-[var(--bc-surface)] text-[var(--bc-accent-strong)]">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[var(--bc-line)] bg-[var(--bc-surface)] text-[var(--bc-accent-ink)]">
                   <Rocket className="h-6 w-6" />
                 </div>
                 <h2 className="mt-4 text-[24px] font-semibold tracking-[-0.03em] text-[var(--bc-ink)]">

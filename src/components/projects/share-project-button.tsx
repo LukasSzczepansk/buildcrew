@@ -80,7 +80,7 @@ export function ShareProjectButton({
 
   async function copyEmbedCode() {
     const embedUrl = `${window.location.origin}/embed/projects/${projectId}`;
-    const snippet = `<iframe src="${embedUrl}" width="360" height="180" style="border:1px solid #DADAD3;border-radius:8px" loading="lazy" title="${projectName} - BuildCrew"></iframe>`;
+    const snippet = `<iframe src="${embedUrl}" width="360" height="180" style="border:1px solid #d8e0d4;border-radius:8px" loading="lazy" title="${projectName} - BuildCrew"></iframe>`;
     try {
       await navigator.clipboard.writeText(snippet);
       setCopied("embed");
@@ -138,7 +138,7 @@ export function ShareProjectButton({
         <div className="px-5 py-5 sm:px-6">
           {openRoles.length > 0 ? (
             <div className="mb-5 border-b border-[var(--bc-line)] pb-5">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{copy("Typ udostępnienia", "Share type")}</p>
+              <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{copy("Typ udostępnienia", "Share type")}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <ModeButton active={mode.type === "project"} onClick={() => setMode({ type: "project" })}>
                   {copy("Cały projekt", "Whole project")}
@@ -169,7 +169,7 @@ export function ShareProjectButton({
 
           <div className="mt-5 grid gap-5 sm:grid-cols-[minmax(0,1fr)_240px]">
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{copy("Udostępnij", "Share")}</p>
+              <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{copy("Udostępnij", "Share")}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <Button type="button" size="sm" onClick={() => openShareWindow("facebook")}>Facebook</Button>
                 <Button type="button" size="sm" variant="outline" onClick={() => openShareWindow("linkedin")}>LinkedIn</Button>
@@ -190,7 +190,7 @@ export function ShareProjectButton({
             </div>
 
             <div className="border-t border-[var(--bc-line)] pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-faint)]">{copy("Link i grafika", "Link and image")}</p>
+              <p className="text-[12px] font-semibold text-[var(--bc-faint)]">{copy("Link i grafika", "Link and image")}</p>
               <div className="mt-2 space-y-2">
                 <Button type="button" variant="outline" size="sm" className="w-full justify-start" onClick={() => copyShare("link")}>
                   {copied === "link" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}

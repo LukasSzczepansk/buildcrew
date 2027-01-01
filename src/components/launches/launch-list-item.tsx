@@ -1,3 +1,4 @@
+import { tone } from "@/components/blocks";
 import Link from "next/link";
 import { Clock3, MessageCircle } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
@@ -52,7 +53,7 @@ export function LaunchListItem({ item, locale, canVote, rank }: { item: Item; lo
   return (
     <article className="bc-lift group rounded-[var(--bc-radius-lg)] border border-[var(--bc-line)] bg-[var(--bc-surface)] p-4 shadow-[var(--bc-shadow-xs)] sm:p-5">
       {rank === 1 ? (
-        <p className="mb-3 inline-flex rounded-full bg-[var(--bc-accent)] px-2.5 py-0.5 text-[12px] font-semibold text-[#1c1b17]">
+        <p className="mb-3 inline-flex rounded-full bg-[var(--bc-accent)] px-2.5 py-0.5 text-[12px] font-semibold text-[#0f3d2e]">
           {en ? "#1 this week" : "#1 tego tygodnia"}
         </p>
       ) : null}
@@ -60,7 +61,7 @@ export function LaunchListItem({ item, locale, canVote, rank }: { item: Item; lo
       <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-[168px_minmax(0,1fr)_auto] md:items-center md:gap-5">
         <Link
           href={href}
-          className="block overflow-hidden rounded-[var(--bc-radius)] border border-[var(--bc-line)] bg-[var(--bc-surface-2)]"
+          className="block overflow-hidden rounded-[var(--bc-radius)] rounded-br-[36px] bg-[var(--bc-surface-2)]"
         >
           {item.coverImage ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -71,8 +72,8 @@ export function LaunchListItem({ item, locale, canVote, rank }: { item: Item; lo
               className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
             />
           ) : (
-            <div className="grid aspect-[16/10] place-items-center text-[24px] font-semibold tracking-[-0.04em] text-[var(--bc-faint)]">
-              {item.title.slice(0, 2).toUpperCase()}
+            <div className={`bc-c${tone(item.title)} grid aspect-[16/10] place-items-center font-[family-name:var(--bc-font-display)] text-[40px] font-extrabold`}>
+              {item.title.slice(0, 2)}
             </div>
           )}
         </Link>
@@ -106,7 +107,7 @@ export function LaunchListItem({ item, locale, canVote, rank }: { item: Item; lo
 
           <div className="mt-3 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 text-[12px] text-[var(--bc-faint)]">
             <div className="flex min-w-0 items-center gap-2">
-              <Avatar username={item.username} seed={item.avatarEmoji || item.creatorId} size="sm" className="h-5 w-5 text-[10px]" />
+              <Avatar username={item.username} seed={item.avatarEmoji || item.creatorId} size="sm" className="h-5 w-5 text-[12px]" />
               {authorHref ? (
                 <Link href={authorHref} className="truncate hover:text-[var(--bc-ink)] hover:underline">
                   {item.username}

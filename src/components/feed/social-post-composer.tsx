@@ -103,7 +103,7 @@ export function SocialPostComposer({
                 type="button"
                 disabled={disabled}
                 onClick={() => choose(option.kind)}
-                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[var(--bc-radius)] border border-transparent px-2.5 text-[11px] font-medium text-[var(--bc-muted)] transition-colors hover:border-[var(--bc-line)] hover:bg-[var(--bc-surface-subtle)] hover:text-[var(--bc-ink)] disabled:cursor-not-allowed disabled:opacity-35 sm:text-[12px]"
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[var(--bc-radius)] border border-transparent px-2.5 text-[12px] font-medium text-[var(--bc-muted)] transition-colors hover:border-[var(--bc-line)] hover:bg-[var(--bc-surface-subtle)] hover:text-[var(--bc-ink)] disabled:cursor-not-allowed disabled:opacity-35 sm:text-[12px]"
               >
                 {option.icon}<span>{option.label}</span>
               </button>
@@ -116,7 +116,7 @@ export function SocialPostComposer({
         <div className="border-t border-[var(--bc-line)] px-4 py-4 sm:px-5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2">
-              <span className="rounded-full bg-[color-mix(in_srgb,var(--bc-accent)_15%,transparent)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--bc-accent-strong)]">
+              <span className="rounded-full bg-[color-mix(in_srgb,var(--bc-accent)_15%,transparent)] px-2.5 py-1 text-[12px] font-semibold text-[var(--bc-accent-ink)]">
                 {kind === "UPDATE" ? copy("Aktualizacja", "Update") : options.find((option) => option.kind === kind)?.label}
               </span>
             </div>
@@ -125,7 +125,7 @@ export function SocialPostComposer({
 
           {needsProject ? (
             <div className="mt-3 max-w-sm">
-              <label className="mb-1.5 block text-[11px] font-medium text-[var(--bc-muted)]">{copy("Projekt", "Project")}</label>
+              <label className="mb-1.5 block text-[12px] font-medium text-[var(--bc-muted)]">{copy("Projekt", "Project")}</label>
               <Select value={projectId} onValueChange={setProjectId}>
                 <SelectTrigger><SelectValue placeholder={copy("Wybierz projekt", "Choose a project")} /></SelectTrigger>
                 <SelectContent>{selectableProjects.map((project) => <SelectItem key={project.id} value={project.id}>{project.name}</SelectItem>)}</SelectContent>
@@ -135,7 +135,7 @@ export function SocialPostComposer({
 
           <Textarea className="mt-3 min-h-[104px] resize-none" value={body} maxLength={800} onChange={(event) => setBody(event.target.value)} placeholder={placeholder} autoFocus />
           <div className="mt-3 flex items-center justify-between gap-3">
-            <span className="text-[11px] text-[var(--bc-faint)]">{body.length}/800</span>
+            <span className="text-[12px] text-[var(--bc-faint)]">{body.length}/800</span>
             <div className="flex items-center gap-2">
               {projects.length && kind !== "UPDATE" ? <Button type="button" size="sm" variant="ghost" onClick={() => setKind("UPDATE")}><Megaphone className="h-3.5 w-3.5" />{copy("Aktualizacja projektu", "Project update")}</Button> : null}
               <Button size="sm" onClick={submit} disabled={pending || body.trim().length < 20 || (needsProject && !projectId)}>{pending ? copy("Publikowanie…", "Publishing…") : copy("Opublikuj", "Publish")}</Button>

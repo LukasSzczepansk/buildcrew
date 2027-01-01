@@ -34,7 +34,7 @@ export default async function AdminContentPage() {
                   </div>
                   <p className="mt-1 line-clamp-2 text-sm text-neutral-500">{q.description}</p>
                   <div className="mt-3 flex flex-wrap items-center gap-3 text-[13px] text-neutral-400">
-                    <span className="inline-flex items-center gap-1.5"><Avatar username={q.username ?? q.email ?? (en ? "User" : "Użytkownik")} seed={q.authorId} size="sm" className="h-6 w-6 text-[11px]" />{q.username ?? q.email ?? (en ? "User" : "Użytkownik")}</span>
+                    <span className="inline-flex items-center gap-1.5"><Avatar username={q.username ?? q.email ?? (en ? "User" : "Użytkownik")} seed={q.authorId} size="sm" className="h-6 w-6 text-[12px]" />{q.username ?? q.email ?? (en ? "User" : "Użytkownik")}</span>
                     <span><MessageCircle className="mr-1 inline h-3.5 w-3.5" />{q.answerCount} {en ? "answers" : "odpowiedzi"}</span>
                     <span>{q.createdAt.toLocaleString(en ? "en-US" : "pl-PL")}</span>
                   </div>

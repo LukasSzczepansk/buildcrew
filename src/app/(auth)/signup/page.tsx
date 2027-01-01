@@ -82,7 +82,7 @@ export default async function SignupPage({
   return (
     <div>
       <AnalyticsEvent name="signup_view" params={{ locale }} />
-      <h1 className="mb-1 text-2xl font-bold tracking-tight">{en ? "Join BuildCrew" : "Dołącz do BuildCrew"}</h1>
+      <h1 className="mb-1 text-[36px] font-bold leading-tight">{en ? "Join BuildCrew" : "Dołącz do BuildCrew"}</h1>
       <p className="mb-6 text-sm text-neutral-500">{en ? "Find people and build something together from scratch." : "Znajdź ludzi i zbudujcie coś razem od zera."}</p>
       <AuthForm
         mode="signup"

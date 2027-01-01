@@ -61,7 +61,7 @@ export default async function AdminActivityPage() {
                 <span className="font-semibold">{item.count}</span>
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-[var(--bc-surface-2)]">
-                <div className="h-full rounded-full bg-lime-600" style={{ width: `${Math.max(4, Math.round(item.count / max * 100))}%` }} />
+                <div className="h-full rounded-full bg-[var(--bc-accent-strong)]" style={{ width: `${Math.max(4, Math.round(item.count / max * 100))}%` }} />
               </div>
             </div>
           )) : <p className="py-8 text-center text-sm text-neutral-400">{en ? "No analytics events." : "Brak zdarzeń analitycznych."}</p>}

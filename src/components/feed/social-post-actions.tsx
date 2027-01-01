@@ -106,7 +106,7 @@ export function SocialPostActions({
         <ActionButton onClick={save} disabled={pending} active={saved} ariaLabel={saved ? copy("Usuń z zapisanych", "Remove saved") : copy("Zapisz", "Save")} icon={<Bookmark className="h-4 w-4" fill={saved ? "currentColor" : "none"} />} label={saved ? copy("Zapisano", "Saved") : copy("Zapisz", "Save")} />
         <a href={`/api/posts/${postId}/share-card`} download={`${postId}-buildcrew.png`} className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-[var(--bc-radius)] text-[var(--bc-faint)] transition-colors hover:bg-[var(--bc-surface-subtle)] hover:text-[var(--bc-ink)] sm:inline-flex" title={copy("Pobierz grafikę", "Download graphic")}><Download className="h-3.5 w-3.5" /></a>
         {canManage ? <button type="button" disabled={pending} onClick={remove} className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-[var(--bc-radius)] text-[var(--bc-faint)] transition-colors hover:bg-[var(--bc-surface-subtle)] hover:text-[var(--bc-danger)] sm:inline-flex" aria-label={copy("Usuń", "Delete")}><Trash2 className="h-3.5 w-3.5" /></button> : null}
-        {primaryHref && primaryLabel ? <Link href={primaryHref} className="ml-auto inline-flex h-8 shrink-0 items-center rounded-[var(--bc-radius)] border border-[var(--bc-accent-strong)] px-2.5 text-[11px] font-semibold text-[var(--bc-accent-strong)] transition-colors hover:bg-[color-mix(in_srgb,var(--bc-accent)_10%,transparent)] sm:h-9 sm:px-3.5 sm:text-[12px]">{primaryLabel}</Link> : null}
+        {primaryHref && primaryLabel ? <Link href={primaryHref} className="ml-auto inline-flex h-8 shrink-0 items-center rounded-[var(--bc-radius)] border border-[var(--bc-accent-strong)] px-2.5 text-[12px] font-semibold text-[var(--bc-accent-ink)] transition-colors hover:bg-[color-mix(in_srgb,var(--bc-accent)_10%,transparent)] sm:h-9 sm:px-3.5 sm:text-[12px]">{primaryLabel}</Link> : null}
       </div>
 
       {showComment ? (
@@ -137,7 +137,7 @@ function ActionButton({
   count?: number;
 }) {
   return (
-    <button type="button" onClick={onClick} disabled={disabled} aria-label={ariaLabel} className={`inline-flex h-8 min-w-8 shrink-0 items-center justify-center gap-1.5 rounded-[var(--bc-radius)] px-2 text-[11px] font-medium transition-colors hover:bg-[var(--bc-surface-subtle)] sm:px-2.5 sm:text-[12px] ${active ? "text-[var(--bc-accent-strong)]" : "text-[var(--bc-muted)] hover:text-[var(--bc-ink)]"}`}>
+    <button type="button" onClick={onClick} disabled={disabled} aria-label={ariaLabel} className={`inline-flex h-8 min-w-8 shrink-0 items-center justify-center gap-1.5 rounded-[var(--bc-radius)] px-2 text-[12px] font-medium transition-colors hover:bg-[var(--bc-surface-subtle)] sm:px-2.5 sm:text-[12px] ${active ? "text-[var(--bc-accent-ink)]" : "text-[var(--bc-muted)] hover:text-[var(--bc-ink)]"}`}>
       {icon}<span className="hidden md:inline">{label}</span>{typeof count === "number" && count > 0 ? <span>{count}</span> : null}
     </button>
   );

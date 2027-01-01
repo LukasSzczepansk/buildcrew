@@ -56,30 +56,30 @@ export default async function SprintApplyPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bc-canvas)] text-[var(--bc-ink)] dark:bg-[#11110f] dark:text-[#f4f4ef]">
-      <header className="border-b border-[var(--bc-line)] bg-[var(--bc-canvas)]/95 backdrop-blur dark:border-[#34342f] dark:bg-[#11110f]/95">
+    <div className="min-h-screen bg-[var(--bc-canvas)] text-[var(--bc-ink)] dark:bg-[#0c1f18] dark:text-[#f2f6ee]">
+      <header className="border-b border-[var(--bc-line)] bg-[var(--bc-canvas)]/95 backdrop-blur dark:border-[#1f5543] dark:bg-[#0c1f18]/95">
         <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-5 sm:px-8">
-          <Link href="/sprint" className="flex items-center gap-2 text-[17px] font-semibold tracking-[-0.02em]"><span className="h-4 w-[5px] bg-[#c8f169] ring-1 ring-black/10" />BuildCrew Sprint</Link>
+          <Link href="/sprint" className="flex items-center gap-2 text-[17px] font-semibold tracking-[-0.02em]"><span className="h-4 w-[5px] bg-[#c0f55d] ring-1 ring-black/10" />BuildCrew Sprint</Link>
           <div className="flex items-center gap-1.5"><LanguageSwitcher compact /><Button asChild variant="ghost" size="sm"><Link href="/sprint"><ArrowLeft className="h-4 w-4" /> {c("Wróć do Sprintu", "Back to Sprint")}</Link></Button></div>
         </div>
       </header>
 
       <main className="mx-auto max-w-[1120px] px-5 py-10 sm:px-8 sm:py-14">
         <div className="mb-8 max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#a8cf45] bg-[#c8f169] px-3 py-1 text-[12px] font-semibold text-neutral-950"><Rocket className="h-3.5 w-3.5" /> {c("Zgłoszenie do programu", "Program application")}</div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#93cc2b] bg-[#c0f55d] px-3 py-1 text-[12px] font-semibold text-neutral-950"><Rocket className="h-3.5 w-3.5" /> {c("Zgłoszenie do programu", "Program application")}</div>
           <h1 className="mt-5 text-[38px] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-[48px]">{participation?.applicationData ? c("Twoje zgłoszenie do Sprintu", "Your Sprint application") : c("Zgłoś się do BuildCrew Sprint", "Apply to BuildCrew Sprint")}</h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-7 text-neutral-600 dark:text-neutral-300">{c("4 krótkie kroki. Powiedz nam, co potrafisz, ile masz czasu i czego chcesz zbudować. Na tej podstawie BuildCrew pomoże dobrać Ci osoby do Crew.", "Four short steps. Tell us what you can do, how much time you have and what you want to build. BuildCrew will use that to help match your Crew.")}</p>
         </div>
 
         {!activeSprint ? (
           <Card className="max-w-2xl border-[#b9d56e] bg-[#f2f8df] p-6 sm:p-8 dark:border-lime-500/30 dark:bg-lime-400/5">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#c8f169] text-neutral-950"><LockKeyhole className="h-5 w-5" /></div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#c0f55d] text-neutral-950"><LockKeyhole className="h-5 w-5" /></div>
             <h2 className="mt-5 text-2xl font-semibold">{c("Formularz jest gotowy - trzeba tylko uruchomić edycję Sprintu", "The form is ready - a Sprint edition just needs to be launched")}</h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-neutral-600 dark:text-neutral-300">{c("Nie ma teraz edycji ze statusem OPEN lub BUILDING. Gdy Sprint zostanie uruchomiony, formularz pojawi się tutaj automatycznie.", "There is currently no Sprint with OPEN or BUILDING status. Once a Sprint is launched, the application form will appear here automatically.")}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {canLaunchSprint ? (
                 <form action={launchDefaultSprintFromForm}>
-                  <Button type="submit" size="lg" className="bg-[#c8f169] text-neutral-950 hover:bg-[#b8df5b]">{c("Uruchom Sprint #1 i otwórz formularz", "Launch Sprint #1 and open the form")}</Button>
+                  <Button type="submit" size="lg" className="bg-[#c0f55d] text-neutral-950 hover:bg-[#aee648]">{c("Uruchom Sprint #1 i otwórz formularz", "Launch Sprint #1 and open the form")}</Button>
                 </form>
               ) : (
                 <Button asChild size="lg"><Link href="/sprint">{c("Wróć do Sprintu", "Back to Sprint")}</Link></Button>
@@ -106,8 +106,8 @@ export default async function SprintApplyPage() {
               {participation ? (
                 <Card className="mt-5 p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div><p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">Status zgłoszenia</p><h2 className="mt-2 text-lg font-semibold">{participantStatusLabel(participation.participantStatus)}</h2>{participation.adminNote ? <p className="mt-2 text-sm leading-6 text-neutral-500">{participation.adminNote}</p> : null}</div>
-                    <span className="rounded-full bg-[#eef6d6] px-3 py-1 text-xs font-semibold text-[#66820f] dark:bg-lime-400/10 dark:text-lime-300">{participation.participantStatus}</span>
+                    <div><p className="text-[12px] font-semibold text-neutral-400">Status zgłoszenia</p><h2 className="mt-2 text-lg font-semibold">{participantStatusLabel(participation.participantStatus)}</h2>{participation.adminNote ? <p className="mt-2 text-sm leading-6 text-neutral-500">{participation.adminNote}</p> : null}</div>
+                    <span className="rounded-full bg-[#eefbd3] px-3 py-1 text-xs font-semibold text-[#3f6212] dark:bg-lime-400/10 dark:text-lime-300">{participation.participantStatus}</span>
                   </div>
                 </Card>
               ) : null}
@@ -116,21 +116,21 @@ export default async function SprintApplyPage() {
 
               {announcements.length ? (
                 <Card className="mt-5 p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">Ogłoszenia Sprintu</p>
+                  <p className="text-[12px] font-semibold text-neutral-400">Ogłoszenia Sprintu</p>
                   <div className="mt-3 divide-y divide-[var(--bc-line)]">{announcements.slice(0, 4).map((announcement) => <div key={announcement.id} className="py-3 first:pt-0 last:pb-0"><p className="text-sm font-semibold">{announcement.title}</p><p className="mt-1 text-sm leading-6 text-neutral-500">{announcement.body}</p></div>)}</div>
                 </Card>
               ) : null}
 
               {participation?.mode === "FIND_CREW" && participation.applicationData ? (
                 <div className="mt-8">
-                  <div className="mb-4"><p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-neutral-400">Crew matching</p><h2 className="mt-1 text-[24px] font-semibold tracking-[-0.02em]">{c("Najlepsze dopasowania", "Best matches")}</h2></div>
+                  <div className="mb-4"><p className="text-[12px] font-semibold text-neutral-400">Crew matching</p><h2 className="mt-1 text-[24px] font-semibold tracking-[-0.02em]">{c("Najlepsze dopasowania", "Best matches")}</h2></div>
                   {matches.length ? <div className="grid gap-3 sm:grid-cols-2">{matches.slice(0, 6).map((item) => <ChallengeMatchCard key={item.profile.userId} challengeId={activeSprint.id} candidate={{ userId: item.profile.userId, username: item.profile.username, avatarEmoji: item.profile.avatarEmoji, role: item.profile.role, score: item.score, reasons: item.reasons }} />)}</div> : <Card className="p-5 text-sm leading-6 text-neutral-500">{c("Zgłoszenie jest zapisane. Gdy dołączą kolejne osoby, rekomendacje Crew pojawią się tutaj automatycznie.", "Your application is saved. As more people join, Crew recommendations will appear here automatically.")}</Card>}
                 </div>
               ) : null}
             </div>
 
             <Card className="sticky top-6 p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-400">{activeSprint.title}</p>
+              <p className="text-[12px] font-semibold text-neutral-400">{activeSprint.title}</p>
               <h2 className="mt-3 text-lg font-semibold">{c("Co dzieje się po zgłoszeniu?", "What happens after you apply?")}</h2>
               <ol className="mt-5 space-y-4 text-sm">
                 <MiniStep number="1" text={c("Zapisujemy Twoją rolę, stack i dostępność.", "We save your role, stack and availability.")} />
@@ -152,7 +152,7 @@ function GateCard({ icon: Icon, title, text, href, action, secondaryHref, second
 }
 
 function MiniStep({ number, text }: { number: string; text: string }) {
-  return <li className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1c1b17] text-[11px] font-semibold text-white dark:bg-[#c8f169] dark:text-neutral-950">{number}</span><span className="pt-0.5 leading-5 text-neutral-600 dark:text-neutral-300">{text}</span></li>;
+  return <li className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0f3d2e] text-[12px] font-semibold text-white dark:bg-[#c0f55d] dark:text-neutral-950">{number}</span><span className="pt-0.5 leading-5 text-neutral-600 dark:text-neutral-300">{text}</span></li>;
 }
 
 function participantStatusLabel(status: string) {

@@ -1,3 +1,4 @@
+import { Brand } from "@/components/brand";
 import {termsText,notice} from "@/lib/terms"
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -167,12 +168,9 @@ export default async function PublicProjectPage({
   return (
     <div className="min-h-screen bg-[var(--bc-surface-subtle)]">
       <JsonLd data={structuredData} />
-      <header className="border-b border-[var(--bc-line)] bg-white/90 backdrop-blur dark:bg-neutral-950/90">
+      <header className="border-b border-[var(--bc-line)] bg-[var(--bc-surface)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-            <span className="h-5 w-1 bg-[#C8F169]" aria-hidden="true" />
-            BuildCrew
-          </Link>
+          <Brand compact />
           <div className="flex items-center gap-2">
             <LanguageSwitcher compact />
             {user ? (
@@ -191,7 +189,7 @@ export default async function PublicProjectPage({
         <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
           <div className="space-y-6">
             <Card className="overflow-hidden p-0">
-              <div className="border-b border-neutral-100 bg-[#f7f7f3] p-7 dark:border-neutral-800 dark:bg-neutral-950 sm:p-9">
+              <div className="border-b border-neutral-100 bg-[var(--bc-canvas)] p-7 dark:border-neutral-800 dark:bg-neutral-950 sm:p-9">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="secondary">{labels.stages[project.stage]}</Badge>
                   {project.lifecycleStatus === "COMPLETED" ? <Badge variant="success">{en ? "Completed" : "Ukończony"}</Badge> : project.lifecycleStatus === "PAUSED" ? <Badge variant="outline">{en ? "Paused" : "Wstrzymany"}</Badge> : null}
@@ -204,8 +202,8 @@ export default async function PublicProjectPage({
                   {project.technologies.map((technology) => <Badge key={technology} variant="outline">{technology}</Badge>)}
                 </div>
                 {requestedRole ? (
-                  <div className="mt-6 border-l-[3px] border-[#C8F169] bg-white/70 px-4 py-3 dark:bg-neutral-900/60">
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-neutral-500">{en ? "Role invitation" : "Zaproszenie do roli"}</p>
+                  <div className="mt-6 border-l-[3px] border-[#c0f55d] bg-white/70 px-4 py-3 dark:bg-neutral-900/60">
+                    <p className="text-[12px] font-semibold text-neutral-500">{en ? "Role invitation" : "Zaproszenie do roli"}</p>
                     <p className="mt-1 text-[16px] font-semibold">{en ? "Looking for" : "Szukamy"}: {requestedRoleLabel}</p>
                     <p className="mt-1 text-sm leading-6 text-neutral-600 dark:text-neutral-300">
                       {requestedRole.description || (en ? "This role is still open. See the project, meet the team and message the owner on BuildCrew." : "Ta rola jest nadal otwarta. Zobacz projekt i zespół, a potem skontaktuj się z właścicielem na BuildCrew.")}
@@ -224,23 +222,23 @@ export default async function PublicProjectPage({
               </div>
               <div className="p-7 sm:p-9">
                 <h2 className="text-lg font-semibold">{en ? "About the project" : "O projekcie"}</h2>
-                {project.lifecycleStatus === "COMPLETED" && project.outcome ? <div className="mt-3 border-l-[3px] border-[#C8F169] pl-4"><p className="text-[13px] font-semibold uppercase tracking-wide text-neutral-400">{en ? "Result" : "Rezultat"}</p><p className="mt-1 text-sm leading-6 text-neutral-800 dark:text-neutral-200">{project.outcome}</p></div> : null}
+                {project.lifecycleStatus === "COMPLETED" && project.outcome ? <div className="mt-3 border-l-[3px] border-[#c0f55d] pl-4"><p className="text-[13px] font-semibold text-neutral-400">{en ? "Result" : "Rezultat"}</p><p className="mt-1 text-sm leading-6 text-neutral-800 dark:text-neutral-200">{project.outcome}</p></div> : null}
                 <p className="mt-4 whitespace-pre-line leading-7 text-neutral-600 dark:text-neutral-300">{project.description}</p>
                 {project.goal ? (
-                  <div className="mt-6 border-l-2 border-[#C8F169] pl-4">
-                    <p className="text-[13px] font-semibold uppercase tracking-wide text-neutral-400">{en ? "Next goal" : "Najbliższy cel"}</p>
+                  <div className="mt-6 border-l-2 border-[#c0f55d] pl-4">
+                    <p className="text-[13px] font-semibold text-neutral-400">{en ? "Next goal" : "Najbliższy cel"}</p>
                     <p className="mt-1 text-sm leading-6">{project.goal}</p>
                   </div>
                 ) : null}
                 {project.existingAssets.length ? (
                   <div className="mt-6">
-                    <p className="text-[13px] font-semibold uppercase tracking-wide text-neutral-400">{en ? "What already exists" : "Co już istnieje"}</p>
+                    <p className="text-[13px] font-semibold text-neutral-400">{en ? "What already exists" : "Co już istnieje"}</p>
                     <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">{project.existingAssets.map((item) => labels.projectAssets[item]).join(" · ")}</p>
                   </div>
                 ) : null}
                 {project.ownerContribution ? (
                   <div className="mt-6 rounded-lg bg-[var(--bc-surface-subtle)] p-4">
-                    <p className="text-[13px] font-semibold uppercase tracking-wide text-neutral-400">{en ? "What the project owner brings" : "Co wnosi autor pomysłu"}</p>
+                    <p className="text-[13px] font-semibold text-neutral-400">{en ? "What the project owner brings" : "Co wnosi autor pomysłu"}</p>
                     <p className="mt-1 text-sm">{project.ownerContribution}</p>
                   </div>
                 ) : null}
@@ -251,7 +249,7 @@ export default async function PublicProjectPage({
               <Card className="p-7 sm:p-8">
                 <div className="mb-4"><h2 className="text-lg font-semibold">{en ? "Project updates" : "Aktualizacje projektu"}</h2><p className="mt-1 text-sm text-neutral-500">{en ? "A short record of real progress, not a marketing feed." : "Krótka historia realnego postępu, a nie marketingowy feed."}</p></div>
                 <div className="divide-y divide-neutral-200 border-y border-[var(--bc-line)] dark:divide-neutral-800">
-                  {updates.map((update) => <div key={update.id} className="grid gap-2 py-4 sm:grid-cols-[110px_minmax(0,1fr)]"><div><p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-400">{en ? ({ PROGRESS: "Progress", ROLE: "Team", MILESTONE: "Milestone", LAUNCH: "Launch" } as const)[update.kind] : PROJECT_UPDATE_KIND_LABELS[update.kind]}</p><p className="mt-1 text-[11px] text-neutral-400">{update.createdAt.toLocaleDateString(en ? "en-US" : "pl-PL", { day: "2-digit", month: "short" })}</p></div><div><p className="text-sm leading-6 text-neutral-700 dark:text-neutral-300">{update.body}</p><p className="mt-1 text-[13px] text-neutral-400">{update.username}</p></div></div>)}
+                  {updates.map((update) => <div key={update.id} className="grid gap-2 py-4 sm:grid-cols-[110px_minmax(0,1fr)]"><div><p className="text-[12px] font-semibold text-neutral-400">{en ? ({ PROGRESS: "Progress", ROLE: "Team", MILESTONE: "Milestone", LAUNCH: "Launch" } as const)[update.kind] : PROJECT_UPDATE_KIND_LABELS[update.kind]}</p><p className="mt-1 text-[12px] text-neutral-400">{update.createdAt.toLocaleDateString(en ? "en-US" : "pl-PL", { day: "2-digit", month: "short" })}</p></div><div><p className="text-sm leading-6 text-neutral-700 dark:text-neutral-300">{update.body}</p><p className="mt-1 text-[13px] text-neutral-400">{update.username}</p></div></div>)}
                 </div>
               </Card>
             ) : null}
@@ -264,7 +262,7 @@ export default async function PublicProjectPage({
               {project.lifecycleStatus !== "COMPLETED" && project.roles.length ? (
                 <div className="space-y-3">
                   {project.roles.map((role) => (
-                    <div key={role.id} className={`flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between ${requestedRole?.id === role.id ? "border-[#b6dc55] bg-[#C8F169]/10" : "border-[var(--bc-line)]"}`}>
+                    <div key={role.id} className={`flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between ${requestedRole?.id === role.id ? "border-[#93cc2b] bg-[#c0f55d]/10" : "border-[var(--bc-line)]"}`}>
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
                           <div><p className="font-medium">{labels.roles[role.roleType]}</p><strong>{termsText(role.terms,en)}</strong><p className="text-xs">{notice(en)}</p></div>
@@ -284,7 +282,7 @@ export default async function PublicProjectPage({
 
           <aside className="space-y-6">
             <Card className="p-6">
-              <p className="text-[13px] font-semibold uppercase tracking-wide text-neutral-400">{en ? "Details" : "Szczegóły"}</p>
+              <p className="text-[13px] font-semibold text-neutral-400">{en ? "Details" : "Szczegóły"}</p>
               <dl className="mt-3 space-y-3 text-sm">
                 <PublicDetail label={en ? "Status" : "Status"} value={project.lifecycleStatus === "COMPLETED" ? (en ? "Completed" : "Ukończony") : project.lifecycleStatus === "PAUSED" ? (en ? "Paused" : "Wstrzymany") : (en ? "Active" : "Aktywny")} />
                 {project.projectType ? <PublicDetail label={en ? "Type" : "Typ"} value={labels.projectTypes[project.projectType]} /> : null}
@@ -299,7 +297,7 @@ export default async function PublicProjectPage({
                 {project.duration ? <PublicDetail label={en ? "Horizon" : "Horyzont"} value={labels.durations[project.duration]} /> : null}
               </dl>
               {project.needs.length ? <div className="mt-5 border-t border-[var(--bc-line)] pt-4">
-                <p className="text-[13px] font-semibold uppercase tracking-wide text-neutral-400">{en ? "Looking for" : "Szukamy"}</p>
+                <p className="text-[13px] font-semibold text-neutral-400">{en ? "Looking for" : "Szukamy"}</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">{project.needs.map((need) => <Badge key={need} variant="outline">{intl.needs[need]}</Badge>)}</div>
                 {project.needs.includes("FUNDING") ? <div className="mt-3 space-y-1 text-[12px] leading-5 text-neutral-500">
                   {project.fundingStage ? <p>{intl.fundingStage[project.fundingStage]}</p> : null}
@@ -310,7 +308,7 @@ export default async function PublicProjectPage({
 
               {project.repositoryUrl || project.demoUrl || project.designUrl || project.docsUrl ? (
                 <div className="mt-5 border-t border-[var(--bc-line)] pt-4">
-                  <p className="text-[13px] font-semibold uppercase tracking-wide text-neutral-400">{en ? "Links" : "Linki"}</p>
+                  <p className="text-[13px] font-semibold text-neutral-400">{en ? "Links" : "Linki"}</p>
                   <div className="mt-2 space-y-2 text-sm">
                     {project.repositoryUrl ? <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"><span>{en ? "Repository" : "Repozytorium"}</span><ExternalLink className="h-3.5 w-3.5" /></a> : null}
                     {project.demoUrl ? <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"><span>Demo / landing</span><ExternalLink className="h-3.5 w-3.5" /></a> : null}
@@ -322,7 +320,7 @@ export default async function PublicProjectPage({
             </Card>
 
             <Card className="p-6">
-              <p className="text-[13px] font-semibold uppercase tracking-wide text-neutral-400">{en ? "Project owner" : "Autor projektu"}</p>
+              <p className="text-[13px] font-semibold text-neutral-400">{en ? "Project owner" : "Autor projektu"}</p>
               <div className="mt-3 flex items-center gap-3">
                 <Avatar username={project.owner?.username ?? "Builder"} seed={project.owner?.userId ?? project.ownerId} />
                 <div>
@@ -334,7 +332,7 @@ export default async function PublicProjectPage({
 
             {project.members.length ? (
               <Card className="p-6">
-                <p className="text-[13px] font-semibold uppercase tracking-wide text-neutral-400">{en ? "Team" : "Zespół"}</p>
+                <p className="text-[13px] font-semibold text-neutral-400">{en ? "Team" : "Zespół"}</p>
                 <div className="mt-3 space-y-3">
                   {project.members.slice(0, 8).map((member) => (
                     <div key={member.userId} className="flex items-center gap-3">
