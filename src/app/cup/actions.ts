@@ -4,6 +4,36 @@ import { pool } from "@/db";
 import { getVerifiedCurrentUser, isAdmin } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { play, Rule } from "./engine";
+import { readImages } from "./images";
+
+/** Entry form. Returns an error code instead of redirecting, so nothing typed is lost. */
+export async function enter(f: FormData): Promise<{ error: string } | undefined> {
+  const u = await getVerifiedCurrentUser();
+  if (!u || u.isSuspended) redirect("/login?next=/cup/zglos");
+  const act = f.get("act");
+  if (act !== "join" && act !== "edit") return { error: "error" };
+  if (await enforceUserRateLimit("cup27-entry", u.id, 20, 600))
+    return { error: "rate" };
+  const images = await readImages(f.getAll("image"));
+  if (!images) return { error: "image" };
+  const db = await pool.connect();
+  try {
+    await db.query("begin");
+    await play(db, u.id, false, f, images);
+    await db.query("commit");
+  } catch (err) {
+    await db.query("rollback");
+    if (err instanceof Rule) return { error: err.message };
+    const code = (err as { code?: string }).code;
+    if (code === "23505") return { error: "duplicate" };
+    console.error("Cup entry failed", code);
+    return { error: "error" };
+  } finally {
+    db.release();
+  }
+  redirect("/cup?tab=home&msg=" + (act === "join" ? "joined" : "edited"));
+}
+
 export async function submit(f: FormData) {
   const u = await getVerifiedCurrentUser();
   if (!u || u.isSuspended) redirect("/login?next=/cup");
@@ -33,7 +63,8 @@ export async function submit(f: FormData) {
       redirect("/cup?msg=error");
   }
   const db = await pool.connect();
-  let result = "ok";
+  const act = f.get("act");
+  let result = act === "leave" ? "left" : "ok";
   try {
     await db.query("begin");
     await play(db, u.id, isAdmin(u.email, u.systemRole), f);

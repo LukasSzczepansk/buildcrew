@@ -17,18 +17,25 @@ export type EventRow = {
   deadline: Date | null;
   jury: number | null;
 };
+/** A picture that is already saved (id) or a new one (base64 WebP). */
+export type Picture = { id: string; data?: never } | { id?: never; data: string };
+const CATEGORIES = ["SAAS", "AI", "WEB", "MOBILE", "GAMES", "DEVTOOLS", "EDUCATION", "OTHER"];
 export class Rule extends Error {}
-function check(ok: unknown): asserts ok {
-  if (!ok) throw new Rule();
+function check(ok: unknown, code = "error"): asserts ok {
+  if (!ok) throw new Rule(code);
 }
-function link(value: string) {
+function link(raw: string) {
+  // People type "myapp.com", so a missing scheme means https.
+  const value = raw.includes("://") ? raw : "https://" + raw;
   const u = URL.canParse(value) ? new URL(value) : null;
   check(
     u &&
       ["https:", "http:"].includes(u.protocol) &&
       !u.username &&
       !u.password &&
+      u.hostname.includes(".") &&
       value.length <= 2048,
+    "link",
   );
   return u.href;
 }
@@ -37,12 +44,13 @@ export async function play(
   user: string,
   admin: boolean,
   f: FormData,
+  images: Picture[] = [],
 ) {
   const val = (k: string) => String(f.get(k) ?? "").trim();
   const n = (k: string) => Number(val(k));
   const act = val("act"),
     id = n("id");
-  const staff = !["vote", "join", "pick", "comment"].includes(act);
+  const staff = !["vote", "join", "edit", "leave", "pick", "comment"].includes(act);
   if (staff) check(admin);
   const query = (sql: string, args: unknown[] = []) => db.query(sql, args);
   const one = async (sql: string, args: unknown[] = []) => {
@@ -53,7 +61,7 @@ export async function play(
   const e: EventRow = await one(
     "select * from cup27.event where id=1 for " + (staff ? "update" : "share"),
   );
-  check(e.phase === val("phase") && e.round === n("round"));
+  check(e.phase === val("phase") && e.round === n("round"), "closed");
   if (staff)
     await query(
       "insert into cup27.audit(actor,action,detail) values($1,$2,$3)",
@@ -70,31 +78,69 @@ export async function play(
   if (act === "open") {
     check(e.phase === "draft");
     await one("update cup27.event set phase='open'");
-  } else if (act === "join") {
+  } else if (act === "join" || act === "edit") {
+    const between = (k: string, min: number, max: number) =>
+      val(k).length >= min && val(k).length <= max;
+    check(e.phase === "open", "closed");
     check(
-      e.phase === "open" &&
-        val("pitch").length >= 10 &&
-        val("pitch").length <= 300 &&
-        val("tools").length > 0 &&
-        val("tools").length <= 150 &&
+      between("pitch", 10, 160) &&
+        between("about", 40, 2500) &&
+        between("hint", 0, 500) &&
+        between("tools", 1, 150) &&
+        CATEGORIES.includes(val("category")) &&
         val("accept") === "yes",
     );
-    const row = await one(
-      "select title,live_url from showcase_entries where id=$1 and creator_id=$2 and review_status='APPROVED' for share",
-      [val("launch"), user],
+    // Either a published launch, or just a name and a link.
+    const launch = val("launch") || null;
+    const row = launch
+      ? await one(
+          "select title,live_url,exists(select from showcase_images where entry_id=s.id) cover from showcase_entries s where id=$1 and creator_id=$2 and review_status='APPROVED' for share",
+          [launch, user],
+        )
+      : { title: val("title"), live_url: val("url"), cover: false };
+    check(launch || between("title", 2, 60));
+    check(images.length <= 5 && (images.length || row.cover), "image");
+    const fields = [
+      user,
+      launch,
+      row.title,
+      val("pitch"),
+      link(row.live_url),
+      val("tools"),
+      val("video") ? link(val("video")) : null,
+      val("about"),
+      val("hint"),
+      val("category"),
+    ];
+    const entry = (
+      await one(
+        act === "join"
+          ? "insert into cup27.entries(owner,launch,title,pitch,url,tools,video,about,hint,category) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) returning id"
+          : "update cup27.entries set launch=$2,title=$3,pitch=$4,url=$5,tools=$6,video=$7,about=$8,hint=$9,category=$10,status='pending' where owner=$1 and seed is null returning id",
+        fields,
+      )
+    ).id;
+    await query(
+      "delete from cup27.images where entry=$1 and id<>all($2::uuid[])",
+      [entry, images.flatMap((x) => x.id ?? [])],
     );
-    await one(
-      "insert into cup27.entries(owner,launch,title,pitch,url,tools,video) values($1,$2,$3,$4,$5,$6,$7)",
-      [
-        user,
-        val("launch"),
-        row.title,
-        val("pitch"),
-        link(row.live_url),
-        val("tools"),
-        val("video") ? link(val("video")) : null,
-      ],
-    );
+    for (const [sort, x] of images.entries()) {
+      const saved = x.id
+        ? await query(
+            "update cup27.images set sort=$1 where id=$2 and entry=$3",
+            [sort, x.id, entry],
+          )
+        : await query(
+            "insert into cup27.images(sort,data,entry) values($1,$2,$3)",
+            [sort, x.data, entry],
+          );
+      check(saved.rowCount === 1, "image");
+    }
+  } else if (act === "leave") {
+    check(e.phase === "open" && val("confirm") === "yes");
+    await one("delete from cup27.entries where owner=$1 and seed is null", [
+      user,
+    ]);
   } else if (act === "in" || act === "out") {
     check(e.phase === "open");
     await one("update cup27.entries set status=$1 where id=$2", [act, id]);
@@ -107,16 +153,17 @@ export async function play(
     );
     const entrants = (
       await query(
-        "select t.id,s.review_status,s.live_url,u.is_suspended,t.url from cup27.entries t left join showcase_entries s on s.id=t.launch left join users u on u.id=t.owner where t.status='in'",
+        "select t.id,t.launch,u.id as account,s.review_status,s.live_url,u.is_suspended,t.url from cup27.entries t left join showcase_entries s on s.id=t.launch left join users u on u.id=t.owner where t.status='in'",
       )
     ).rows;
     check(
       entrants.length === size &&
         entrants.every(
           (x) =>
-            x.review_status === "APPROVED" &&
+            x.account &&
             !x.is_suspended &&
-            link(x.live_url) === x.url,
+            (!x.launch ||
+              (x.review_status === "APPROVED" && link(x.live_url) === x.url)),
         ),
     );
     for (let i = size - 1; i > 0; i--) {

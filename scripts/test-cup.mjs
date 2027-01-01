@@ -9,7 +9,7 @@ const q = (sql, args) => db.query(sql, args);
 try {
   await q("begin");
   await q(
-    "create table users(id uuid primary key default gen_random_uuid(),is_suspended boolean default false); create table showcase_entries(id uuid primary key default gen_random_uuid(),title text,creator_id uuid,live_url text,review_status text default 'APPROVED')",
+    "create table users(id uuid primary key default gen_random_uuid(),is_suspended boolean default false); create table showcase_entries(id uuid primary key default gen_random_uuid(),title text,creator_id uuid,live_url text,review_status text default 'APPROVED'); create table showcase_images(entry_id uuid)",
   );
   const sql = readFileSync("database/cup2027.sql", "utf8").replace(
     /^BEGIN;|COMMIT;/gm,
@@ -23,7 +23,9 @@ try {
       "insert into users select gen_random_uuid() from generate_series(1,$1) returning id",
       [size],
     );
-    async function act(act, params = {}, index = 0, admin = true) {
+    const pic = { data: "UklGRg==" };
+    const about = "Dluzszy opis projektu, ktory ma ponad czterdziesci znakow.";
+    async function act(act, params = {}, index = 0, admin = true, images = [pic]) {
       const f = new FormData();
       const { phase, round } = (await q("select * from cup27.event")).rows[0];
       for (const [k, v] of Object.entries({
@@ -37,7 +39,7 @@ try {
         f.set(k, v);
       await q("savepoint step");
       try {
-        await play(db, rows[index].id, admin, f);
+        await play(db, rows[index].id, admin, f, images);
       } catch (e) {
         await q("rollback to step");
         throw e;
@@ -46,7 +48,59 @@ try {
     }
     await assert.rejects(act("open", {}, 0, false));
     await act("open");
+    // Entry with just a name and a link, no launch. Used by user 0.
+    const direct = {
+      title: "Link App",
+      url: "example.org/app",
+      pitch: "Test aplikacji",
+      about,
+      category: "WEB",
+      accept: "yes",
+      tools: "TS",
+    };
+    for (const bad of [
+      { url: "javascript:alert(1)" },
+      { url: "ftp://example.org" },
+      { url: "localhost" },
+      { url: "" },
+      { title: "A" },
+      { title: "A".repeat(61) },
+      { accept: "" },
+      { about: "za krotko" },
+      { category: "NOPE" },
+      { pitch: "a".repeat(161) },
+      { hint: "a".repeat(501) },
+    ])
+      await assert.rejects(act("join", { ...direct, ...bad }, 0, false));
+    await act("join", direct, 0, false);
+    await assert.rejects(act("join", direct, 0, false));
+    await assert.rejects(act("leave", { confirm: "yes" }, 1, false));
+    await assert.rejects(act("leave", { confirm: "" }, 0, false));
+    await act("leave", {}, 0, false);
+    await act("join", direct, 0, false);
+    const first = (await q("select * from cup27.entries")).rows;
+    assert.equal(first.length, 1);
+    assert.equal(first[0].url, "https://example.org/app");
+    assert.equal(first[0].launch, null);
+    // Pictures: required, at most five, and nobody can attach someone else's.
+    const pics = async () =>
+      (await q("select id,sort from cup27.images order by sort")).rows;
+    await assert.rejects(act("edit", direct, 0, false, []));
+    await assert.rejects(act("edit", direct, 0, false, Array(6).fill(pic)));
+    await assert.rejects(
+      act("edit", direct, 0, false, [{ id: rows[1].id }]),
+    );
+    await assert.rejects(act("edit", direct, 1, false));
+    await act("in", { id: first[0].id });
+    const [old] = await pics();
+    await act("edit", { ...direct, title: "Nowa" }, 0, false, [pic, { id: old.id }]);
+    const after = await pics();
+    assert.deepEqual([after.length, after[1].id], [2, old.id]);
+    const edited = (await q("select * from cup27.entries")).rows[0];
+    assert.deepEqual([edited.title, edited.status], ["Nowa", "pending"]);
+    await act("in", { id: first[0].id });
     for (const [i, u] of rows.entries()) {
+      if (!i) continue;
       const launch = (
         await q(
           "insert into showcase_entries(title,creator_id,live_url) values('App',$1,'https://example.org') returning id",
@@ -56,14 +110,19 @@ try {
       const entry = {
         launch,
         pitch: "Test aplikacji",
+        about,
+        category: "AI",
         accept: "yes",
         tools: "TS",
       };
       await assert.rejects(act("join", entry, (i + 1) % size, false));
       await act("join", entry, i, false);
-      await act("in", { id: i + 1 });
+      const own = await q("select id from cup27.entries where owner=$1", [u.id]);
+      await act("in", { id: own.rows[0].id });
     }
     await act("draw", { size });
+    await assert.rejects(act("leave", {}, 0, false));
+    await assert.rejects(act("edit", direct, 0, false));
     const games = (await q("select * from cup27.games order by id")).rows;
     const queue = [],
       picks = {};

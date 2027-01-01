@@ -28,4 +28,12 @@ CREATE TABLE IF NOT EXISTS cup27.comments(
 );
 CREATE INDEX IF NOT EXISTS cup_comments_game ON cup27.comments(game,id);
 CREATE TABLE IF NOT EXISTS cup27.audit(id serial primary key, actor uuid, action text, detail text, created timestamptz default now());
+ALTER TABLE cup27.entries ADD COLUMN IF NOT EXISTS about text not null default '';
+ALTER TABLE cup27.entries ADD COLUMN IF NOT EXISTS hint text not null default '';
+ALTER TABLE cup27.entries ADD COLUMN IF NOT EXISTS category text not null default 'OTHER';
+CREATE TABLE IF NOT EXISTS cup27.images(
+ id uuid primary key default gen_random_uuid(), entry int not null references cup27.entries on delete cascade,
+ sort int not null default 0, data text not null
+);
+CREATE INDEX IF NOT EXISTS cup_images_entry ON cup27.images(entry,sort);
 COMMIT;

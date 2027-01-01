@@ -9,6 +9,7 @@ import { load, type Team } from "./data";
 import { submit } from "./actions";
 import { Challenge, Picks, Send, Timer, Share } from "./client";
 import { BracketArt } from "./bracket-art";
+import { About, Who } from "./about";
 import "./cup.css";
 
 export async function Cup({
@@ -37,7 +38,7 @@ export async function Cup({
     ...(admin ? { admin: "Admin" } : {}),
   };
   if (!Object.hasOwn(tabs, tab)) notFound();
-  const { e, teams, games, options, comments, votes, picks, rank } = await load(
+  const { e, teams, games, comments, votes, picks, rank } = await load(
     uid,
     admin,
     match,
@@ -116,7 +117,7 @@ export async function Cup({
           <div
             className="cover"
             style={{
-              backgroundImage: "url(/api/launches/images/" + t.cover + ")",
+              backgroundImage: "url(" + t.cover + ")",
             }}
           />
         ) : (
@@ -131,6 +132,7 @@ export async function Cup({
           <a href={t.url} target="_blank" rel="noopener noreferrer nofollow">
             {c("Wypróbuj", "Try it")} ↗
           </a>
+          <Link href={"/cup/projekt/" + t.id}>{c("Opis i zdjęcia", "Details")}</Link>
           {t.slug && (
             <Link href={"/launches/" + t.slug}>{c("Premiera", "Launch")}</Link>
           )}
@@ -173,7 +175,13 @@ export async function Cup({
         )}
         {tab === "admin" && e.phase === "open" && (
           <>
-            <b>{t.status}</b>
+            <b>
+              {t.status === "in"
+                ? c("Zakwalifikowano", "Qualified")
+                : t.status === "out"
+                  ? c("Odrzucono", "Rejected")
+                  : c("Czeka na decyzję", "Waiting for review")}
+            </b>
             <div className="cupRow">
               {form("in", c("Zakwalifikuj", "Approve"), null, t.id)}
               {form("out", c("Odrzuć", "Reject"), null, t.id)}
@@ -241,6 +249,14 @@ export async function Cup({
                 ? names[g!.a!] + (g!.b ? " vs " + names[g!.b] : "")
                 : c("Mistrzostwa Polski Aplikacji", "Polish App Championships")}
             </h1>
+            {!match && tab === "home" && (
+              <p className="lead">
+                {c(
+                  "Turniej dla twórców aplikacji, gier i stron. Projekty grają w parach, a o awansie decydują głosy.",
+                  "A tournament for apps, games and websites. Projects meet in pairs and votes decide who goes through.",
+                )}
+              </p>
+            )}
             <div className="cupRow">
               <b>
                 {match ? stage(g!.round) + ". " : ""}
@@ -254,7 +270,9 @@ export async function Cup({
                   className="gold"
                   href={
                     e.phase === "open"
-                      ? "/cup#join"
+                      ? uid
+                        ? "/cup/zglos"
+                        : "/cup#join"
                       : e.phase === "picks"
                         ? "/cup?tab=picks"
                         : e.phase === "live"
@@ -265,7 +283,9 @@ export async function Cup({
                   }
                 >
                   {e.phase === "open"
-                    ? c("Zgłoś projekt", "Enter")
+                    ? mine
+                      ? c("Edytuj zgłoszenie", "Edit entry")
+                      : c("Zgłoś projekt", "Enter your project")
                     : e.phase === "picks"
                       ? tabs.picks
                       : e.phase === "live"
@@ -294,6 +314,18 @@ export async function Cup({
           <article role="status">
             {msg === "ok"
               ? c("Zapisano.", "Saved.")
+              : msg === "joined"
+                ? c(
+                    "Zgłoszenie wysłane. Sprawdzimy projekt, a decyzję zobaczysz na tej stronie.",
+                    "Entry sent. We will check the project and show the decision on this page.",
+                  )
+              : msg === "edited"
+                ? c("Zmiany zapisane. Sprawdzimy projekt jeszcze raz.", "Changes saved. We will review the project again.")
+              : msg === "left"
+                ? c(
+                    "Zgłoszenie wycofane. Do losowania możesz wysłać nowe.",
+                    "Entry withdrawn. You can submit a new one until the draw.",
+                  )
               : msg === "duplicate"
                 ? c("Głos lub zgłoszenie już istnieje.", "Already recorded.")
                 : c(
@@ -304,128 +336,131 @@ export async function Cup({
         )}
         {tab === "home" && (
           <>
-            {!current.length && (
-              <div className="cupGrid steps">
-                {[
-                  [
-                    c("Zgłoś aplikację", "Submit an app"),
-                    c(
-                      "Wybierz własną Premierę z działającym linkiem. Możesz startować solo, z zespołem lub z AI.",
-                      "Choose your published launch. Solo, team and AI projects welcome.",
-                    ),
-                  ],
-                  [
-                    c("Wytypuj zwycięzców", "Predict the bracket"),
-                    c(
-                      "Po losowaniu wytypuj zwycięzców wszystkich par przed pierwszym głosowaniem.",
-                      "Pick every winner before voting opens.",
-                    ),
-                  ],
-                  [
-                    c("Wybierz mistrza", "Pick a champion"),
-                    c(
-                      "Wypróbuj obie aplikacje i zagłosuj. Jury przyzna osobny tytuł.",
-                      "Try both apps and vote. The jury awards a separate title.",
-                    ),
-                  ],
-                ].map(([title, desc], i) => (
-                  <article key={i}>
-                    <b className={"stepNo bc-b" + (i + 1) + " bc-c" + (i + 1)}>{i + 1}</b>
-                    <h3>{title}</h3>
-                    <p>{desc}</p>
-                  </article>
-                ))}
-              </div>
-            )}
-            {e.phase === "draft" && (
-              <>
-                <h2>
-                  {c(
-                    "Przygotuj projekt do zapisów",
-                    "Get ready for registration",
-                  )}
-                </h2>
-                <Link className="go" href="/launches/new">
-                  {c("Dodaj Premierę", "Publish a launch")} →
-                </Link>
-              </>
-            )}
-            {e.phase === "open" && (
-              <article id="join">
-                <h2>{c("Zgłoszenie", "Registration")}</h2>
-                {!uid ? (
-                  login
-                ) : mine ? (
+            {["draft", "open"].includes(e.phase) && (
+              <div className="intro">
+                <section>
+                  <h2>{c("O co chodzi?", "What is this?")}</h2>
                   <p>
-                    {mine.title} ·{" "}
-                    {mine.status === "in"
-                      ? c("Zakwalifikowano", "Qualified")
-                      : mine.status === "out"
-                        ? c("Odrzucono", "Rejected")
-                        : c("W ocenie", "Pending")}
-                  </p>
-                ) : options.length ? (
-                  form(
-                    "join",
-                    c("Wyślij zgłoszenie", "Submit"),
-                    <>
-                      <select required name="launch" aria-label="App">
-                        {options.map((o) => (
-                          <option key={o.id} value={o.id}>
-                            {o.title}
-                          </option>
-                        ))}
-                      </select>
-                      <textarea
-                        name="pitch"
-                        required
-                        minLength={10}
-                        maxLength={300}
-                        placeholder={c(
-                          "Dlaczego warto wybrać Twój projekt?",
-                          "Why should your app win?",
-                        )}
-                      />
-                      <input
-                        required
-                        name="tools"
-                        maxLength={150}
-                        placeholder={c(
-                          "Jak powstał? Technologie i narzędzia",
-                          "Tools and technologies",
-                        )}
-                      />
-                      <input
-                        name="video"
-                        type="url"
-                        placeholder={c(
-                          "Link do filmu (opcjonalnie)",
-                          "Video link (optional)",
-                        )}
-                      />
-                      <label>
-                        <input
-                          required
-                          name="accept"
-                          type="checkbox"
-                          value="yes"
-                        />{" "}
-                        {c("Akceptuję", "I accept the")}{" "}
-                        <Link href="/cup?tab=rules" target="_blank">
-                          {tabs.rules}
-                        </Link>
-                      </label>
-                    </>,
-                  )
-                ) : (
-                  <Link href="/launches/new">
                     {c(
-                      "Potrzebujesz zatwierdzonej Premiery z linkiem do aplikacji. Dodaj projekt →",
-                      "An approved launch with a live link is required. Add a project →",
+                      "Mistrzostwa to turniej aplikacji zrobionych przez społeczność, rozgrywany jak puchar w piłce. W każdej parze spotykają się dwa projekty. Ludzie je otwierają, sprawdzają i głosują na lepszy. Zwycięzca gra dalej, aż zostanie jeden.",
+                      "The Cup is a tournament for apps built by the community, played like a football cup. Two projects meet in every match. People open them, try them and vote for the better one. The winner plays on until only one is left.",
                     )}
-                  </Link>
-                )}
-              </article>
+                  </p>
+                  <p>
+                    {c(
+                      "W turnieju zagra 16, 32 albo 64 projektów, zależnie od liczby dobrych zgłoszeń. Nie potrzebujesz firmy ani zespołu. Wystarczy działający link.",
+                      "The bracket will have 16, 32 or 64 projects, depending on how many good entries come in. You do not need a company or a team, just a working link.",
+                    )}
+                  </p>
+                  {qualified.length > 0 && (
+                    <p>
+                      <Link className="under" href="/cup?tab=teams">
+                        {c("Zakwalifikowane projekty: ", "Qualified projects: ") + qualified.length}
+                      </Link>
+                    </p>
+                  )}
+                  <Who en={en} />
+                </section>
+                <article id="join">
+                  {e.phase === "draft" ? (
+                    <>
+                      <h2>{c("Zapisy jeszcze nie ruszyły", "Registration is not open yet")}</h2>
+                      <p>
+                        {c(
+                          "Gdy się otworzą, w tym miejscu pojawi się formularz. Przygotuj działający link, opis, miniaturę i kilka zdjęć.",
+                          "The form will appear here once it opens. Have a working link, a description, a thumbnail and a few pictures ready.",
+                        )}
+                      </p>
+                      {!u && (
+                        <Link className="go" href="/signup?next=/cup">
+                          {c("Załóż konto", "Create an account")}
+                        </Link>
+                      )}
+                      {admin && (
+                        <div className="adminNote">
+                          <p>
+                            {c(
+                              "Widzisz to jako administrator. Po otwarciu każdy z kontem będzie mógł wysłać zgłoszenie.",
+                              "Only admins see this. Once open, anyone with an account can enter.",
+                            )}
+                          </p>
+                          {form("open", c("Otwórz zapisy", "Open registration"), confirm)}
+                        </div>
+                      )}
+                    </>
+                  ) : mine ? (
+                    <>
+                      {mine.cover && (
+                        <div className="cover" style={{ backgroundImage: "url(" + mine.cover + ")" }} />
+                      )}
+                      <h2>{mine.title}</h2>
+                      <p className={"status " + mine.status}>
+                        {mine.status === "in"
+                          ? c("Zakwalifikowano. Czekaj na losowanie par.", "Qualified. Wait for the draw.")
+                          : mine.status === "out"
+                            ? c("Nie zakwalifikowano. Popraw projekt i zapisz zgłoszenie jeszcze raz.", "Not qualified. Improve the project and save the entry again.")
+                            : c("Zgłoszenie czeka na sprawdzenie.", "Your entry is waiting for review.")}
+                      </p>
+                      <p>{mine.pitch}</p>
+                      <div className="cupRow">
+                        <Link className="go" href="/cup/zglos">
+                          {c("Edytuj", "Edit")}
+                        </Link>
+                        <Link href={"/cup/projekt/" + mine.id}>{c("Zobacz stronę projektu", "View project page")}</Link>
+                      </div>
+                      <details className="leave">
+                        <summary>{c("Wycofaj zgłoszenie", "Withdraw entry")}</summary>
+                        {form(
+                          "leave",
+                          c("Tak, wycofaj", "Yes, withdraw"),
+                          <>
+                            <input type="hidden" name="confirm" value="yes" />
+                            <p>
+                              {c(
+                                "Zgłoszenie zniknie z listy. Do losowania możesz wysłać nowe.",
+                                "Your entry will be removed. You can submit a new one until the draw.",
+                              )}
+                            </p>
+                          </>,
+                        )}
+                      </details>
+                    </>
+                  ) : uid ? (
+                    <>
+                      <h2>{c("Zgłoś projekt", "Enter your project")}</h2>
+                      <p>{c("Zajmie to kilka minut. Przygotuj:", "It takes a few minutes. Have ready:")}</p>
+                      <ul className="need">
+                        <li>{c("działający link", "a working link")}</li>
+                        <li>{c("krótki i pełny opis", "a short and a full description")}</li>
+                        <li>{c("miniaturę i do 4 dodatkowych zdjęć", "a thumbnail and up to 4 more pictures")}</li>
+                      </ul>
+                      <Link className="go" href="/cup/zglos">
+                        {c("Wypełnij zgłoszenie", "Fill in the entry")}
+                      </Link>
+                    </>
+                  ) : (
+                    <>
+                      <h2>{c("Zapisy są otwarte", "Registration is open")}</h2>
+                      <p>
+                        {c(
+                          "Do zgłoszenia potrzebujesz darmowego konta. Potem dodajesz link, opis i zdjęcia projektu.",
+                          "You need a free account to enter. Then add a link, a description and pictures.",
+                        )}
+                      </p>
+                      {u ? (
+                        login
+                      ) : (
+                        <div className="cupRow">
+                          <Link className="go" href="/signup?next=/cup/zglos">
+                            {c("Załóż konto i zgłoś projekt", "Create an account and enter")}
+                          </Link>
+                          <Link href="/login?next=/cup/zglos">{c("Mam już konto", "I have an account")}</Link>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </article>
+              </div>
             )}
             {champ && <h2>★ {names[champ]}</h2>}
             {current.length > 0 && (
@@ -437,6 +472,7 @@ export async function Cup({
             {mine?.seed && (
               <Share title={mine.title} subtitle={phase} en={en} />
             )}
+            <About phase={e.phase} en={en} />
           </>
         )}
         {tab === "teams" && (
@@ -444,7 +480,17 @@ export async function Cup({
             <h2>
               {tabs.teams} · {qualified.length}
             </h2>
-            <div className="cupGrid">{qualified.map((t) => card(t))}</div>
+            {!qualified.length && (
+              <p>
+                {c("Nie ma jeszcze zakwalifikowanych projektów.", "No qualified projects yet.")}{" "}
+                {e.phase === "open" && (
+                  <Link className="under" href="/cup#join">
+                    {c("Zgłoś swój", "Enter yours")}
+                  </Link>
+                )}
+              </p>
+            )}
+            <div className="cupGrid teams">{qualified.map((t) => card(t))}</div>
           </>
         )}
         {tab === "games" &&
@@ -599,27 +645,51 @@ export async function Cup({
           </>
         )}
         {tab === "rules" && (
-          <article>
-            <h2>{tabs.rules} · 2027</h2>
-            <p>
-              {c(
-                "Bezpłatny konkurs społeczności Buildcreww. Jedno zgłoszenie na konto. Zgłaszaj własną działającą aplikację, grę lub stronę. Administrator ocenia działanie, kompletność i zgodność z zasadami serwisu. Pary 16, 32 lub 64 zakwalifikowanych projektów są losowane.",
-                "Free community contest. One entry per account. Submit your own working app, game or website. Admins check functionality, completeness and platform rules. 16, 32 or 64 qualifiers are randomly paired.",
-              )}
-            </p>
-            <p>
-              {c(
-                "Jeden niezmienny głos na parę z potwierdzonego konta. Zabronione są boty i multikonta. Administrator może unieważnić nieuczciwe głosy. Wyniki widać po głosie lub zatwierdzeniu rundy. Wygrywa większość, remis rozstrzyga jury. Jury osobno wybiera mistrza za użyteczność, pomysł i wykonanie.",
-                "One final vote per match per verified account. No bots or multiple accounts. Admins can void fraudulent votes. Results appear after voting or round approval. Majority wins, jury resolves ties and awards a separate title for usefulness, originality and execution.",
-              )}
-            </p>
-            <p>
-              {c(
-                "Typy zapisujesz do startu głosowania. Pierwsza runda daje 1 punkt za trafienie, każda kolejna dwa razy więcej. Ranking pokazuje pseudonim i wynik. Gra bez stawek i nagród pieniężnych.",
-                "Submit predictions before voting starts. Correct picks earn one point in round one, doubling each round. The leaderboard shows usernames and points. No stakes or cash prizes.",
-              )}
-            </p>
-          </article>
+          <div className="rules">
+            <h2>{tabs.rules}</h2>
+            {[
+              [
+                c("Zgłoszenia", "Entries"),
+                c(
+                  "Konkurs jest bezpłatny. Na jedno konto przypada jedno zgłoszenie. Zgłaszasz własną, działającą aplikację, grę lub stronę: podajesz link, opis i zdjęcia albo wybierasz swoją Premierę. Administrator sprawdza działanie, kompletność i zgodność z zasadami serwisu. Do losowania możesz edytować lub wycofać zgłoszenie. Po edycji sprawdzamy je ponownie.",
+                  "The contest is free. Each account can submit one entry. Enter your own working app, game or website: add a link, a description and pictures, or pick your launch. An admin checks that it works, is complete and follows the platform rules. You can edit or withdraw until the draw. Edited entries are reviewed again.",
+                ),
+              ],
+              [
+                c("Drabinka", "Bracket"),
+                c(
+                  "Zakwalifikowane projekty, 16, 32 lub 64, są losowane w pary. Zwycięzca pary przechodzi do kolejnej rundy.",
+                  "The 16, 32 or 64 qualified projects are randomly paired. The winner of each match moves on.",
+                ),
+              ],
+              [
+                c("Głosowanie", "Voting"),
+                c(
+                  "Z potwierdzonego konta oddajesz jeden głos na parę i nie możesz go zmienić. Boty i dodatkowe konta są zabronione, a administrator może unieważnić nieuczciwe głosy. Wynik widzisz po oddaniu głosu albo po zatwierdzeniu rundy. Wygrywa większość, a remis rozstrzyga jury.",
+                  "Each verified account has one vote per match and cannot change it. Bots and extra accounts are forbidden, and admins can void unfair votes. You see the score after voting or once the round is approved. The majority wins and the jury breaks ties.",
+                ),
+              ],
+              [
+                c("Tytuł jury", "Jury title"),
+                c(
+                  "Jury osobno wybiera swojego mistrza. Ocenia użyteczność, pomysł i wykonanie.",
+                  "The jury picks its own champion based on usefulness, originality and execution.",
+                ),
+              ],
+              [
+                c("Typer", "Predictions"),
+                c(
+                  "Typy zapisujesz do startu głosowania. Trafienie w pierwszej rundzie daje 1 punkt, a w każdej kolejnej dwa razy więcej. Ranking pokazuje pseudonim i wynik. Gra jest bez stawek i nagród pieniężnych.",
+                  "Save your picks before voting starts. A correct pick in round one is worth 1 point, doubling every round. The ranking shows usernames and points. There are no stakes or cash prizes.",
+                ),
+              ],
+            ].map(([title, text]) => (
+              <section key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </section>
+            ))}
+          </div>
         )}
         {admin && tab === "admin" && (
           <>

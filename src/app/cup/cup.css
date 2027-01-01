@@ -155,6 +155,21 @@
   color: var(--bc-muted);
   line-height: 1.65;
 }
+.cup .teams {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+}
+.cup article .go {
+  width: fit-content;
+  text-decoration: none;
+}
+.cup .intro .who {
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin: 32px 0 0;
+}
+.cup .intro .who h2 {
+  font-size: 24px;
+}
 .cup .stepNo {
   display: grid;
   place-items: center;
@@ -266,7 +281,7 @@
 .cup .cupRow form {
   width: auto;
 }
-.cup input:not([type="checkbox"]),
+.cup input:not([type="checkbox"], [type="file"]),
 .cup textarea,
 .cup select {
   width: 100%;
@@ -291,7 +306,382 @@
 .cup strong {
   font-variant-numeric: tabular-nums;
 }
+.cup .lead {
+  max-width: 46ch;
+  margin: -14px 0 26px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.cup h1 + .cupRow,
+.cup .lead + .cupRow {
+  row-gap: 12px;
+}
+.cup .intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 64px);
+  margin-top: 34px;
+}
+.cup .intro h2 {
+  margin: 0 0 12px;
+}
+.cup .intro > section p {
+  max-width: 58ch;
+  margin-bottom: 14px;
+  font-size: 17px;
+}
+.cup #join {
+  padding: clamp(20px, 3vw, 32px);
+  border-bottom-right-radius: 56px;
+  scroll-margin-top: 80px;
+}
+.cup #join form {
+  gap: 18px;
+  margin: 0;
+}
+.cup #join label {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+.cup #join label b {
+  font-weight: 600;
+}
+.cup #join label small {
+  justify-self: end;
+}
+.cup #join .check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+.cup #join .check input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--bc-bottle);
+}
+.cup #join form > button {
+  padding: 14px 22px;
+  font-size: 16px;
+}
+.cup .under {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cup .status {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bc-surface-2);
+  color: var(--bc-ink);
+  font-weight: 600;
+}
+.cup .status.in {
+  background: var(--bc-accent-soft);
+  color: var(--bc-accent-ink);
+}
+.cup .leave {
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.cup .leave summary {
+  width: fit-content;
+  color: var(--bc-muted);
+  font-size: 14px;
+}
+.cup #join .leave form {
+  margin-top: 12px;
+}
+.cup .adminNote {
+  padding-top: 16px;
+  border-top: 1px solid var(--bc-line);
+}
+.cup #join .adminNote label {
+  display: block;
+  margin-top: 10px;
+}
+.cup .stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+  margin: 24px 0 52px;
+}
+.cup .stages h3 {
+  margin: 16px 0 6px;
+  font-size: 21px;
+}
+.cup .stages .bc-free {
+  color: var(--bc-muted);
+}
+.cup .now {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 1px 9px;
+  border-radius: 6px;
+  background: var(--bc-accent-soft);
+  color: var(--bc-accent-ink);
+  font-weight: 600;
+}
+.cup .who {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 8px clamp(24px, 5vw, 64px);
+  margin-bottom: 52px;
+}
+.cup .who ul {
+  display: grid;
+  gap: 10px;
+  padding-left: 20px;
+  list-style: disc;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.cup .who li::marker {
+  color: var(--bc-accent-strong);
+}
+.cup .faq details {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--bc-line);
+  border-radius: 0;
+  background: none;
+}
+.cup .faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 0;
+  font-size: 17px;
+  list-style: none;
+}
+.cup .faq summary::-webkit-details-marker {
+  display: none;
+}
+.cup .faq [open] svg {
+  transform: rotate(180deg);
+}
+.cup .faq p,
+.cup .rules p {
+  max-width: 68ch;
+  padding-bottom: 18px;
+  font-size: 16px;
+}
+.cup .rules h3 {
+  margin: 10px 0 6px;
+  font-size: 21px;
+}
+.cup .need {
+  padding-left: 20px;
+  list-style: disc;
+  line-height: 1.8;
+}
+.cup.enter h1,
+.cup.project h1 {
+  margin: 14px 0 26px;
+  font-size: clamp(36px, 4.4vw, 56px);
+}
+.cup.project h1 {
+  margin: 8px 0 30px;
+}
+.cup .enterGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: clamp(28px, 5vw, 64px);
+}
+.cup .enterGrid > form {
+  gap: 28px;
+  margin: 0;
+}
+.cup .enterGrid aside {
+  position: sticky;
+  top: 90px;
+  display: grid;
+  gap: 12px;
+}
+.cup fieldset {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 32px;
+  border-bottom: 1px solid var(--bc-line);
+}
+.cup legend {
+  margin-bottom: 16px;
+  font: 700 26px/1.15 var(--bc-font-display);
+}
+.cup .field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.cup .field > b,
+.cup aside > b {
+  font-weight: 600;
+}
+.cup .field textarea {
+  line-height: 1.55;
+}
+.cup input[readonly] {
+  background: var(--bc-surface-2);
+  color: var(--bc-muted);
+}
+.cup .pics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.cup .pics.main {
+  grid-template-columns: minmax(0, 340px);
+}
+.cup .pic,
+.cup .upload {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.cup .pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cup .pic button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+.cup .upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border: 1.5px dashed var(--bc-line-strong);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cup .upload:hover {
+  border-color: var(--bc-accent-strong);
+  background: var(--bc-surface);
+}
+.cup .upload input {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.cup .upload:focus-within {
+  outline: 2px solid var(--bc-accent-strong);
+  outline-offset: 2px;
+}
+.cup .check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+.cup .check input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--bc-bottle);
+}
+.cup .formError {
+  padding: 12px 14px;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  color: var(--bc-danger);
+  font-weight: 600;
+}
+.cup .enterGrid form > button {
+  padding: 15px 26px;
+  font-size: 16px;
+}
+.cup.project section {
+  margin-top: 40px;
+}
+.cup.project h2 {
+  margin: 0 0 12px;
+  font-size: 26px;
+}
+.cup .projectTop {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: 18px;
+}
+.cup .projectTop .go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cup .shot {
+  width: 100%;
+  border: 1px solid var(--bc-line);
+  border-radius: 14px;
+}
+.cup .shot.first {
+  border-bottom-right-radius: 64px;
+}
+.cup .about,
+.cup .hint p {
+  max-width: 68ch;
+  font-size: 17px;
+  white-space: pre-line;
+}
+.cup .hint {
+  padding: 22px 26px;
+  border-radius: 16px;
+  background: var(--bc-accent-soft);
+}
+.cup .hint p {
+  color: inherit;
+}
+.cup .photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .cup .enterGrid {
+    grid-template-columns: 1fr;
+  }
+  .cup .enterGrid aside {
+    position: static;
+    max-width: 380px;
+  }
+  .cup .intro {
+    grid-template-columns: 1fr;
+  }
+  .cup .stages {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 @media (max-width: 700px) {
+  .cup .stages {
+    grid-template-columns: 1fr;
+  }
+
   .cup {
     padding: 16px 14px 80px;
   }

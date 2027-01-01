@@ -1,5 +1,7 @@
 import { pool } from "@/db";
+import type { LAUNCH_CATEGORIES } from "@/lib/launches";
 import type { EventRow, Game } from "./engine";
+import type { Draft, LaunchOption } from "./join-form";
 export type Team = {
   id: number;
   title: string;
@@ -22,14 +24,14 @@ export async function load(
 ) {
   const manage = admin && tab === "admin";
   const e: EventRow = (await pool.query("select * from cup27.event")).rows[0];
-  const [teams, games, options, comments, votes, picks, rank] =
+  const [teams, games, comments, votes, picks, rank] =
     await Promise.all([
       pool.query<Team>(
         `select t.id,t.title,t.pitch,t.url,t.tools,t.video,t.seed,t.status,coalesce(s.slug,s.id::text) as slug,p.username,t.owner=$1 as own,
- (select id from showcase_images where entry_id=s.id order by sort_order limit 1) cover
+ coalesce((select '/api/cup/images/'||id from cup27.images where entry=t.id order by sort limit 1),(select '/api/launches/images/'||id from showcase_images where entry_id=s.id order by sort_order limit 1)) cover
  from cup27.entries t left join showcase_entries s on t.launch=s.id and s.review_status='APPROVED'
  left join profiles p on p.user_id=t.owner
- where $2 or t.owner=$1 or (t.status='in' and (s.id is not null or t.seed is not null)) order by t.seed,t.id`,
+ where $2 or t.owner=$1 or (t.status='in' and (s.id is not null or t.seed is not null or (t.launch is null and t.owner is not null))) order by t.seed,t.id`,
         [uid, manage],
       ),
       pool.query<Game>(
@@ -39,12 +41,6 @@ export async function load(
  left join lateral (select count(*) filter(where choice=g.a)::int va,count(*) filter(where choice=g.b)::int vb from cup27.votes where game=g.id and not invalid) c on g.a is not null and (v.voter is not null or $2) order by g.id`,
         [uid, admin],
       ),
-      uid && e.phase === "open"
-        ? pool.query<{ id: string; title: string }>(
-            "select id,title from showcase_entries where creator_id=$1 and review_status='APPROVED' and live_url is not null",
-            [uid],
-          )
-        : { rows: [] },
       match
         ? pool.query<{ id: number; username: string; body: string }>(
             "select c.id,p.username,c.body from cup27.comments c left join profiles p on p.user_id=c.author where game=$1 order by c.id desc limit 60",
@@ -78,10 +74,54 @@ export async function load(
     e,
     teams: teams.rows,
     games: games.rows,
-    options: options.rows,
     comments: comments.rows,
     votes: votes.rows,
     picks: Object.fromEntries(picks.rows.map((x) => [x.game, x.choice])),
     rank: rank.rows,
   };
+}
+
+const launchImages =
+  "(select array_agg('/api/launches/images/'||id order by sort_order) from showcase_images where entry_id=s.id)";
+
+export type Entry = Omit<Draft, "images" | "launch" | "category"> & {
+  category: (typeof LAUNCH_CATEGORIES)[number];
+  id: number;
+  status: string;
+  username: string | null;
+  own: boolean;
+  editable: boolean;
+  images: string[];
+};
+/** One project with everything voters need. Unapproved entries are visible only to the owner and admins. */
+export async function getEntry(id: number, uid: string | null, admin: boolean) {
+  const { rows } = await pool.query<Entry>(
+    `select t.id,t.title,t.pitch,t.about,t.hint,t.category,t.url,t.tools,t.video,t.status,p.username,t.owner=$2 as own,
+ (select phase='open' from cup27.event) editable,
+ coalesce((select array_agg('/api/cup/images/'||id order by sort) from cup27.images where entry=t.id),${launchImages},'{}') images
+ from cup27.entries t left join showcase_entries s on s.id=t.launch and s.review_status='APPROVED'
+ left join profiles p on p.user_id=t.owner
+ where t.id=$1 and ($3 or t.owner=$2 or (t.status='in' and (s.id is not null or t.seed is not null or (t.launch is null and t.owner is not null))))`,
+    [id, uid, admin],
+  );
+  return rows[0];
+}
+
+export async function getJoinData(uid: string) {
+  const [event, mine, options] = await Promise.all([
+    pool.query<EventRow>("select * from cup27.event"),
+    pool.query<Draft>(
+      `select launch,title,url,pitch,about,hint,category,tools,video,
+ coalesce((select json_agg(json_build_object('id',id,'src','/api/cup/images/'||id) order by sort) from cup27.images where entry=t.id),'[]') images
+ from cup27.entries t where owner=$1`,
+      [uid],
+    ),
+    pool.query<LaunchOption>(
+      `select s.id,title,live_url url,left(tagline,160) pitch,left(description,2500) about,category::text,
+ left(array_to_string(technologies,', '),150) tools,${launchImages}[1] cover
+ from showcase_entries s where creator_id=$1 and review_status='APPROVED' and live_url is not null order by created_at desc`,
+      [uid],
+    ),
+  ]);
+  return { event: event.rows[0], mine: mine.rows[0] ?? null, options: options.rows };
 }
